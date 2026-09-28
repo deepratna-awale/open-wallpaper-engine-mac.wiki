@@ -39,7 +39,7 @@ You decide: use the **Laptop on battery** rule, lower the FPS, or use Desktop re
 From macOS 15.4, OWE reads the live media session through a small script run by the system's `/usr/bin/perl`; earlier versions use an older system interface. Turn on **Media integration support** in Settings › General.
 
 ### Can I make my own wallpapers?
-Yes. Any valid Wallpaper Engine project works. See [Website](Website) for the authoring skill.
+Yes. Any valid Wallpaper Engine project works: make it in Wallpaper Engine's editor on Windows, or write the files by hand, and import the folder.
 
 ### Is OWE affiliated with Wallpaper Engine?
 No. See [Legal and credits](Legal-and-Credits).
