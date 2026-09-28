@@ -1,0 +1,1 @@
+Open Wallpaper Engine · GPL-3.0 · Released by [Deepratna Awale](https://github.com/deepratna-awale) · Based on Open Wallpaper Engine by Haren Chen and MrWindDog · Not affiliated with Wallpaper Engine or Valve · [[Home]] · [[User Guide|User-Guide]] · [[Developer Guide|Developer-Guide]]
