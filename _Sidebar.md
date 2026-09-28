@@ -57,6 +57,6 @@
 - **Shipping**
   - [Testing](Testing)
   - [Releasing](Releasing)
-  - [Website and authoring skill](Website-and-Authoring-Skill)
+  - [Website](Website)
   - [Performance notes](Performance-Notes)
   - [Roadmap and known issues](Roadmap-and-Known-Issues)

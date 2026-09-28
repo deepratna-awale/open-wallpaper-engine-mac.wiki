@@ -37,7 +37,7 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 |---|---|
 | [Testing](Testing) | Targeted, library, asset-gated and benchmark tests; CI |
 | [Releasing](Releasing) | Signing, notarization, secrets, cutting a release |
-| [Website and authoring skill](Website-and-Authoring-Skill) | `site/`, GitHub Pages, the wallpaper-authoring skill |
+| [Website](Website) | `site/` and GitHub Pages |
 | [Performance notes](Performance-Notes) | What the optimisation work found and changed |
 | [Roadmap and known issues](Roadmap-and-Known-Issues) | What's next and what's open |
 
