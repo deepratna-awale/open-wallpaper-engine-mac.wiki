@@ -1,6 +1,6 @@
 # Privacy
 
-Open Wallpaper Engine keeps everything on your Mac. It has **no server**, collects **no data or analytics**, and its only contact is with **Valve**.
+Open Wallpaper Engine keeps everything on your Mac. It has **no server**, collects **no data or analytics**, and it contacts only **Valve** and, for app updates, **GitHub**, without sending personal data.
 
 ## What stays on your Mac
 
@@ -20,8 +20,9 @@ Everything OWE saves: your settings, library, caches and SteamCMD's login.
 |---|---|---|
 | **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, downloads (through SteamCMD) |
 | **Valve's server** | When SteamCMD needs installing | Downloading SteamCMD |
+| **GitHub** | When the app checks for updates (unless turned off) | Reading the update feed (appcast) on GitHub Pages and downloading signed updates from GitHub Releases. No personal data is sent |
 
-That's all. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's.
+That's all. Update checks can be turned off in [Settings › General › Updates](Settings-General#updates); builds from source never check. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's.
 
 ## Your Steam login
 

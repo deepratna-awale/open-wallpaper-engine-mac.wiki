@@ -21,7 +21,7 @@ In `~/Documents/Open Wallpaper Engine` by default. You can choose another folder
 Your password is never stored. It goes straight to SteamCMD, which keeps its own cached session. The Steam Web API key is kept in the macOS Keychain. You can even log in through Terminal. See [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
 
 ### What data does the app keep or send?
-Everything stays on your Mac. There is no server and no analytics. OWE only contacts Valve (Steam, and Valve's server for SteamCMD). Web wallpapers may load their own online content. See [Privacy](Privacy).
+Everything stays on your Mac. There is no server and no analytics. OWE contacts Valve (Steam, and Valve's server for SteamCMD) and GitHub, to check for and download app updates without sending personal data; update checks can be turned off in Settings › General. Web wallpapers may load their own online content. See [Privacy](Privacy).
 
 ### Do I need to install SteamCMD, Homebrew or shader tools?
 No. OWE downloads SteamCMD from Valve when needed, and translates shaders with a compiler built into the app. Homebrew's `steamcmd` also works if you have it.

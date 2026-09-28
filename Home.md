@@ -35,7 +35,7 @@
 
 - **Requires** macOS 14 Sonoma or later on a Mac with Metal. The Liquid Glass interface appears on macOS 26.
 - **Languages:** English plus 15 others. See [Languages](Languages).
-- **Privacy:** no server, no analytics; the only contact is with Valve. See [Privacy](Privacy).
+- **Privacy:** no server, no analytics; it contacts only Valve, and GitHub for app updates (no personal data; can be turned off). See [Privacy](Privacy).
 
 ## Project links
 

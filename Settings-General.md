@@ -1,6 +1,6 @@
 # Settings › General
 
-The General tab holds startup, language, storage, Steam, privacy, appearance, display, audio, video, advanced and developer options.
+The General tab holds startup, language, storage, Steam, privacy, updates, appearance, display, audio, video, advanced and developer options.
 
 ![The General tab](images/settings-general.jpg)
 
@@ -36,6 +36,18 @@ Needed to browse and search the Workshop. Enter it and click **Check & Save**; i
 ## Privacy
 
 A short statement of what OWE keeps and contacts. See [Privacy](Privacy).
+
+## Updates
+
+Open Wallpaper Engine updates itself with Sparkle. Updates are signed, listed on GitHub Pages and downloaded from GitHub Releases; no personal data is sent.
+
+- **Update automatically** (on by default): checks, downloads and installs updates by itself. An update installs when you quit, when you've been away from the Mac for 10 minutes, or within a day, with a quick relaunch that restores your wallpapers.
+- **Automatically check for updates** (shown when Update automatically is off): checks on its own and asks before installing. Turn it off too and the app never checks unless you ask.
+- **Receive beta updates** (off by default; on by default when the running build is itself a pre-release): also offers pre-releases (`vX.Y.Z-alpha.N`, `-beta.N`, `-rc.N`).
+- **Last checked** and **Check Now**. **Check for Updates…** is also in the app menu and the menu bar menu.
+- The setup assistant's Privacy step has **Keep Open Wallpaper Engine up to date automatically**.
+
+Builds without the update signing key (Debug and local builds from source) don't check for updates.
 
 ## macOS
 
