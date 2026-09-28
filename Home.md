@@ -1,6 +1,6 @@
 # Open Wallpaper Engine
 
-<img src="images/app-icon.png" alt="Open Wallpaper Engine app icon" width="128" align="right">
+<img src="images/app-icon-dark.png" alt="Open Wallpaper Engine app icon" width="128" align="right">
 
 **Open Wallpaper Engine (OWE)** is a free, open-source macOS app that plays Wallpaper Engine (WE) wallpapers live on your desktop: **scene**, **video** and **web** wallpapers, drawn with Metal. It is released under the GPL-3.0 licence by Deepratna Awale, and builds on the original Open Wallpaper Engine by Haren Chen and MrWindDog.
 

@@ -1,6 +1,6 @@
 # SceneScript runtime
 
-SceneScript is Wallpaper Engine's JavaScript API for scenes. Open Wallpaper Engine runs it on **JavaScriptCore**, one runtime per wallpaper instance, on its own thread. The evidence and plan, including the specification assembled from WE's own type declarations and documentation, are in [`docs/scenescript-plan.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/docs/scenescript-plan.md).
+SceneScript is Wallpaper Engine's JavaScript API for scenes. Open Wallpaper Engine runs it on **JavaScriptCore**, one runtime per wallpaper instance, on its own thread. The evidence and plan, including the specification assembled from WE's own type declarations and documentation, are in [`docs/scenescript-plan.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/scenescript-plan.md).
 
 ## Shape
 

@@ -16,7 +16,7 @@ Compatibility data that **WE itself** ships (its per-item web patches in `zcompa
 
 ### 3. WE-authored values everywhere
 
-Every default, threshold, range, step, option list, label and unit comes from WE's data: `effect.json`, materials, shader annotations and `[COMBO]` lines, `project.json` properties, the `scene.json` `general` block, particle JSON and SceneScript's `createScriptProperties`. No invented constants or magic factors. Where WE authors nothing, OWE uses WE's own engine default and records where it comes from. The audit is [`docs/we-values-audit.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/docs/we-values-audit.md); `WEAuthoredValuesTests` fails on hard-coded values.
+Every default, threshold, range, step, option list, label and unit comes from WE's data: `effect.json`, materials, shader annotations and `[COMBO]` lines, `project.json` properties, the `scene.json` `general` block, particle JSON and SceneScript's `createScriptProperties`. No invented constants or magic factors. Where WE authors nothing, OWE uses WE's own engine default and records where it comes from. The audit is [`docs/we-values-audit.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/we-values-audit.md); `WEAuthoredValuesTests` fails on hard-coded values.
 
 ### 4. GPU, with no hidden limits
 

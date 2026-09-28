@@ -1,6 +1,6 @@
 # Architecture
 
-A summary of [`docs/architecture.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/docs/architecture.md): how Open Wallpaper Engine is divided into modules, which way dependencies point, how a scene flows from files to pixels, and how one wallpaper runs on several displays.
+A summary of [`docs/architecture.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/architecture.md): how Open Wallpaper Engine is divided into modules, which way dependencies point, how a scene flows from files to pixels, and how one wallpaper runs on several displays.
 
 ## Big picture
 

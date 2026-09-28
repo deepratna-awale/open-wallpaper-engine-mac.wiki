@@ -11,11 +11,11 @@ Who made Open Wallpaper Engine, its licence, and its relationship to Wallpaper E
 - The fonts keep their own licences; their licence files come with them.
 - **Wallpapers belong to their Steam Workshop authors** and are not part of this project.
 
-The single place the project credits Wallpaper Engine is [`ATTRIBUTION.txt`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/ATTRIBUTION.txt).
+The single place the project credits Wallpaper Engine is [`ATTRIBUTION.txt`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/ATTRIBUTION.txt).
 
 ## Licence
 
-Open Wallpaper Engine is free software under the **GNU General Public License v3.0** (GPL-3.0), the same licence as the original project. See [`LICENSE`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/LICENSE).
+Open Wallpaper Engine is free software under the **GNU General Public License v3.0** (GPL-3.0), the same licence as the original project. See [`LICENSE`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/LICENSE).
 
 ## Credits
 
@@ -26,9 +26,9 @@ Open Wallpaper Engine is free software under the **GNU General Public License v3
 | **[MrWindDog](https://github.com/MrWindDog)** | Maintainer of the upstream fork: new features and UI refinements |
 | **[Klaus Zhu](https://github.com/klauszhu1105)** | The original app logo design (redesigned by Deepratna Awale for macOS 26's Liquid Glass icons) |
 | **[Chen Chia Yang](https://github.com/Unayung)** | Scene wallpaper rendering, web wallpaper fixes, Steam Workshop integration, multi-display support, zip import |
-| **[1ris_W](https://github.com/Erica-Iris)** | Chinese translation |
+| **1ris_W** | Chinese translation |
 
-Contributors are also listed in [`AUTHORS.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/HEAD/AUTHORS.md) and on the app's About page.
+Contributors are also listed in [`AUTHORS.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/AUTHORS.md) and on the app's About page.
 
 ## Related projects
 
