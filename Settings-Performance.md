@@ -6,7 +6,7 @@ The Performance tab has two sections: **Playback**, the rules that pause or mute
 
 ## Playback
 
-These rules are explained in full in [[Displays and playback rules|Displays-and-Playback-Rules]].
+These rules are explained in full in [Displays and playback rules](Displays-and-Playback-Rules).
 
 | Setting | Options | Default |
 |---|---|---|
@@ -64,6 +64,6 @@ The **Preset** buttons set several options at once. None of them stays selected;
 | Huge particle counts | A lower **Particle Budget** |
 | Volumetric light shafts | **Volumetrics** › Low or Disabled |
 
-See also [[Troubleshooting]].
+See also [Troubleshooting](Troubleshooting).
 
-Read more (for developers): [[Performance notes|Performance-Notes]] and [[Scene pipeline|Scene-Pipeline]]
+Read more (for developers): [Performance notes](Performance-Notes) and [Scene pipeline](Scene-Pipeline)

@@ -1,10 +1,10 @@
 # Contributing
 
-A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [[Architecture]] first. Each rule exists because breaking it once hid a real bug.
+A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [Architecture](Architecture) first. Each rule exists because breaking it once hid a real bug.
 
 ## Building
 
-See [[Building and running|Building-and-Running]]: Xcode 26.3+, scheme **OpenWallpaperEngine**, Debug signs with *Apple Development* (don't commit your own team), no tools to install, no WE assets in the repo.
+See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWallpaperEngine**, Debug signs with *Apple Development* (don't commit your own team), no tools to install, no WE assets in the repo.
 
 ## Where code goes
 
@@ -22,7 +22,7 @@ See [[Building and running|Building-and-Running]]: Xcode 26.3+, scheme **OpenWal
 
 ## The rules
 
-1. **Implement WE's behaviour, not a look-alike.** No native approximations of WE effects, invented parameter names or remapped ranges. No special cases keyed on a layer, effect, file or property **name** (`"cloud"`, `"clock"`, `"snow"`…). If a wallpaper renders wrong, find the missing general feature. See [[WE-fidelity principles|WE-Fidelity-Principles]].
+1. **Implement WE's behaviour, not a look-alike.** No native approximations of WE effects, invented parameter names or remapped ranges. No special cases keyed on a layer, effect, file or property **name** (`"cloud"`, `"clock"`, `"snow"`…). If a wallpaper renders wrong, find the missing general feature. See [WE-fidelity principles](WE-Fidelity-Principles).
 2. **Fail loudly.** No `try?` on file IO, decoding, shader translation or pipeline creation: `do/catch` and log once, with the wallpaper, layer, effect and reason. `try?` is fine for genuinely optional lookups, with a comment. Decode collections element by element.
 3. **No new global state.** No new `static let shared`, no `AppDelegate.shared` from engine code, no `UserDefaults.standard`. Use `UserDefaults.app` and `AppStorageLocation.current`. Pass dependencies in; state belongs to a wallpaper instance.
 4. **Typed keys.** No new `"_owe_…"` string keys.
@@ -30,7 +30,7 @@ See [[Building and running|Building-and-Running]]: Xcode 26.3+, scheme **OpenWal
 6. **Caches are versioned.** Keyed on inputs *and* a revision constant bumped when the producing code changes: `ShaderVariantTranslator.revision` (`ShaderVariantCacheTests` enforces it).
 7. **Concurrency.** UI types are `@MainActor`. Shared mutable state has an owner (an actor, or one documented lock). No `nonisolated(unsafe)` without a comment saying why it's safe.
 8. **Keep dead code out.** Delete it; don't comment it out or keep an unused alternate path.
-9. **UI text goes through `Localizable.xcstrings`**, translated into all 15 languages with the glossary's terms. See [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]].
+9. **UI text goes through `Localizable.xcstrings`**, translated into all 15 languages with the glossary's terms. See [UI, localization and settings storage](UI-Localization-and-Settings-Storage).
 
 ## Tests
 
@@ -39,7 +39,7 @@ See [[Building and running|Building-and-Running]]: Xcode 26.3+, scheme **OpenWal
 - **Launch dev copies isolated** with `OWE_ISOLATED_STATE`.
 - **Before pushing**, run the full suite with `TEST_RUNNER_OWE_ASSETS` set.
 
-Details: [[Testing]].
+Details: [Testing](Testing).
 
 ## Commits and PRs
 
@@ -52,4 +52,4 @@ Details: [[Testing]].
 - Add new files through Xcode until the project uses folder-synced groups.
 - **Never** add Wallpaper Engine files to the repository, the app or `Tests/Fixtures`.
 
-User guide: [[Legal and credits|Legal-and-Credits]]
+User guide: [Legal and credits](Legal-and-Credits)

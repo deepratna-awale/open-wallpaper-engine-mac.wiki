@@ -36,8 +36,8 @@ You can also set the app's language in **System Settings › General › Languag
 ## What is translated
 
 - The whole interface: menus, settings, sheets, alerts, help text.
-- **Wallpaper Engine's own labels** (effect and property names from WE) use WE's translations from its UI strings, which come with the [[assets|Wallpaper-Engine-Assets]], in your language over English.
+- **Wallpaper Engine's own labels** (effect and property names from WE) use WE's translations from its UI strings, which come with the [assets](Wallpaper-Engine-Assets), in your language over English.
 - Values that are stored or sent to Steam (tags, types, ratings) stay in English internally but are shown translated.
 - A wallpaper's own title, description and property names are whatever the author wrote.
 
-Read more (for developers): [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

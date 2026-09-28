@@ -27,7 +27,7 @@ Why per-consumer clocks: WE smooths once per frame of the thing that shows the v
 | Web wallpapers | 128 values (64 left, 64 right) about 30 times a second |
 | Video music sync | The overall level, driving zoom, tilt and saturation |
 
-The playback rate scales the analyser's step, as it scales everything on the [[SceneClock|Timelines-and-the-SceneClock]].
+The playback rate scales the analyser's step, as it scales everything on the [SceneClock](Timelines-and-the-SceneClock).
 
 ## Sound layers
 
@@ -43,6 +43,6 @@ The playback rate scales the analyser's step, as it scales everything on the [[S
 
 ## Tests
 
-`AudioSpectrumTests`, the web and SceneScript media tests, and `ScenePlaybackEaseTests` for the sound timers. See [[Testing]].
+`AudioSpectrumTests`, the web and SceneScript media tests, and `ScenePlaybackEaseTests` for the sound timers. See [Testing](Testing).
 
-User guide: [[Settings › Plugins, Permissions, Diagnostics, About|Settings-Plugins-Permissions-Diagnostics-About]] and [[Scene wallpapers|Scene-Wallpapers]]
+User guide: [Settings › Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About) and [Scene wallpapers](Scene-Wallpapers)

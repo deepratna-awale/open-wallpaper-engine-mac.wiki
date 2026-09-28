@@ -14,7 +14,7 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 | **Application** | A Windows program | **Not supported** and never will be: these are Windows executables. |
 
 > [!IMPORTANT]
-> Scene wallpapers need Wallpaper Engine's built-in effects, shaders, materials and fonts. OWE doesn't ship them; it installs them from **your own** Wallpaper Engine copy on Steam. Video and web wallpapers play without them. See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
+> Scene wallpapers need Wallpaper Engine's built-in effects, shaders, materials and fonts. OWE doesn't ship them; it installs them from **your own** Wallpaper Engine copy on Steam. Video and web wallpapers play without them. See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 
 ## Highlights
 
@@ -24,19 +24,19 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 - **Audio-reactive** wallpapers driven by the sound your Mac plays, and **Now Playing** information on macOS 15.4 or later.
 - **Performance controls**: quality presets, FPS, resolution, particle budget and playback rules for battery, fullscreen and other apps.
 - **A native Mac app** with Liquid Glass on macOS 26, a menu bar icon, and 16 interface languages.
-- **Private**: everything stays on your Mac. See [[Privacy]].
+- **Private**: everything stays on your Mac. See [Privacy](Privacy).
 
 ![The Installed tab with the Details panel](images/library-installed.jpg)
 
 ## Where it comes from
 
-OWE is based on the open-source Open Wallpaper Engine by Haren Chen and MrWindDog. This release, by Deepratna Awale, adds the Metal scene renderer, shader translation, SceneScript, audio, the Workshop overhaul and much more. See [[Legal and credits|Legal-and-Credits]].
+OWE is based on the open-source Open Wallpaper Engine by Haren Chen and MrWindDog. This release, by Deepratna Awale, adds the Metal scene renderer, shader translation, SceneScript, audio, the Workshop overhaul and much more. See [Legal and credits](Legal-and-Credits).
 
 ## Next steps
 
-1. Check the [[Requirements]].
-2. [[Install|Installing]] the app.
-3. Set up [[Wallpaper Engine assets|Wallpaper-Engine-Assets]] for scenes.
-4. Get wallpapers from the [[Steam Workshop|Steam-Workshop]] or [[import|Importing-Wallpapers]] your own.
+1. Check the [Requirements](Requirements).
+2. [Install](Installing) the app.
+3. Set up [Wallpaper Engine assets](Wallpaper-Engine-Assets) for scenes.
+4. Get wallpapers from the [Steam Workshop](Steam-Workshop) or [import](Importing-Wallpapers) your own.
 
-Read more (for developers): [[Architecture]]
+Read more (for developers): [Architecture](Architecture)

@@ -1,62 +1,62 @@
-**[[Home]]**
+**[Home](Home)**
 
 ### User Guide
-- [[Overview|User-Guide]]
+- [Overview](User-Guide)
 - **Basics**
-  - [[What is OWE?|What-Is-Open-Wallpaper-Engine]]
-  - [[Requirements]]
-  - [[Installing]]
+  - [What is OWE?](What-Is-Open-Wallpaper-Engine)
+  - [Requirements](Requirements)
+  - [Installing](Installing)
 - **Assets and Steam**
-  - [[Wallpaper Engine assets|Wallpaper-Engine-Assets]]
-  - [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]]
+  - [Wallpaper Engine assets](Wallpaper-Engine-Assets)
+  - [SteamCMD and Steam login](SteamCMD-and-Steam-Login)
 - **Your wallpapers**
-  - [[Library and Installed|Library-and-Installed]]
-  - [[Importing wallpapers|Importing-Wallpapers]]
-  - [[Wallpaper storage|Wallpaper-Storage]]
-  - [[Steam Workshop|Steam-Workshop]]
-  - [[Playlists]]
-  - [[Displays and playback rules|Displays-and-Playback-Rules]]
+  - [Library and Installed](Library-and-Installed)
+  - [Importing wallpapers](Importing-Wallpapers)
+  - [Wallpaper storage](Wallpaper-Storage)
+  - [Steam Workshop](Steam-Workshop)
+  - [Playlists](Playlists)
+  - [Displays and playback rules](Displays-and-Playback-Rules)
 - **Wallpaper types**
-  - [[Scene wallpapers|Scene-Wallpapers]]
-  - [[Video wallpapers|Video-Wallpapers]]
-  - [[Web wallpapers|Web-Wallpapers]]
+  - [Scene wallpapers](Scene-Wallpapers)
+  - [Video wallpapers](Video-Wallpapers)
+  - [Web wallpapers](Web-Wallpapers)
 - **Settings and tools**
-  - [[Settings overview|Settings]]
-  - [[Performance|Settings-Performance]]
-  - [[General|Settings-General]]
-  - [[Plugins, Permissions, Diagnostics, About|Settings-Plugins-Permissions-Diagnostics-About]]
-  - [[Scene Inspector|Scene-Inspector]]
-  - [[Menu bar and shortcuts|Menu-Bar-and-Keyboard-Shortcuts]]
-  - [[Languages]]
+  - [Settings overview](Settings)
+  - [Performance](Settings-Performance)
+  - [General](Settings-General)
+  - [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)
+  - [Scene Inspector](Scene-Inspector)
+  - [Menu bar and shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
+  - [Languages](Languages)
 - **Help**
-  - [[Privacy]]
-  - [[Troubleshooting]]
-  - [[FAQ]]
-  - [[Legal and credits|Legal-and-Credits]]
+  - [Privacy](Privacy)
+  - [Troubleshooting](Troubleshooting)
+  - [FAQ](FAQ)
+  - [Legal and credits](Legal-and-Credits)
 
 ### Developer Guide
-- [[Overview|Developer-Guide]]
+- [Overview](Developer-Guide)
 - **Getting started**
-  - [[Building and running|Building-and-Running]]
-  - [[Environment variables|Environment-Variables]]
-  - [[Contributing]]
-  - [[WE-fidelity principles|WE-Fidelity-Principles]]
+  - [Building and running](Building-and-Running)
+  - [Environment variables](Environment-Variables)
+  - [Contributing](Contributing)
+  - [WE-fidelity principles](WE-Fidelity-Principles)
 - **How it works**
-  - [[Architecture]]
-  - [[Scene pipeline|Scene-Pipeline]]
-  - [[Shader translator|Shader-Translator]]
-  - [[Particles]]
-  - [[Models, puppets and lighting|Models-Puppets-and-Lighting]]
-  - [[SceneScript runtime|SceneScript-Runtime]]
-  - [[Timelines and the SceneClock|Timelines-and-the-SceneClock]]
-  - [[Audio system|Audio-System]]
-  - [[Video and web internals|Video-and-Web-Internals]]
-  - [[Assets system|Assets-System]]
-  - [[Workshop and Steam integration|Workshop-and-Steam-Integration]]
-  - [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+  - [Architecture](Architecture)
+  - [Scene pipeline](Scene-Pipeline)
+  - [Shader translator](Shader-Translator)
+  - [Particles](Particles)
+  - [Models, puppets and lighting](Models-Puppets-and-Lighting)
+  - [SceneScript runtime](SceneScript-Runtime)
+  - [Timelines and the SceneClock](Timelines-and-the-SceneClock)
+  - [Audio system](Audio-System)
+  - [Video and web internals](Video-and-Web-Internals)
+  - [Assets system](Assets-System)
+  - [Workshop and Steam integration](Workshop-and-Steam-Integration)
+  - [UI, localization and settings storage](UI-Localization-and-Settings-Storage)
 - **Shipping**
-  - [[Testing]]
-  - [[Releasing]]
-  - [[Website and authoring skill|Website-and-Authoring-Skill]]
-  - [[Performance notes|Performance-Notes]]
-  - [[Roadmap and known issues|Roadmap-and-Known-Issues]]
+  - [Testing](Testing)
+  - [Releasing](Releasing)
+  - [Website and authoring skill](Website-and-Authoring-Skill)
+  - [Performance notes](Performance-Notes)
+  - [Roadmap and known issues](Roadmap-and-Known-Issues)

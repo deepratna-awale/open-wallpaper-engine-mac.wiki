@@ -47,11 +47,11 @@ A parameter the author bound to a user property keeps that binding and shows no 
 ## Undoing edits
 
 - **Reset Edits** (toolbar) asks "Reset Scene Inspector Edits", then drops every inspector edit (object JSON, origin, scale, visibility, package-file JSON, effect overrides and their music sync). The wallpaper's properties are kept.
-- **Reset** in the Details panel resets the properties **and** the inspector edits. See [[Library and Installed|Library-and-Installed]].
+- **Reset** in the Details panel resets the properties **and** the inspector edits. See [Library and Installed](Library-and-Installed).
 
-Edits are stored per display, like properties (see [[Displays and playback rules|Displays-and-Playback-Rules]]).
+Edits are stored per display, like properties (see [Displays and playback rules](Displays-and-Playback-Rules)).
 
 > [!NOTE]
 > Wallpaper Engine has no equivalent of the Scene Inspector; it is an OWE tool. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
 
-Read more (for developers): [[Scene pipeline|Scene-Pipeline]] and [[Architecture]] (`Scene/UI`)
+Read more (for developers): [Scene pipeline](Scene-Pipeline) and [Architecture](Architecture) (`Scene/UI`)

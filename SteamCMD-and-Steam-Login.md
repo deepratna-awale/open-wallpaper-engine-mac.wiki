@@ -1,6 +1,6 @@
 # SteamCMD and Steam login
 
-Open Wallpaper Engine talks to Steam through **SteamCMD**, Valve's official command-line Steam client. It uses SteamCMD for Workshop downloads and for installing the [[Wallpaper Engine assets|Wallpaper-Engine-Assets]]. This page covers how SteamCMD gets onto your Mac, how to sign in, and what happens to your login details.
+Open Wallpaper Engine talks to Steam through **SteamCMD**, Valve's official command-line Steam client. It uses SteamCMD for Workshop downloads and for installing the [Wallpaper Engine assets](Wallpaper-Engine-Assets). This page covers how SteamCMD gets onto your Mac, how to sign in, and what happens to your login details.
 
 ## SteamCMD is installed for you
 
@@ -47,7 +47,7 @@ If you prefer to type your password only into Valve's tool, click **Prefer to si
 - The account name and the Steam Web API key are kept in the macOS Keychain.
 - OWE only contacts Valve: Steam for the Workshop and assets, and Valve's server to download SteamCMD.
 
-See [[Privacy]] for the full picture.
+See [Privacy](Privacy) for the full picture.
 
 ## Common problems
 
@@ -58,4 +58,4 @@ See [[Privacy]] for the full picture.
 | Login keeps asking for Steam Guard | Use the Terminal login, then **I've Signed In**. |
 | Downloads fail with "not connected" | The [storage folder](Wallpaper-Storage) is on a disconnected drive. Connect it or choose another folder. |
 
-Read more (for developers): [[Workshop and Steam integration|Workshop-and-Steam-Integration]]
+Read more (for developers): [Workshop and Steam integration](Workshop-and-Steam-Integration)

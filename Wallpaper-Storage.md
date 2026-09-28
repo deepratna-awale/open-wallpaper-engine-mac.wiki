@@ -42,6 +42,6 @@ Saved display assignments, recent wallpapers and the downloaded-items index foll
 | Translated shader cache | `~/Library/Caches/com.winddog.wallpaper-engine/shader-variants` |
 | OWE's own SteamCMD | `~/Library/Application Support/Open Wallpaper Engine/steamcmd` |
 
-See [[Privacy]] for what leaves your Mac (nothing but Steam traffic).
+See [Privacy](Privacy) for what leaves your Mac (nothing but Steam traffic).
 
-Read more (for developers): [[Assets system|Assets-System]] and [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [Assets system](Assets-System) and [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

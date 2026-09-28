@@ -3,7 +3,7 @@
 This track is for people who want to build Open Wallpaper Engine, understand how it works, or contribute. It summarises the design documents in the repository's `docs/` folder and links to them.
 
 > [!NOTE]
-> The project's goal: **run every Wallpaper Engine wallpaper except `application`**, faithfully, with fixes that work for all wallpapers and no per-name hacks. Read [[WE-fidelity principles|WE-Fidelity-Principles]] before changing rendering code.
+> The project's goal: **run every Wallpaper Engine wallpaper except `application`**, faithfully, with fixes that work for all wallpapers and no per-name hacks. Read [WE-fidelity principles](WE-Fidelity-Principles) before changing rendering code.
 
 ## Getting started
 
@@ -11,17 +11,17 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 |---|---|
 | [Building and running](Building-and-Running) | Xcode 26.3+, the macOS 26 SDK, the scheme, signing, isolated state |
 | [Environment variables](Environment-Variables) | Every `OWE_*` variable |
-| [[Contributing]] | Where code goes, the rules, commits and PRs |
+| [Contributing](Contributing) | Where code goes, the rules, commits and PRs |
 | [WE-fidelity principles](WE-Fidelity-Principles) | How behaviour is matched to Wallpaper Engine and verified |
 
 ## How it works
 
 | Page | Contents |
 |---|---|
-| [[Architecture]] | Modules, dependency rules, data flow, wallpaper instances |
+| [Architecture](Architecture) | Modules, dependency rules, data flow, wallpaper instances |
 | [Scene pipeline](Scene-Pipeline) | Format loaders, values and bindings, the renderer, the effect graph, render targets, text |
 | [Shader translator](Shader-Translator) | GLSL → SPIR-V → MSL in process, combos, caches, the binary archive |
-| [[Particles]] | GPU/CPU simulation parity, children, the budget |
+| [Particles](Particles) | GPU/CPU simulation parity, children, the budget |
 | [Models, puppets and lighting](Models-Puppets-and-Lighting) | 3D models, puppets, lights, shadows, reflections, bloom/HDR |
 | [SceneScript runtime](SceneScript-Runtime) | JavaScriptCore runtime, object table, extensions |
 | [Timelines and the SceneClock](Timelines-and-the-SceneClock) | Timeline evaluation and the per-wallpaper clock |
@@ -35,8 +35,8 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 
 | Page | Contents |
 |---|---|
-| [[Testing]] | Targeted, library, asset-gated and benchmark tests; CI |
-| [[Releasing]] | Signing, notarization, secrets, cutting a release |
+| [Testing](Testing) | Targeted, library, asset-gated and benchmark tests; CI |
+| [Releasing](Releasing) | Signing, notarization, secrets, cutting a release |
 | [Website and authoring skill](Website-and-Authoring-Skill) | `site/`, GitHub Pages, the wallpaper-authoring skill |
 | [Performance notes](Performance-Notes) | What the optimisation work found and changed |
 | [Roadmap and known issues](Roadmap-and-Known-Issues) | What's next and what's open |
@@ -58,4 +58,4 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 | `docs/releasing.md` | The release workflow |
 | `docs/own-assets-plan.md` | Research on an own shader and asset set (not implemented) |
 
-User guide: [[User Guide|User-Guide]]
+User guide: [User Guide](User-Guide)

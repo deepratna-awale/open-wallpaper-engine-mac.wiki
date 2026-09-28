@@ -27,7 +27,7 @@ open OpenWallpaperEngine.xcodeproj
 
 - **Debug builds sign with *Apple Development*.** macOS ties the Screen Recording grant (needed for audio) to the signature, and ad-hoc signing loses it on every rebuild.
 - Not on the project's team? Set your own team in *Signing & Capabilities* and **don't commit** that change. "Sign to Run Locally" also works, at the cost of re-granting audio access after rebuilds.
-- Release signing (Developer ID, notarization) happens in CI; see [[Releasing]].
+- Release signing (Developer ID, notarization) happens in CI; see [Releasing](Releasing).
 
 ### Entitlements
 
@@ -44,7 +44,7 @@ Scenes need WE's assets. Either:
 Scripts/fill-assets-cache.sh <WE install or its assets dir> [destination]
 ```
 
-The destination defaults to the app's cache in the default storage folder (`~/Documents/Open Wallpaper Engine/.owe-assets`). Point it at a folder of your own and set `OWE_ASSETS` to it to run the asset-dependent tests. **Nothing it copies may be committed.** See [[Assets system|Assets-System]].
+The destination defaults to the app's cache in the default storage folder (`~/Documents/Open Wallpaper Engine/.owe-assets`). Point it at a folder of your own and set `OWE_ASSETS` to it to run the asset-dependent tests. **Nothing it copies may be committed.** See [Assets system](Assets-System).
 
 ## Isolated state
 
@@ -77,7 +77,7 @@ Launch arguments (`-Key value`) still override defaults in the isolated suite, e
 | `OWE_LIBRARY` | Wallpaper library root(s) for library tests |
 | `OWE_STEAMCMD_SEARCH_ROOT` | Pretend no SteamCMD is installed, to try the installer |
 
-The full list is on [[Environment variables|Environment-Variables]].
+The full list is on [Environment variables](Environment-Variables).
 
 ## Logs while developing
 
@@ -89,4 +89,4 @@ Debug builds log at `.info` and above. Use `/usr/bin/log` (a bare `log` may be s
 
 Shaders the compiler rejected are written to `/tmp/owe-failed-shaders`.
 
-User guide: [[Installing]]
+User guide: [Installing](Installing)

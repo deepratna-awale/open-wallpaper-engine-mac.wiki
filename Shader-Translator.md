@@ -55,11 +55,11 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 > [!IMPORTANT]
 > **Bump `ShaderVariantTranslator.revision`** (in `Scene/Shaders/ShaderVariant.swift`) whenever translated output for the same input can change: prelude, rewriter, conversions, generated code. `ShaderVariantCacheTests` fails when the output changes without a bump. Bump `EffectPipelineArchive.revision` when what goes into the archive changes (e.g. descriptor fields).
 
-This is the project's rule 6, "Caches are versioned": see [[Contributing]].
+This is the project's rule 6, "Caches are versioned": see [Contributing](Contributing).
 
 ## HLSL and limits
 
 - WE's Direct3D-only HLSL sources are not used; the GLSL sources are.
 - Buffer bindings are renumbered densely so shaders fit Metal's 31 buffer slots.
 
-User guide: [[Settings › Plugins, Permissions, Diagnostics, About|Settings-Plugins-Permissions-Diagnostics-About]]
+User guide: [Settings › Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)

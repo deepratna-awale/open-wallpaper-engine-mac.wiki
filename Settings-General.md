@@ -14,11 +14,11 @@ The General tab holds startup, language, storage, Steam, privacy, appearance, di
 
 | Option | What it does |
 |---|---|
-| **Language** | **Follow System**, or one of 16 languages shown in their own names. A new language takes effect the next time OWE opens. See [[Languages]]. |
+| **Language** | **Follow System**, or one of 16 languages shown in their own names. A new language takes effect the next time OWE opens. See [Languages](Languages). |
 
 ## Wallpaper Storage
 
-Shows the storage folder, with **Choose...** and (for a custom folder) **Use Default Location**. A warning appears when the folder's drive isn't connected. See [[Wallpaper storage|Wallpaper-Storage]].
+Shows the storage folder, with **Choose...** and (for a custom folder) **Use Default Location**. A warning appears when the folder's drive isn't connected. See [Wallpaper storage](Wallpaper-Storage).
 
 ## Converted Wallpapers
 
@@ -27,15 +27,15 @@ Shows the storage folder, with **Choose...** and (for a custom folder) **Use Def
 | **Remove original packages after conversion** | Removes a wallpaper's original package once it has rendered from its unpacked files, reported no conversion warnings, and no other wallpaper depends on it |
 | **Reclaim Now** | Does that immediately and reports how many packages were removed |
 
-See [[Importing wallpapers|Importing-Wallpapers]].
+See [Importing wallpapers](Importing-Wallpapers).
 
 ## Steam Web API Key
 
-Needed to browse and search the Workshop. Enter it and click **Check & Save**; it is checked with Steam and stored in your Keychain. **Replace…** and **Remove** manage a saved key. Get one at <https://steamcommunity.com/dev/apikey>. See [[Steam Workshop|Steam-Workshop]].
+Needed to browse and search the Workshop. Enter it and click **Check & Save**; it is checked with Steam and stored in your Keychain. **Replace…** and **Remove** manage a saved key. Get one at <https://steamcommunity.com/dev/apikey>. See [Steam Workshop](Steam-Workshop).
 
 ## Privacy
 
-A short statement of what OWE keeps and contacts. See [[Privacy]].
+A short statement of what OWE keeps and contacts. See [Privacy](Privacy).
 
 ## macOS
 
@@ -69,7 +69,7 @@ A short statement of what OWE keeps and contacts. See [[Privacy]].
 |---|---|---|
 | **Video Framework** | Apple AVKit, Metal (effects apply to video) | Apple AVKit |
 
-Metal draws video through the scene renderer so effects and music sync apply to it. **Experimental.** See [[Video wallpapers|Video-Wallpapers]].
+Metal draws video through the scene renderer so effects and music sync apply to it. **Experimental.** See [Video wallpapers](Video-Wallpapers).
 
 ## Advanced
 
@@ -83,10 +83,10 @@ Metal draws video through the scene renderer so effects and music sync apply to 
 
 | Option | Choices | Default | What it does |
 |---|---|---|---|
-| **Log Level** | None, Errors Only, Verbose | None | How much the app writes to the system log. Errors are always logged; **Verbose** adds debug detail and per-frame metrics. See [[Troubleshooting]] for reading logs. |
+| **Log Level** | None, Errors Only, Verbose | None | How much the app writes to the system log. Errors are always logged; **Verbose** adds debug detail and per-frame metrics. See [Troubleshooting](Troubleshooting) for reading logs. |
 
 ## Reset
 
 **Reset Config › Reset** returns every setting to its default. Click **OK** to keep the reset.
 
-Read more (for developers): [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

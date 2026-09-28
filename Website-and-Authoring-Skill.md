@@ -36,6 +36,6 @@ It works in Claude Code (writes files, runs the helpers, validates) and in chat 
 
 Key rules it enforces, briefly: 2D scenes need `general.orthogonalprojection`; every object and effect needs a unique integer `id`; bloom is on when `bloom` is absent; built-in effects need their material and shader files in the project; never paste WE's files; `.mdl` models and puppet rigs can't be authored outside WE's editor.
 
-To install a result, see [[Importing wallpapers|Importing-Wallpapers]]. Use a non-numeric folder name (all-digit names are treated as Workshop IDs).
+To install a result, see [Importing wallpapers](Importing-Wallpapers). Use a non-numeric folder name (all-digit names are treated as Workshop IDs).
 
-User guide: [[FAQ]]
+User guide: [FAQ](FAQ)

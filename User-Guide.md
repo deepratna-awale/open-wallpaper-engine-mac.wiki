@@ -7,8 +7,8 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 | Page | What you will learn |
 |---|---|
 | [What is Open Wallpaper Engine?](What-Is-Open-Wallpaper-Engine) | What OWE is, what it plays and what it doesn't |
-| [[Requirements]] | macOS version, Steam ownership, permissions |
-| [[Installing]] | The download, first launch, Gatekeeper and the welcome sheet |
+| [Requirements](Requirements) | macOS version, Steam ownership, permissions |
+| [Installing](Installing) | The download, first launch, Gatekeeper and the welcome sheet |
 
 ## Assets and Steam
 
@@ -25,27 +25,27 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 | [Importing wallpapers](Importing-Wallpapers) | Folders, zip files, videos and web URLs |
 | [Wallpaper storage](Wallpaper-Storage) | Where wallpapers live and how to move them |
 | [Steam Workshop](Steam-Workshop) | Browsing, filters, downloads, dependencies and the Web API key |
-| [[Playlists]] | Rotating wallpapers on a timer |
+| [Playlists](Playlists) | Rotating wallpapers on a timer |
 | [Displays and playback rules](Displays-and-Playback-Rules) | A wallpaper per display, pausing, and battery/fullscreen rules |
 
 ## Wallpaper types
 
-- [[Scene wallpapers|Scene-Wallpapers]]
-- [[Video wallpapers|Video-Wallpapers]]
-- [[Web wallpapers|Web-Wallpapers]]
+- [Scene wallpapers](Scene-Wallpapers)
+- [Video wallpapers](Video-Wallpapers)
+- [Web wallpapers](Web-Wallpapers)
 
 ## Settings and tools
 
-- [[Settings overview|Settings]], with [[Performance|Settings-Performance]], [[General|Settings-General]] and [[the other tabs|Settings-Plugins-Permissions-Diagnostics-About]]
-- [[Scene Inspector|Scene-Inspector]]
-- [[Menu bar and keyboard shortcuts|Menu-Bar-and-Keyboard-Shortcuts]]
-- [[Languages]]
+- [Settings overview](Settings), with [Performance](Settings-Performance), [General](Settings-General) and [the other tabs](Settings-Plugins-Permissions-Diagnostics-About)
+- [Scene Inspector](Scene-Inspector)
+- [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
+- [Languages](Languages)
 
 ## Help
 
-- [[Privacy]]
-- [[Troubleshooting]]
-- [[FAQ]]
-- [[Legal and credits|Legal-and-Credits]]
+- [Privacy](Privacy)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Legal and credits](Legal-and-Credits)
 
-Read more (for developers): [[Developer Guide|Developer-Guide]]
+Read more (for developers): [Developer Guide](Developer-Guide)

@@ -25,6 +25,6 @@ What you need to run Open Wallpaper Engine, and what each optional part is for.
 
 ## What works without Steam
 
-Video and web wallpapers you already have can be imported and played without Steam or Wallpaper Engine. See [[Importing wallpapers|Importing-Wallpapers]].
+Video and web wallpapers you already have can be imported and played without Steam or Wallpaper Engine. See [Importing wallpapers](Importing-Wallpapers).
 
-Read more (for developers): [[Building and running|Building-and-Running]]
+Read more (for developers): [Building and running](Building-and-Running)

@@ -30,4 +30,4 @@ Each display keeps its own page (a `WKWebView` can't be in two windows); only th
 
 With **Adjust Menu Bar Color** on, a snapshot of the page is set as the macOS desktop picture of its display, so the menu bar tint matches.
 
-User guide: [[Video wallpapers|Video-Wallpapers]] and [[Web wallpapers|Web-Wallpapers]]
+User guide: [Video wallpapers](Video-Wallpapers) and [Web wallpapers](Web-Wallpapers)

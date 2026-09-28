@@ -19,11 +19,11 @@ In **Details › Properties** for a video:
 | **Volume** | The video's own volume |
 | **Video Speed** / **Audio Speed** | Playback rates, with a toggle to link them |
 
-The menu bar's **Mute** and **Pause** apply to videos too, and so do the [[playback rules|Displays-and-Playback-Rules]], per display. Only one desktop video wallpaper outputs audio, to avoid doubled sound. A video shown on several displays uses one player.
+The menu bar's **Mute** and **Pause** apply to videos too, and so do the [playback rules](Displays-and-Playback-Rules), per display. Only one desktop video wallpaper outputs audio, to avoid doubled sound. A video shown on several displays uses one player.
 
 ## Music sync
 
-Video wallpapers can move with the music: **Sync Video to Music** in Details (User Scene Settings) drives **zoom**, **tilt** and **saturation** from the sound your Mac plays. It needs the [[Screen & System Audio Recording permission|Settings-Plugins-Permissions-Diagnostics-About]]. A video with its own soundtrack follows that; when it is silent, it follows whatever else is playing.
+Video wallpapers can move with the music: **Sync Video to Music** in Details (User Scene Settings) drives **zoom**, **tilt** and **saturation** from the sound your Mac plays. It needs the [Screen & System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About). A video with its own soundtrack follows that; when it is silent, it follows whatever else is playing.
 
 ## WebM limits
 
@@ -40,6 +40,6 @@ WebM plays through WebKit, confined to the wallpaper's folder (no network). **Pl
 
 ## Adding videos
 
-Use **+ › Add Video Wallpaper…**, drag a file onto the Installed grid, or add a link with **+ › Add Video/Image URL…**. See [[Importing wallpapers|Importing-Wallpapers]].
+Use **+ › Add Video Wallpaper…**, drag a file onto the Installed grid, or add a link with **+ › Add Video/Image URL…**. See [Importing wallpapers](Importing-Wallpapers).
 
-Read more (for developers): [[Video and web internals|Video-and-Web-Internals]]
+Read more (for developers): [Video and web internals](Video-and-Web-Internals)

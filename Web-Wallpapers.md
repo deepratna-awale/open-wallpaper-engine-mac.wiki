@@ -14,13 +14,13 @@
 | **External embeds** | Pages may embed online content such as YouTube or Vimeo |
 | **Compatibility patches** | Wallpaper Engine's own per-item compatibility patches (from its assets) are applied to the pages they are written for |
 
-Audio needs the [[Screen & System Audio Recording permission|Settings-Plugins-Permissions-Diagnostics-About]].
+Audio needs the [Screen & System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About).
 
 ## Several displays
 
 A web page can only be in one window, so each display runs its own copy of the page. Only the page on the wallpaper's **audible display** plays sound; the others are muted.
 
 > [!CAUTION]
-> A web wallpaper is a web page, and may load its own online content. Opening an external web page as a wallpaper shows a malware warning first. See [[Importing wallpapers|Importing-Wallpapers]] and [[Privacy]].
+> A web wallpaper is a web page, and may load its own online content. Opening an external web page as a wallpaper shows a malware warning first. See [Importing wallpapers](Importing-Wallpapers) and [Privacy](Privacy).
 
-Read more (for developers): [[Video and web internals|Video-and-Web-Internals]]
+Read more (for developers): [Video and web internals](Video-and-Web-Internals)

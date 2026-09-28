@@ -28,7 +28,7 @@ That's all. Web wallpapers are web pages and **may load their own online content
 > [!IMPORTANT]
 > Your Steam **password and Steam Guard code go straight to SteamCMD**, Valve's official tool. OWE **never stores, logs or sends them anywhere else**. It remembers only your **account name**, to reuse SteamCMD's saved login.
 
-- You can avoid typing your password into OWE entirely by [[logging in via Terminal|SteamCMD-and-Steam-Login]].
+- You can avoid typing your password into OWE entirely by [logging in via Terminal](SteamCMD-and-Steam-Login).
 - The Steam Web API key is checked with Steam, kept in your Keychain, and sent to Steam only in a request header, never in a URL.
 
 ## Permissions
@@ -37,4 +37,4 @@ That's all. Web wallpapers are web pages and **may load their own online content
 - **Now Playing** reads the current track locally from macOS, only while **Media integration support** is on.
 - File access: OWE reads the folders you choose to import or store wallpapers in.
 
-Read more (for developers): [[Workshop and Steam integration|Workshop-and-Steam-Integration]]
+Read more (for developers): [Workshop and Steam integration](Workshop-and-Steam-Integration)

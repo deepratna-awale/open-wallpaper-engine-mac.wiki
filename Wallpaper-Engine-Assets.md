@@ -34,7 +34,7 @@ Open **Settings** (⌘, or the menu bar icon), then the **Assets** tab. Changes 
 
 ## Install from Steam, step by step
 
-1. Make sure you are logged in to Steam in the **Workshop** tab with an account that **owns Wallpaper Engine** (see [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]]).
+1. Make sure you are logged in to Steam in the **Workshop** tab with an account that **owns Wallpaper Engine** (see [SteamCMD and Steam login](SteamCMD-and-Steam-Login)).
 2. Open **Settings › Assets** and click **Install from Steam**.
 3. OWE asks SteamCMD to download Wallpaper Engine (Steam app 431960) with your saved login.
 4. It copies the subset scenes use into the assets copy, then deletes the rest of the download.
@@ -47,7 +47,7 @@ What is kept: effect manifests (without editor preview art), GLSL shaders and sh
 
 ## Where the copy lives
 
-The downloaded copy lives in your [[Wallpaper storage|Wallpaper-Storage]] folder, in a hidden folder named `.owe-assets` (by default `~/Documents/Open Wallpaper Engine/.owe-assets`). The copy belongs to the storage folder in use. Moving your library to another folder moves the wallpapers but not this hidden folder, so install the assets again afterwards if **Status** shows **Missing**.
+The downloaded copy lives in your [Wallpaper storage](Wallpaper-Storage) folder, in a hidden folder named `.owe-assets` (by default `~/Documents/Open Wallpaper Engine/.owe-assets`). The copy belongs to the storage folder in use. Moving your library to another folder moves the wallpapers but not this hidden folder, so install the assets again afterwards if **Status** shows **Missing**.
 
 ## Which copy is used
 
@@ -71,6 +71,6 @@ OWE looks for assets in this order:
 | The download fails straight away | Check that the account owns Wallpaper Engine, and that the storage volume is connected and has space. |
 | Chosen folder refused | Choose the Wallpaper Engine install folder or its `assets` folder; it must contain `shaders` and `effects`. |
 
-More in [[Troubleshooting]].
+More in [Troubleshooting](Troubleshooting).
 
-Read more (for developers): [[Assets system|Assets-System]]
+Read more (for developers): [Assets system](Assets-System)

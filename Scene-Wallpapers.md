@@ -3,7 +3,7 @@
 **Scene** wallpapers are Wallpaper Engine's native format and the most common type on the Workshop: layered artwork with effects, particles, text, timelines, scripts, 3D models, lights and sound. Open Wallpaper Engine renders them natively with **Metal**, through each wallpaper's **own shaders** translated to Metal.
 
 > [!IMPORTANT]
-> Scenes need the [[Wallpaper Engine assets|Wallpaper-Engine-Assets]] from your Steam copy. Without them, a scene says it needs them.
+> Scenes need the [Wallpaper Engine assets](Wallpaper-Engine-Assets) from your Steam copy. Without them, a scene says it needs them.
 
 ![Dance Club, an audio-reactive scene](images/live-dance-club.jpg)
 
@@ -24,7 +24,7 @@
 - Child systems (including ones triggered by their parent's particles), emitter bursts, delays, periodic emission, emitting from a layer's image.
 - Turbulence, attractors, vortex and boid motion, ropes and trails, collision (including with a model's bones), audio response, rotation about every axis.
 - Particle settings bound to user properties.
-- The [[Particle Budget|Settings-Performance]] can thin very heavy systems.
+- The [Particle Budget](Settings-Performance) can thin very heavy systems.
 
 ### Animation
 - **Timelines**: keyframe and texture (sprite sheet) animations follow Wallpaper Engine's single, loop and mirror rules.
@@ -43,27 +43,27 @@
 - Scripts can create layers, particle systems and sounds, move the fog, drive bloom, and pose puppets and models.
 
 ### Audio and media
-- **Audio-reactive** layers, effects, particles and scripts, from a spectrum computed the way Wallpaper Engine computes it, in stereo. Needs the [[Screen & System Audio Recording permission|Settings-Plugins-Permissions-Diagnostics-About]].
+- **Audio-reactive** layers, effects, particles and scripts, from a spectrum computed the way Wallpaper Engine computes it, in stereo. Needs the [Screen & System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About).
 - **Sound layers** play on the scene's clock, with spatial sound placed as in Wallpaper Engine. **Scene Music** in Details turns a scene's own music on or off and sets its volume.
-- **Now Playing**: scenes receive the current track (title, artist, album art) and playback state on **macOS 15.4 or later**, when **Media integration support** is on in [[Settings › General|Settings-General]].
+- **Now Playing**: scenes receive the current track (title, artist, album art) and playback state on **macOS 15.4 or later**, when **Media integration support** is on in [Settings › General](Settings-General).
 
 ### Properties
 - The author's properties show in Details: sliders, checkboxes, lists, text, colours, and file/folder pickers, honouring their conditions, text rows and slider formats.
 - Any property can **Sync to Music**, pulsing with the audio by an amount you choose.
-- Properties are kept per display unless you [[sync them|Displays-and-Playback-Rules]]. **Reset** returns them to the author's defaults.
+- Properties are kept per display unless you [sync them](Displays-and-Playback-Rules). **Reset** returns them to the author's defaults.
 
 ## Tuning a scene
 
 - **Placement** in Details: Fill, Fit, Center, Stretch or Zoom.
 - **User Scene Settings** in Details: Animation Speed, adjustments, parallax and user text.
-- **The [[Scene Inspector|Scene-Inspector]]** shows every object and lets you edit it live.
-- **[[Performance settings|Settings-Performance]]** trade quality for speed.
+- **The [Scene Inspector](Scene-Inspector)** shows every object and lets you edit it live.
+- **[Performance settings](Settings-Performance)** trade quality for speed.
 
 ## Limits
 
 - `application` wallpapers are not supported.
-- Scene support is broad but still growing. A wallpaper that stalls or crashes the app is skipped on the next launch and marked in the library (see [[Troubleshooting]]).
+- Scene support is broad but still growing. A wallpaper that stalls or crashes the app is skipped on the next launch and marked in the library (see [Troubleshooting](Troubleshooting)).
 - Performance, quality and anti-aliasing settings are designed for scenes and have limited effect on video and web wallpapers.
-- Known gaps are tracked in [[Roadmap and known issues|Roadmap-and-Known-Issues]].
+- Known gaps are tracked in [Roadmap and known issues](Roadmap-and-Known-Issues).
 
-Read more (for developers): [[Scene pipeline|Scene-Pipeline]], [[Shader translator|Shader-Translator]], [[Particles]], [[Models, puppets and lighting|Models-Puppets-and-Lighting]], [[SceneScript runtime|SceneScript-Runtime]]
+Read more (for developers): [Scene pipeline](Scene-Pipeline), [Shader translator](Shader-Translator), [Particles](Particles), [Models, puppets and lighting](Models-Puppets-and-Lighting), [SceneScript runtime](SceneScript-Runtime)

@@ -31,7 +31,7 @@ The default duration is 5 minutes.
 
 - Without **Shuffle**, the playlist plays in list order. At the end it stops unless **Repeat** is on.
 - With **Shuffle**, the next wallpaper is chosen at random among the playable ones.
-- Auto-advance **skips** wallpapers flagged by safe restart (see [[Troubleshooting]]).
+- Auto-advance **skips** wallpapers flagged by safe restart (see [Troubleshooting](Troubleshooting)).
 - After an unclean exit, the playlist stays paused at launch until you retry.
 
-Read more (for developers): [[Architecture]] (`Library/WallpaperPlaylist`)
+Read more (for developers): [Architecture](Architecture) (`Library/WallpaperPlaylist`)

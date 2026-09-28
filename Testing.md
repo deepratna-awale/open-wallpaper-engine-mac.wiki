@@ -26,7 +26,7 @@ xcodebuild test -project OpenWallpaperEngine.xcodeproj -scheme OpenWallpaperEngi
   -only-testing:OpenWallpaperEngineTests/ShaderVariantCacheTests
 ```
 
-Environment variables reach the test host through `xcodebuild` with the `TEST_RUNNER_` prefix. The full list is on [[Environment variables|Environment-Variables]].
+Environment variables reach the test host through `xcodebuild` with the `TEST_RUNNER_` prefix. The full list is on [Environment variables](Environment-Variables).
 
 ## Test tiers
 
@@ -78,4 +78,4 @@ Rule of thumb: in tests, give expected values explicit types and keep arithmetic
 
 Run the full suite with `TEST_RUNNER_OWE_ASSETS` set, so the asset-dependent tests run too (CI can't run them).
 
-User guide: [[Troubleshooting]]
+User guide: [Troubleshooting](Troubleshooting)

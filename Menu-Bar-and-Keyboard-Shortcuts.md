@@ -57,4 +57,4 @@ The keys work while the menu is open (with ⌘). The **Dock menu** offers the sa
 > [!NOTE]
 > "Assign Hotkey" in a tile's context menu is a placeholder and not available yet.
 
-Read more (for developers): [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

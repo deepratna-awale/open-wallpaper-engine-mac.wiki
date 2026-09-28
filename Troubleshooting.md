@@ -8,9 +8,9 @@ Scenes need Wallpaper Engine's assets from your Steam copy.
 
 1. Open **Settings › Assets** (or **Set Up Assets…** in the menu bar menu).
 2. Check **Status**. If it says **Missing**, click **Install from Steam** (log in on the Workshop tab first) or **Choose Folder…**.
-3. After moving your [[storage folder|Wallpaper-Storage]], install the assets again if needed.
+3. After moving your [storage folder](Wallpaper-Storage), install the assets again if needed.
 
-See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
+See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 
 ## A wallpaper won't play
 
@@ -26,20 +26,20 @@ See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
 ## Black screen or no wallpaper
 
 - Open **Displays** and check the display is **Enabled** and has a wallpaper.
-- Check the [[playback rules|Displays-and-Playback-Rules]]: **Stop (free memory)** hides a display's wallpaper while the rule applies (e.g. on battery or a fullscreen app).
+- Check the [playback rules](Displays-and-Playback-Rules): **Stop (free memory)** hides a display's wallpaper while the rule applies (e.g. on battery or a fullscreen app).
 - Check that **Pause** in the menu bar menu isn't on.
 - After an unclean exit, the previous wallpapers are **not** restored automatically (see safe restart).
 - A scene without assets shows that it needs them.
 
 ## Audio-reactive wallpapers don't move
 
-- Grant **Screen & System Audio Recording** in [[Settings › Permissions|Settings-Plugins-Permissions-Diagnostics-About]], then click **Recheck**. No restart is needed.
+- Grant **Screen & System Audio Recording** in [Settings › Permissions](Settings-Plugins-Permissions-Diagnostics-About), then click **Recheck**. No restart is needed.
 - Without the permission, wallpapers receive silence.
 - Something must actually be playing on the Mac.
 
 ## Now Playing shows nothing
 
-- Turn on **Media integration support** in [[Settings › General|Settings-General]].
+- Turn on **Media integration support** in [Settings › General](Settings-General).
 - The live session needs macOS 15.4 or later.
 
 ## Performance
@@ -51,7 +51,7 @@ See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
 | The first load of a scene is slow | Shaders are translated the first time a scene uses them, then cached. Later loads are fast. |
 | Several displays | One wallpaper on several displays with the same properties renders once; different properties run separately |
 
-See [[Settings › Performance|Settings-Performance]].
+See [Settings › Performance](Settings-Performance).
 
 ## Safe restart
 
@@ -73,7 +73,7 @@ OWE protects you from a wallpaper that crashes, hangs or bogs down the Mac:
 | Downloads fail "isn't connected" | Connect the storage drive, or choose another [storage folder](Wallpaper-Storage) |
 | Workshop won't browse | Add a [Steam Web API key](Steam-Workshop) |
 
-More in [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]].
+More in [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
 
 ## Reading the logs
 
@@ -108,4 +108,4 @@ Open an issue at <https://github.com/deepratna-awale/wallpaper-engine-mac/issues
 - the relevant log lines and, for shader problems, the files from `/tmp/owe-failed-shaders`;
 - the values from **Settings › Diagnostics**.
 
-Read more (for developers): [[Testing]] and [[WE-fidelity principles|WE-Fidelity-Principles]]
+Read more (for developers): [Testing](Testing) and [WE-fidelity principles](WE-Fidelity-Principles)

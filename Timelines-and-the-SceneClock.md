@@ -16,7 +16,7 @@ A rate change affects only the next step, so animations never jump.
 
 ### Pausing
 
-A pause **eases** the rate to 0, as WE does (a fraction of the gap each frame), and the displays stop drawing only once it has reached 0. This applies to the app's Pause and to the [[playback rules|Displays-and-Playback-Rules]] pausing every display a wallpaper shows on. A single display paused while others play the same instance freezes at once, since its frames are the instance's.
+A pause **eases** the rate to 0, as WE does (a fraction of the gap each frame), and the displays stop drawing only once it has reached 0. This applies to the app's Pause and to the [playback rules](Displays-and-Playback-Rules) pausing every display a wallpaper shows on. A single display paused while others play the same instance freezes at once, since its frames are the instance's.
 
 The Animation Speed is read from the instance's own property store (`ScenePlaybackSpeed`). Sound layers' timers take the scene step.
 
@@ -49,4 +49,4 @@ The library's timelines cost under 4 µs a frame: no allocation or keyed lookup 
 
 `SceneRenderPrimitivesTests` (the clock), `ScenePlaybackEaseTests`, `TimelineRenderTests`, `TimelineLibrarySweepTests`, `TimelineLibraryRenderTests`, `AudioSpectrumTests.testPlaybackRateScalesTheAnalyzersStep`.
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]] and [[Displays and playback rules|Displays-and-Playback-Rules]]
+User guide: [Scene wallpapers](Scene-Wallpapers) and [Displays and playback rules](Displays-and-Playback-Rules)

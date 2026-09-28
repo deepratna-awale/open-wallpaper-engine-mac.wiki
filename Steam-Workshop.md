@@ -1,6 +1,6 @@
 # Steam Workshop
 
-The **Workshop** tab lets you browse, search and download Wallpaper Engine wallpapers from the Steam Workshop without leaving the app. Downloads go through [[SteamCMD|SteamCMD-and-Steam-Login]] with your Steam account, which **must own Wallpaper Engine**.
+The **Workshop** tab lets you browse, search and download Wallpaper Engine wallpapers from the Steam Workshop without leaving the app. Downloads go through [SteamCMD](SteamCMD-and-Steam-Login) with your Steam account, which **must own Wallpaper Engine**.
 
 ![The Workshop tab](images/workshop.jpg)
 
@@ -9,7 +9,7 @@ The **Workshop** tab lets you browse, search and download Wallpaper Engine wallp
 | You need | Why | Where |
 |---|---|---|
 | SteamCMD | Downloads | Installed automatically; see [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
-| A Steam login | Downloads | The login form on the Workshop tab, or Terminal |
+| [A Steam login](SteamCMD-and-Steam-Login) | Downloads | The login form on the Workshop tab, or Terminal |
 | A Steam Web API key | Browsing and searching | See [below](#the-steam-web-api-key) |
 
 ## Browsing and searching
@@ -67,7 +67,7 @@ Some Workshop wallpapers need other Workshop items (asset packs, shared effects)
 - **Missing dependencies download automatically.** Details also shows a banner ("This wallpaper needs N other Workshop items to render correctly.") with **Download All** and each item's status.
 - Items downloaded **only as a dependency** are kept on disk but not listed in Installed. Download one yourself and it becomes yours and is listed.
 - When you delete a wallpaper, dependency-only items that nothing else uses are **removed**.
-- Every download, dependencies included, lands in the [[storage folder|Wallpaper-Storage]].
+- Every download, dependencies included, lands in the [storage folder](Wallpaper-Storage).
 
 ## The Steam Web API key
 
@@ -82,8 +82,8 @@ Browsing and searching the Workshop needs a free **Steam Web API key**.
 
 ## Related pages
 
-- [[Library and Installed|Library-and-Installed]]
-- [[Playlists]]
-- [[Privacy]]
+- [Library and Installed](Library-and-Installed)
+- [Playlists](Playlists)
+- [Privacy](Privacy)
 
-Read more (for developers): [[Workshop and Steam integration|Workshop-and-Steam-Integration]]
+Read more (for developers): [Workshop and Steam integration](Workshop-and-Steam-Integration)

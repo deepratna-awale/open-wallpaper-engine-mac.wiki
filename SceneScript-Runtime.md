@@ -29,7 +29,7 @@ JavaScript-side code lives in bundled `.js` resources, not Swift strings.
 - Sound layers under script control; `localStorage`; timers.
 - Cursor events (`cursorMove`, `cursorDown`, `cursorUp`, `cursorClick`, `cursorEnter`, `cursorLeave`) on solid layers with hit testing, in scene space; clicks count only on the wallpaper.
 - Live left/right `registerAudioBuffers` (16/32/64 bands).
-- Now Playing on macOS 15.4+ (see [[Audio system|Audio-System]]).
+- Now Playing on macOS 15.4+ (see [Audio system](Audio-System)).
 - WE's JS modules and classes (`WEMath`, `WEVector`, `WEColor`, Vec/Mat) from the assets.
 - Puppet and model posing through the animation-layer and bone APIs.
 - Return values converted as WE converts them (vectors, numbers, strings, flags).
@@ -46,4 +46,4 @@ JavaScript-side code lives in bundled `.js` resources, not Swift strings.
 - Animation layers and bones are complete with models and puppets; WP12's remaining items are tracked in the plan.
 - A particle rate bound to a script can cost 0.5–4 ms a frame in the script engine.
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]]
+User guide: [Scene wallpapers](Scene-Wallpapers)

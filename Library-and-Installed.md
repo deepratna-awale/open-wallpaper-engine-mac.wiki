@@ -1,12 +1,12 @@
 # Library and Installed
 
-The **Installed** tab is your wallpaper library: every wallpaper in your [[storage folder|Wallpaper-Storage]], shown as a grid with filters on the left and a **Details** panel on the right. This page covers browsing, filtering, searching, the Details panel, resetting properties and deleting.
+The **Installed** tab is your wallpaper library: every wallpaper in your [storage folder](Wallpaper-Storage), shown as a grid with filters on the left and a **Details** panel on the right. This page covers browsing, filtering, searching, the Details panel, resetting properties and deleting.
 
 ![The Installed tab with the Details panel](images/library-installed.jpg)
 
 ## The main window
 
-The toolbar holds four tabs: **Installed**, **Workshop**, **Downloads** and **Playlists**. Its buttons show or hide the filter sidebar and the Details panel, open **Displays** ([[Display Settings|Displays-and-Playback-Rules]]) and **Settings**.
+The toolbar holds four tabs: **Installed**, **Workshop**, **Downloads** and **Playlists**. Its buttons show or hide the filter sidebar and the Details panel, open **Displays** ([Display Settings](Displays-and-Playback-Rules)) and **Settings**.
 
 > [!TIP]
 > Closing the main window puts it into a power-saving state ("Power Saving Mode, Sleeping..."): its contents are torn down while the wallpapers keep playing. Reopen it from the Dock or the menu bar.
@@ -30,7 +30,7 @@ Installed lists what Wallpaper Engine lists: items whose `project.json` type is 
 | Open the folder | Right-click › **Open in Finder**, or the background's **Open All in Finder** |
 | Create a playlist from the selection | **Create Playlist** under the grid |
 
-Each tile shows its preview (animated GIFs play when the **Animates** plugin is on and the app is active), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [[Troubleshooting]]). The grid is paged to fit the window.
+Each tile shows its preview (animated GIFs play when the **Animates** plugin is on and the app is active), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [Troubleshooting](Troubleshooting)). The grid is paged to fit the window.
 
 ### Tile context menu
 
@@ -64,14 +64,14 @@ Show the filter sidebar with the toolbar button or **View › Show Filter Result
 Within a group, any checked option matches. Groups narrow the results together. A group with everything checked doesn't filter; one with nothing checked matches nothing.
 
 > [!NOTE]
-> The tags come from the wallpaper's `project.json` and, for Workshop items, from Steam. When `project.json` has at most one tag, OWE fetches the item's Workshop tags in the background (only if you set a [[Steam Web API key|Steam-Workshop]]) and remembers them for offline use. The Workshop tab has an extra **Match all (AND) / Match any (OR)** toggle for genres; see [[Steam Workshop|Steam-Workshop]].
+> The tags come from the wallpaper's `project.json` and, for Workshop items, from Steam. When `project.json` has at most one tag, OWE fetches the item's Workshop tags in the background (only if you set a [Steam Web API key](Steam-Workshop)) and remembers them for offline use. The Workshop tab has an extra **Match all (AND) / Match any (OR)** toggle for genres; see [Steam Workshop](Steam-Workshop).
 
 ## The Details panel
 
 Select a wallpaper to see it in **Details**:
 
 - **Preview**, **title** (double-click to rename; Return saves it to `project.json`), **author** (click to see their Workshop items), favourite heart with subscriber count, **type** and **size on disk**, and **tag pills** (hover a tag to remove it, "+" to add one).
-- **Set Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it. **Scene Inspector** opens the [[Scene Inspector|Scene-Inspector]].
+- **Set Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it. **Scene Inspector** opens the [Scene Inspector](Scene-Inspector).
 - **Properties**: Age Rating (local wallpapers), **Placement** (Fill, Fit, Center, Stretch, Zoom); for videos **Volume**, **Video Speed** and **Audio Speed** with a link toggle; for scenes a **missing dependencies** banner (**Download All**) and **Scene Music** with its volume.
 - **Wallpaper Settings**: the properties the author exposed (sliders, checkboxes, lists, text, colours, file and folder pickers), each with an optional **Sync to Music** and amount. Double-click a slider to reset it.
 - **User Scene Settings**: OWE's own adjustments such as Animation Speed, parallax and user text.
@@ -83,7 +83,7 @@ Select a wallpaper to see it in **Details**:
 
 - Wallpaper Settings go back to the author's `project.json` values; User Scene Settings to OWE's defaults.
 - Music sync on a property is dropped, and so are the wallpaper's **Scene Inspector edits**.
-- It resets the displays an edit would reach: all of them while [[properties are synced|Displays-and-Playback-Rules]], otherwise the selected display(s).
+- It resets the displays an edit would reach: all of them while [properties are synced](Displays-and-Playback-Rules), otherwise the selected display(s).
 - Video Volume/Speed/Placement, Scene Music and Sync Video to Music keep their values.
 
 The running wallpaper updates at once.
@@ -96,7 +96,7 @@ The running wallpaper updates at once.
 
 ## Related pages
 
-- [[Importing wallpapers|Importing-Wallpapers]] and [[Wallpaper storage|Wallpaper-Storage]]
-- [[Steam Workshop|Steam-Workshop]] and [[Playlists]]
+- [Importing wallpapers](Importing-Wallpapers) and [Wallpaper storage](Wallpaper-Storage)
+- [Steam Workshop](Steam-Workshop) and [Playlists](Playlists)
 
-Read more (for developers): [[Architecture]] and [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [Architecture](Architecture) and [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

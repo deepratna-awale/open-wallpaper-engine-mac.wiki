@@ -57,4 +57,4 @@ What the optimisation work measured and changed. Figures come from `docs/roadmap
 | `OWESignpost` | Signposts are always emitted and cost nothing unless Instruments is recording |
 | Log Level **Verbose** | Turns on per-frame metrics (`OWEFrameMetrics`) |
 
-User guide: [[Settings › Performance|Settings-Performance]]
+User guide: [Settings › Performance](Settings-Performance)

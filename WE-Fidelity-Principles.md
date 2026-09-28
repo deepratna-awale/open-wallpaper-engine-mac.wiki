@@ -6,7 +6,7 @@ Open Wallpaper Engine's goal is to run **every Wallpaper Engine wallpaper except
 
 ### 1. WE's behaviour, not a look-alike
 
-Wallpaper Engine's own shaders, effect definitions, materials and formats are the reference. OWE runs WE's GLSL through the [[shader translator|Shader-Translator]] instead of hand-written Metal "equivalents". The early renderer had around 48 native approximations; they were technical debt and have been replaced by WE's own passes.
+Wallpaper Engine's own shaders, effect definitions, materials and formats are the reference. OWE runs WE's GLSL through the [shader translator](Shader-Translator) instead of hand-written Metal "equivalents". The early renderer had around 48 native approximations; they were technical debt and have been replaced by WE's own passes.
 
 ### 2. No per-name hacks
 
@@ -24,7 +24,7 @@ Render on the GPU. Don't silently cap effects, passes, shaders or particles. Whe
 
 ### 5. Loud failures and honest caches
 
-A shader that fails, a layer that can't decode, a script that throws: logged once, with the wallpaper, layer and reason. Caches are keyed on their inputs and a code revision. See [[Contributing]].
+A shader that fails, a layer that can't decode, a script that throws: logged once, with the wallpaper, layer and reason. Caches are keyed on their inputs and a code revision. See [Contributing](Contributing).
 
 ### 6. Per-instance state
 
@@ -46,4 +46,4 @@ Wallpaper Engine is a Windows app and cannot run on the development Macs. Ground
 
 Where the evidence leaves a value open, the plans mark it as open or as an inference, instead of guessing silently. Items that need new captures are listed under "needs WE ground truth" in `docs/test-risks.md`.
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]]
+User guide: [Scene wallpapers](Scene-Wallpapers)

@@ -38,9 +38,9 @@ The app icon is an Icon Composer bundle (`Resources/AppIcon.icon`) rendered with
 | Files | Application Support and Caches | `AppStorageLocation.current.supportDirectory` / `.cachesDirectory` |
 | Secrets | Keychain | `Core/Keychain` (`KeychainStore`, `KeychainSecret`) |
 
-- **Never use `UserDefaults.standard`** or hard-coded paths. `UserDefaults.app` is `AppStorageLocation.current.defaults`, which is the isolated suite in tests and `OWE_ISOLATED_STATE` copies (see [[Building and running|Building-and-Running]]).
+- **Never use `UserDefaults.standard`** or hard-coded paths. `UserDefaults.app` is `AppStorageLocation.current.defaults`, which is the isolated suite in tests and `OWE_ISOLATED_STATE` copies (see [Building and running](Building-and-Running)).
 - `GlobalSettings` decodes each field on its own with a default, so an old or partial saved value still loads; some keys keep legacy names (e.g. `msaa`, `postProcessingQuality`, `reflection`).
 - **Typed keys only**: don't add new `"_owe_…"` string keys; add a case to the typed settings or property identifiers.
 - Per-frame render settings apply without rebuilding the scene's content.
 
-User guide: [[Settings overview|Settings]] and [[Languages]]
+User guide: [Settings overview](Settings) and [Languages](Languages)

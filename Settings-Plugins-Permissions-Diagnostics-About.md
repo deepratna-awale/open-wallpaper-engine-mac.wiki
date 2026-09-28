@@ -39,6 +39,6 @@ Values can be selected and copied, which is useful in bug reports.
 
 ## About
 
-The About page (also **Open Wallpaper Engine › About Open Wallpaper Engine**) shows the app icon, name, version, and the contributors with their GitHub links: Haren Chen (original creator), MrWindDog (upstream maintainer), Chen Chia Yang (scene rendering, Workshop, multi-display), Deepratna Awale, 1ris_W (Chinese i18n) and Klaus Zhu (original logo design). See [[Legal and credits|Legal-and-Credits]].
+The About page (also **Open Wallpaper Engine › About Open Wallpaper Engine**) shows the app icon, name, version, and the contributors with their GitHub links: Haren Chen (original creator), MrWindDog (upstream maintainer), Chen Chia Yang (scene rendering, Workshop, multi-display), Deepratna Awale, 1ris_W (Chinese i18n) and Klaus Zhu (original logo design). See [Legal and credits](Legal-and-Credits).
 
-Read more (for developers): [[Audio system|Audio-System]] and [[Shader translator|Shader-Translator]]
+Read more (for developers): [Audio system](Audio-System) and [Shader translator](Shader-Translator)

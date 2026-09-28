@@ -57,6 +57,6 @@ Every `OWE_*` environment variable in the code. The app reads three; the rest co
 | `OWE_TIMELINE_COST_REPORT` | `TimelineCostTests` | Write the timeline cost table |
 | `OWE_REPLAY_REPORT` | `SceneScriptCorpusReplayTests` | Write the corpus replay report |
 
-See [[Testing]] for how these fit together.
+See [Testing](Testing) for how these fit together.
 
-User guide: [[Troubleshooting]]
+User guide: [Troubleshooting](Troubleshooting)

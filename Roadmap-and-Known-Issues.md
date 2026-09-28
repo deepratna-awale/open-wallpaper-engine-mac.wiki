@@ -57,4 +57,4 @@ A summary of [`docs/roadmap.md`](https://github.com/deepratna-awale/wallpaper-en
 
 Blocked on WE ground truth: see "needs WE ground truth" in `docs/test-risks.md`.
 
-User guide: [[Troubleshooting]]
+User guide: [Troubleshooting](Troubleshooting)

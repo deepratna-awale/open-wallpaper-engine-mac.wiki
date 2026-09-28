@@ -54,4 +54,4 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 
 For installed items whose `project.json` has at most one tag: read once with GetPublishedFileDetails (50 IDs per request, one request at a time, throttled), only with a key; re-read when a later `time_updated` is seen. Offline, stored tags are used.
 
-User guide: [[Steam Workshop|Steam-Workshop]] and [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]]
+User guide: [Steam Workshop](Steam-Workshop) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login)

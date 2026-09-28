@@ -23,4 +23,4 @@ The Settings window holds every app-wide option. Open it with **⌘,**, the gear
 > [!TIP]
 > **General › Reset › Reset Config** puts every setting back to its default (click OK to keep that).
 
-Read more (for developers): [[UI, localization and settings storage|UI-Localization-and-Settings-Storage]]
+Read more (for developers): [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

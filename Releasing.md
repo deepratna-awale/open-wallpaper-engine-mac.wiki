@@ -76,4 +76,4 @@ xcrun stapler validate OpenWallpaperEngine-0.9.0.dmg
 
 Not sandboxed; `cs.allow-jit` (JavaScriptCore), network client, user-selected files, Downloads read-only. Metal, WebKit, ScreenCaptureKit audio (a privacy prompt) and running `/usr/bin/perl` with the bundled `nowPlayingAdapter.pl` (a resource) need nothing more under the hardened runtime. The app links only system frameworks, so no nested code needs signing; the verify step fails if that changes.
 
-User guide: [[Installing]]
+User guide: [Installing](Installing)

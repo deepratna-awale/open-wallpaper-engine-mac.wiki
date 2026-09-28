@@ -51,14 +51,14 @@ Both simulations share `ParticleShared.h`, `ParticleProgram.h`, `ParticleNoise`,
 - Counting emission, not only `maxcount`, matters: a rain preset authored for 100 000 × 5 actually holds under 8 000.
 
 > [!NOTE]
-> "GPU, no limits" is a project principle: the budget is a user choice with **Unlimited** available, never a hidden cap. See [[WE-fidelity principles|WE-Fidelity-Principles]].
+> "GPU, no limits" is a project principle: the budget is a user choice with **Unlimited** available, never a hidden cap. See [WE-fidelity principles](WE-Fidelity-Principles).
 
 ## Performance
 
-Measured in the optimisation pass: a small system's fixed GPU cost fell from about 48 µs to 3 µs; every library wallpaper's simulation takes 0.03–0.27 ms of GPU. Heavy scenes are **fill-bound** (thousands of refracting sprites), not simulation-bound. Boids read a list of their slice rather than every particle. See [[Performance notes|Performance-Notes]].
+Measured in the optimisation pass: a small system's fixed GPU cost fell from about 48 µs to 3 µs; every library wallpaper's simulation takes 0.03–0.27 ms of GPU. Heavy scenes are **fill-bound** (thousands of refracting sprites), not simulation-bound. Boids read a list of their slice rather than every particle. See [Performance notes](Performance-Notes).
 
 ## Tests
 
-`ParticleSimulationSweepTests`, `ParticleMaterialSweepTests`, `ParticleLibraryBenchmarkTests`, `ParticleSimulationPerformanceTests`, `ParticleMaterialPerformanceTests`, and the `WEParticleGalleryTests` gallery (`OWE_PARTICLE_GALLERY`). See [[Testing]].
+`ParticleSimulationSweepTests`, `ParticleMaterialSweepTests`, `ParticleLibraryBenchmarkTests`, `ParticleSimulationPerformanceTests`, `ParticleMaterialPerformanceTests`, and the `WEParticleGalleryTests` gallery (`OWE_PARTICLE_GALLERY`). See [Testing](Testing).
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]] and [[Settings › Performance|Settings-Performance]]
+User guide: [Scene wallpapers](Scene-Wallpapers) and [Settings › Performance](Settings-Performance)

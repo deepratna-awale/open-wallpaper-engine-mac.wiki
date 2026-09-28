@@ -63,4 +63,4 @@ Scripts/fill-assets-cache.sh <WE install or its assets dir> [destination]
 - A test that needs assets starts with `_ = try Fixtures.assets()` and skips without `OWE_ASSETS`, as on CI.
 - `docs/own-assets-plan.md` researched an own shader and asset set; it is **not implemented**.
 
-User guide: [[Wallpaper Engine assets|Wallpaper-Engine-Assets]]
+User guide: [Wallpaper Engine assets](Wallpaper-Engine-Assets)

@@ -43,7 +43,7 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 - `_rt_shadowAtlas` with WE's shelf packer, growth and map sizes (`SceneShadowAtlas`).
 - Spot, point (cube) and cascaded directional shadow views with WE's snap and bias behaviour (`SceneShadowViews`, `SceneShadowPass`).
 - Casters draw their `[PASS] shadow` variants; lit models, images and volumes read the atlas.
-- Quality comes from the `shadows` setting (Disabled…Ultra, default Medium). It has **no UI control yet**; see [[Settings › Performance|Settings-Performance]].
+- Quality comes from the `shadows` setting (Disabled…Ultra, default Medium). It has **no UI control yet**; see [Settings › Performance](Settings-Performance).
 
 ## Reflections
 
@@ -63,7 +63,7 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 
 ## Verification
 
-These areas were checked against WE's own shipped shaders, the binary's behaviour (described in the plans, not reproduced here) and WE capture projects (the "MG" and "GP" ground truths). Tests include `ModelLibraryRenderTests`, `ModelGroundTruthLibraryTests`, `MDLLibrarySweepTests`, `ModelMaterialSweepTests`, `ScenePuppetReferenceTests`, `ScenePlanarReflectionObjectTests`, `SceneDisplayOutputTests` and `LightingFrameBenchmarkTests`. See [[Testing]] and [[WE-fidelity principles|WE-Fidelity-Principles]].
+These areas were checked against WE's own shipped shaders, the binary's behaviour (described in the plans, not reproduced here) and WE capture projects (the "MG" and "GP" ground truths). Tests include `ModelLibraryRenderTests`, `ModelGroundTruthLibraryTests`, `MDLLibrarySweepTests`, `ModelMaterialSweepTests`, `ScenePuppetReferenceTests`, `ScenePlanarReflectionObjectTests`, `SceneDisplayOutputTests` and `LightingFrameBenchmarkTests`. See [Testing](Testing) and [WE-fidelity principles](WE-Fidelity-Principles).
 
 ## Open points
 
@@ -71,6 +71,6 @@ These areas were checked against WE's own shipped shaders, the binary's behaviou
 - Lit particles don't bind the shadow atlas yet.
 - `perspective: true` on particle systems in orthographic scenes isn't decoded; particle simulation stays in the scene plane and is carried into 3D by one matrix.
 
-See [[Roadmap and known issues|Roadmap-and-Known-Issues]].
+See [Roadmap and known issues](Roadmap-and-Known-Issues).
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]]
+User guide: [Scene wallpapers](Scene-Wallpapers)

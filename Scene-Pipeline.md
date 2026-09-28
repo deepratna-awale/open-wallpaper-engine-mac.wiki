@@ -26,7 +26,7 @@ Every value that can be user-, script- or animation-bound is resolved through `S
 
 - `SceneUserBindings`, `SceneUserPropertyService`, `SceneUserPropertyStores`: user properties per wallpaper instance and display, with conditions.
 - `ShaderConstantResolver`, `MaterialPassConstantSources`: a pass's constants (literals or bound values), with `usershadervalues` mapping and annotation defaults.
-- `SceneAnimationSet` and friends: timelines (see [[Timelines and the SceneClock|Timelines-and-the-SceneClock]]).
+- `SceneAnimationSet` and friends: timelines (see [Timelines and the SceneClock](Timelines-and-the-SceneClock)).
 - `SceneGeneralSettings`, `SceneCameraSettings`, `SceneFogSettings`, `SceneColorCorrectionSettings`, `SceneLightValues`: the `general` block with WE's defaults.
 - `SceneParticleOverrides`: particle `instanceoverride` values, resolved every frame.
 
@@ -81,4 +81,4 @@ Built-in uniforms (`g_Time`, `g_Screen`, `g_Texture*Resolution`, `g_PointerPosit
 
 The scene target follows the display's pixel density (`SceneRenderResolution`), within Scene Detail and Render Resolution. With several displays the frame renders once at the largest target any display needs and each display presents it with its own size and placement.
 
-User guide: [[Scene wallpapers|Scene-Wallpapers]] and [[Settings › Performance|Settings-Performance]]
+User guide: [Scene wallpapers](Scene-Wallpapers) and [Settings › Performance](Settings-Performance)

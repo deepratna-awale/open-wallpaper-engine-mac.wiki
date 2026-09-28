@@ -43,7 +43,7 @@ Core/  logging, diagnostics, settings store, asset locations: usable by everythi
 | `Workshop/` | SteamCMD, the Workshop API, downloads, dependencies, the assets installer |
 | `Settings/`, `UI/`, `App/` | Settings pages; the main window and shared components; entry point, `AppDelegate`, windows, menus, playback monitoring, safe restart |
 
-Each view model lives next to its view. No Wallpaper Engine files ship in the repository or the app; `Core/WallpaperEngineAssets` resolves them at run time (see [[Assets system|Assets-System]]).
+Each view model lives next to its view. No Wallpaper Engine files ship in the repository or the app; `Core/WallpaperEngineAssets` resolves them at run time (see [Assets system](Assets-System)).
 
 ## Scene data flow
 
@@ -53,7 +53,7 @@ Each view model lives next to its view. No Wallpaper Engine files ship in the re
 4. **Render.** `Scene/Rendering` executes the pass graph each frame through translated WE shaders, with uniforms from reflection, built-ins (`g_Time`, resolutions, pointer, audio spectrum) and resolved constants.
 5. **Script.** `Scene/Scripting` runs once per frame on its own thread. Scripts read and write a shared object table; the renderer feeds it the drawn values before the frame and draws what scripts wrote after it.
 
-Details: [[Scene pipeline|Scene-Pipeline]].
+Details: [Scene pipeline](Scene-Pipeline).
 
 ## Wallpaper instances
 
@@ -74,6 +74,6 @@ A wallpaper runs **once**, however many displays show it with the same user prop
 - **Loud failure.** Failures are logged once, with the wallpaper, layer and reason.
 - **Honest caches.** Everything derived is keyed on its inputs and the version of the code that produced it.
 
-See also [[Contributing]] and [[WE-fidelity principles|WE-Fidelity-Principles]].
+See also [Contributing](Contributing) and [WE-fidelity principles](WE-Fidelity-Principles).
 
-User guide: [[What is Open Wallpaper Engine?|What-Is-Open-Wallpaper-Engine]] and [[Displays and playback rules|Displays-and-Playback-Rules]]
+User guide: [What is Open Wallpaper Engine?](What-Is-Open-Wallpaper-Engine) and [Displays and playback rules](Displays-and-Playback-Rules)

@@ -7,7 +7,7 @@ Who made Open Wallpaper Engine, its licence, and its relationship to Wallpaper E
 > [!IMPORTANT]
 > Open Wallpaper Engine is an independent, open-source macOS app. It is **not affiliated with, endorsed by or connected to Wallpaper Engine** or its developers, or to Valve. "Wallpaper Engine" is the name of a commercial application sold on Steam (<https://www.wallpaperengine.io>).
 
-- Neither the repository nor the app contains any of Wallpaper Engine's files. The app takes the files scenes need from **the user's own copy** of Wallpaper Engine on Steam, or from an existing install the user chooses. See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
+- Neither the repository nor the app contains any of Wallpaper Engine's files. The app takes the files scenes need from **the user's own copy** of Wallpaper Engine on Steam, or from an existing install the user chooses. See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 - The fonts keep their own licences; their licence files come with them.
 - **Wallpapers belong to their Steam Workshop authors** and are not part of this project.
 
@@ -34,4 +34,4 @@ Contributors are also listed in [`AUTHORS.md`](https://github.com/deepratna-awal
 
 - **[Open Wallpaper Engine for Linux](https://github.com/Unayung/simple-linux-wallpaperengine-gui)**: a PyQt6 GUI for linux-wallpaperengine, with Workshop integration and UI design ported from the macOS version.
 
-Read more (for developers): [[Contributing]]
+Read more (for developers): [Contributing](Contributing)
