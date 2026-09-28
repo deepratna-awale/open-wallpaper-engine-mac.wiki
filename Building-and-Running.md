@@ -15,7 +15,7 @@ Nothing else: glslang and SPIRV-Cross are built from source in `Vendor/ShaderToo
 ## Build
 
 ```sh
-git clone https://github.com/deepratna-awale/wallpaper-engine-mac
+git clone https://github.com/deepratna-awale/wallpaper-engine-mac.git
 cd wallpaper-engine-mac
 open OpenWallpaperEngine.xcodeproj
 ```

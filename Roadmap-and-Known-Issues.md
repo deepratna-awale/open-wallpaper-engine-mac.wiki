@@ -13,33 +13,26 @@ A summary of [`docs/roadmap.md`](https://github.com/deepratna-awale/wallpaper-en
 - **SceneScript** (WP0–WP11 and their gaps): one runtime per instance, sound layers, `createLayer`, JIT.
 - **Timelines** (T0–T7): WE's format and maths bit for bit, the script API, sprite sheets.
 - **Particles**: children, instance overrides, audio response, collision, WE's defaults, GPU stage batching, the particle budget.
-- **Lighting**: lights, lit images, bloom, HDR and display HDR, volumetrics, reflections, shadows.
-- **3D models and puppets**: `.mdl`, perspective cameras, depth, skinning, morph targets, root motion, bone physics, attachments, planar reflection.
+- **Lighting** (roadmap area 5): lights, lit images, bloom, HDR and display HDR, volumetrics, reflections, shadows (lit particles included); the scene's clear, ambient and skylight colours.
+- **3D models and puppets** (roadmap areas 6 and 7): `.mdl`, perspective cameras, depth, skinning, morph targets, root motion, animation layers and the script bone API, bone physics, attachments, planar reflection, particle `collisionmodel`.
 - **One instance per wallpaper** across displays; per-display pause; the maximized-window rule.
 - **Resolution settings**: Texture Resolution, Render Resolution, Scene Detail.
-- WE's assets from the user's Steam copy, SteamCMD installed by the app, 15 translations, Liquid Glass.
-
-> [!NOTE]
-> Some headings in `docs/roadmap.md` (areas 6 and 7) and the status line of `docs/models-plan.md` predate the model and puppet work; the git history and the "Where we stand" table in `models-plan.md` show them implemented.
+- WebM video through WebKit; WE's assets from the user's Steam copy, SteamCMD installed by the app, 15 translations, Liquid Glass.
 
 ## Next
 
 1. **WE-authored values everywhere**: audit and fix remaining invented constants.
 2. **Shaders**: base image materials fully through WE's shaders for every layer; geometry-shader emulation coverage.
 3. **Particles through WE's `genericparticle` materials** everywhere (blend modes, sprite/trail options, refraction); simulating in the system's units under a scaled object.
-4. **The animation-layer API** completion for puppet and model animations.
-5. **A shader-compiler helper process**, so a hung compile can be recovered without a restart.
-6. **Music-sync settings keyed by stable identity**, not the path.
-7. **Text with effects, blend modes or emoji** through WE's font path.
-8. A performance pass (frame time, load time, memory) after each area.
+4. **A shader-compiler helper process**, so a hung compile can be recovered without a restart.
+5. **Music-sync settings keyed by stable identity**, not the path.
+6. **Text with effects, blend modes or emoji** through WE's font path.
+7. A performance pass (frame time, load time, memory) after each area.
 
 ## Known open issues
 
 | Issue | Area |
 |---|---|
-| Clear, ambient and skylight colours are decoded but not applied | Lighting |
-| Lit particles don't bind the shadow atlas | Lighting |
-| The shadows setting has no UI control (stays at Medium) | Settings |
 | A property change on a particle system rebuilds the content, restarting the particles | Particles |
 | Particle velocities/gravity aren't scaled by the object's scale (WE simulates in the system's units) | Particles |
 | Boids and an instanced rope's neighbour search are O(n²) | Particles |
