@@ -12,9 +12,10 @@ How Open Wallpaper Engine is tested: the unit test target, targeted runs, librar
 
 ## Running tests
 
-All tests (as CI runs them, plus assets):
+All tests (as CI's asset job runs them):
 
 ```sh
+Scripts/fetch-we-assets.sh     # downloads or refreshes the WE assets, see below
 TEST_RUNNER_OWE_ASSETS=<assets folder> xcodebuild test \
   -project OpenWallpaperEngine.xcodeproj -scheme OpenWallpaperEngine
 ```
@@ -51,9 +52,21 @@ Environment variables reach the test host through `xcodebuild` with the `TEST_RU
 | `AppStorageIsolationTests` | Tests never touch the user's defaults, folders or Keychain |
 | `WEAuthoredValuesTests` | Values come from WE's data, not invented constants |
 
+## WE assets from Steam
+
+`Scripts/fetch-we-assets.sh` downloads WE's `assets/`, `locale/ui_*.json` and `projects/defaultprojects/` with DepotDownloader 3.4.0 (pinned, SHA-256 verified), logged in as the dedicated CI Steam account that owns Wallpaper Engine. It skips the download while the cached `.build` matches Steam's current build, and `--dry-run` shows the plan without logging in. Credentials come from `OWE_CI_STEAM_USER`, `OWE_CI_STEAM_PASSWORD` and `OWE_CI_STEAM_SHARED_SECRET`, or on a Mac from the login Keychain. Each command prompts for its value:
+
+```sh
+security add-generic-password -U -s owe-ci-steam -a user -w
+security add-generic-password -U -s owe-ci-steam -a password -w
+security add-generic-password -U -s owe-ci-steam -a shared-secret -w
+```
+
+The default output is `~/Library/Caches/owe-we-assets` (`$OWE_WE_ASSETS_DIR`, or the first argument, overrides it); point `TEST_RUNNER_OWE_ASSETS` at it. Exit codes: 3 missing credentials, 4 login failed (password, Steam Guard, clock), 5 rate limited, 6 account doesn't own WE, 7 download failed, 8 DepotDownloader fetch or checksum failed. Setup and troubleshooting: `docs/ci-assets.md` in the repository. `Scripts/fill-assets-cache.sh` still copies from a WE install on disk.
+
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests:
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests, in two jobs. **`build-and-test`** runs everywhere (forks included) without assets. **`asset-tests`** runs for pushes and same-repository PRs: it restores the `we-assets-<build id>` cache (falling back to the latest), fetches from Steam on a miss, and runs the suite with `TEST_RUNNER_OWE_ASSETS`. Library-gated tests skip in both. The no-asset job:
 
 | Step | Details |
 |---|---|
@@ -76,6 +89,6 @@ Rule of thumb: in tests, give expected values explicit types and keep arithmetic
 
 ## Before pushing
 
-Run the full suite with `TEST_RUNNER_OWE_ASSETS` set, so the asset-dependent tests run too (CI can't run them).
+Run the full suite with `TEST_RUNNER_OWE_ASSETS` set, so the asset-dependent tests run too (CI runs them only for same-repository branches).
 
 User guide: [Troubleshooting](Troubleshooting)
