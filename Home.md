@@ -39,5 +39,5 @@
 
 ## Project links
 
-- Source code: <https://github.com/deepratna-awale/wallpaper-engine-mac>
-- Releases: <https://github.com/deepratna-awale/wallpaper-engine-mac/releases>
+- Source code: <https://github.com/deepratna-awale/open-wallpaper-engine-mac>
+- Releases: <https://github.com/deepratna-awale/open-wallpaper-engine-mac/releases>

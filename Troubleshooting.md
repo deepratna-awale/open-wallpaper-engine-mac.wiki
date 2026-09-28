@@ -99,7 +99,7 @@ Add `AND category == "ShaderTranslator"` (or another category) to narrow it.
 
 ## Reporting a bug
 
-Open an issue at <https://github.com/deepratna-awale/wallpaper-engine-mac/issues> with:
+Open an issue at <https://github.com/deepratna-awale/open-wallpaper-engine-mac/issues> with:
 
 - your macOS version and Mac model;
 - the OWE version (Settings › About);

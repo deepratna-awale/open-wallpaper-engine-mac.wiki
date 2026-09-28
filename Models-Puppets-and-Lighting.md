@@ -1,6 +1,6 @@
 # Models, puppets and lighting
 
-The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, puppet warp, skinning and morph targets, scene lights, shadows, planar reflections, bloom and HDR, fog and volumetrics. The evidence and plans are in [`docs/models-plan.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/models-plan.md) and [`docs/lighting-plan.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/lighting-plan.md).
+The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, puppet warp, skinning and morph targets, scene lights, shadows, planar reflections, bloom and HDR, fog and volumetrics. The evidence and plans are in [`docs/models-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/models-plan.md) and [`docs/lighting-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/lighting-plan.md).
 
 ## 3D models
 

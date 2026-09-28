@@ -1,6 +1,6 @@
 # Releasing
 
-A summary of [`docs/releasing.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/releasing.md). `.github/workflows/release.yml` builds the app, signs it with **Developer ID** under the **hardened runtime**, **notarizes** and **staples** it, and attaches a zip, a DMG and SHA-256 sums to a **draft** GitHub release. Downloads open on any Mac without a Gatekeeper warning.
+A summary of [`docs/releasing.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/releasing.md). `.github/workflows/release.yml` builds the app, signs it with **Developer ID** under the **hardened runtime**, **notarizes** and **staples** it, and attaches a zip, a DMG and SHA-256 sums to a **draft** GitHub release. Downloads open on any Mac without a Gatekeeper warning.
 
 ## One-time setup: repository secrets
 

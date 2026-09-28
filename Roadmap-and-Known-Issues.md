@@ -1,6 +1,6 @@
 # Roadmap and known issues
 
-A summary of [`docs/roadmap.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/roadmap.md) and the open items across the design documents. The order of work: finish what is **most implemented** first, then what is partly implemented, then what isn't; within each area, smaller items first.
+A summary of [`docs/roadmap.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/roadmap.md) and the open items across the design documents. The order of work: finish what is **most implemented** first, then what is partly implemented, then what isn't; within each area, smaller items first.
 
 ## Done
 

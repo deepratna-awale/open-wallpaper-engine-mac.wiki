@@ -6,7 +6,7 @@ How the app shell is built: the Liquid Glass look, localization in 16 languages,
 
 On macOS 26 the app uses **Liquid Glass**: a native split view, a unified toolbar with the tabs in its centre, inspector columns and glass controls. Earlier macOS versions keep the familiar look.
 
-Guidelines, from the code (`UI/Components/GlassCompat.swift`) and [`docs/ui-capabilities.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/ui-capabilities.md):
+Guidelines, from the code (`UI/Components/GlassCompat.swift`) and [`docs/ui-capabilities.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/ui-capabilities.md):
 
 - **Every glass-only API goes through `GlassCompat`**, so views don't repeat availability checks: `glassButtonStyle(.prominent / .standard)` (glass on 26, bordered/borderedProminent before), `borderlessOnGlassButtonStyle()` (no glass on glass), `glassBackground(in:fallback:)`, and `GlassGroup` to group nearby glass so it samples the backdrop once.
 - **Chrome is glass, content is opaque.** Wallpaper previews, grid tiles, thumbnails, the Metal/AV/Web views, JSON editors and texture previews never get glass.
@@ -24,7 +24,7 @@ The app icon is an Icon Composer bundle (`Resources/AppIcon.icon`) rendered with
 - **Counts** use the catalog's plural variations; numbers, sizes, durations and lists use Foundation formatters.
 - **Stored or sent values** (tags, types, ratings) stay English; show them through `LocalizedLabels`.
 - WE's own labels come from WE's `locale/ui_*.json` in the assets (`WallpaperEngineLabels`), in the user's language over English.
-- A new string needs a translation in **every** language, using the terms in [`docs/localization-glossary.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/docs/localization-glossary.md). **`LocalizationCatalogTests`** and **`LocalizationLintTests`** fail otherwise.
+- A new string needs a translation in **every** language, using the terms in [`docs/localization-glossary.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/localization-glossary.md). **`LocalizationCatalogTests`** and **`LocalizationLintTests`** fail otherwise.
 - The glossary's precedence: Apple's macOS wording, then Steam's, then Microsoft Terminology, then Wallpaper Engine's UI for wallpaper terms. It also fixes each language's style (formal/informal address, quotes, casing). Example: "Questionable" is WE's middle age rating, translated with each country's usual teen-content label; the stored value stays `Questionable`.
 - The language picker writes `AppleLanguages` in the app's defaults (`GSLocalization.apply`), which takes effect at the next launch.
 - The README is translated under `resources/readme/`.

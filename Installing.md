@@ -5,7 +5,7 @@ How to get Open Wallpaper Engine onto your Mac, what happens the first time you 
 ## Download
 
 > [!NOTE]
-> **The notarized download is coming soon.** When it is published, it will be on the [Releases page](https://github.com/deepratna-awale/wallpaper-engine-mac/releases) and on the project website, as a DMG and a zip with SHA-256 checksums. Until then you can [build the app from source](Building-and-Running).
+> **The notarized download is coming soon.** When it is published, it will be on the [Releases page](https://github.com/deepratna-awale/open-wallpaper-engine-mac/releases) and on the project website, as a DMG and a zip with SHA-256 checksums. Until then you can [build the app from source](Building-and-Running).
 
 Once a release is available:
 

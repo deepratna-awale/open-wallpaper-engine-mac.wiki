@@ -1,6 +1,6 @@
 # Contributing
 
-A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/wallpaper-engine-mac/blob/deepratna/feature-work/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [Architecture](Architecture) first. Each rule exists because breaking it once hid a real bug.
+A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [Architecture](Architecture) first. Each rule exists because breaking it once hid a real bug.
 
 ## Building
 
