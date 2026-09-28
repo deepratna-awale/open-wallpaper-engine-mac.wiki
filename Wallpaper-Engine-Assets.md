@@ -27,7 +27,7 @@ Open **Settings** (⌘, or the menu bar icon), then the **Assets** tab. Changes 
 | Button | What it does |
 |---|---|
 | **Install from Steam** / **Update from Steam** | Downloads your Wallpaper Engine copy with SteamCMD, keeps only the assets and the default wallpapers, and deletes the rest. Shows progress ("… of …") while it runs; **Cancel** stops it. |
-| **Install SteamCMD** | Shown instead of Install when no SteamCMD is available yet. See [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]]. |
+| **Install SteamCMD** | Shown instead of Install when no SteamCMD is available yet. See [SteamCMD and Steam login](SteamCMD-and-Steam-Login). |
 | **Choose Folder…** | Uses an existing Wallpaper Engine folder (or its `assets` folder) in place, for example one copied from a Windows PC. |
 | **Stop Using Folder** | Forgets the chosen folder; the downloaded copy (if any) takes over. |
 | **Remove…** | Removes the downloaded copy. If default wallpapers were added, you can choose **Remove Assets and Default Wallpapers** or **Remove Assets Only**. Default wallpapers go to the Trash. |

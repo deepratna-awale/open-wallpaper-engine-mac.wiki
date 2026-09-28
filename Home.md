@@ -13,8 +13,8 @@
 
 | | Who it is for | Start here |
 |---|---|---|
-| **User Guide** | Anyone who wants to install OWE, add wallpapers and tune them | [[User Guide|User-Guide]] |
-| **Developer Guide** | Anyone who wants to build OWE, understand how it works, or contribute | [[Developer Guide|Developer-Guide]] |
+| **User Guide** | Anyone who wants to install OWE, add wallpapers and tune them | [User Guide](User-Guide) |
+| **Developer Guide** | Anyone who wants to build OWE, understand how it works, or contribute | [Developer Guide](Developer-Guide) |
 
 ## Quick links
 

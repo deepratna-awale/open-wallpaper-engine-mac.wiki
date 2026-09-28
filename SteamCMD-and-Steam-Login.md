@@ -56,6 +56,6 @@ See [[Privacy]] for the full picture.
 | "steamcmd Not Found" | Wait for the automatic install, click **Install SteamCMD**, run `brew install steamcmd`, or **Browse…** to an existing `steamcmd`, then **Re-detect**. |
 | "SteamCMD is updating itself…" | Normal on first run; wait for it to finish. |
 | Login keeps asking for Steam Guard | Use the Terminal login, then **I've Signed In**. |
-| Downloads fail with "not connected" | The [[storage folder|Wallpaper-Storage]] is on a disconnected drive. Connect it or choose another folder. |
+| Downloads fail with "not connected" | The [storage folder](Wallpaper-Storage) is on a disconnected drive. Connect it or choose another folder. |
 
 Read more (for developers): [[Workshop and Steam integration|Workshop-and-Steam-Integration]]

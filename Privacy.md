@@ -9,7 +9,7 @@ Everything OWE saves: your settings, library, caches and SteamCMD's login.
 | Data | Where it is kept |
 |---|---|
 | Settings, playlists, display assignments, wallpaper properties | The app's preferences |
-| Wallpapers, Workshop downloads, the assets copy | The [[storage folder|Wallpaper-Storage]] |
+| Wallpapers, Workshop downloads, the assets copy | The [storage folder](Wallpaper-Storage) |
 | Shader cache | Your Caches folder |
 | Steam **account name** and **Steam Web API key** | The macOS **Keychain** |
 | SteamCMD's login token | SteamCMD's own folder, managed by SteamCMD |

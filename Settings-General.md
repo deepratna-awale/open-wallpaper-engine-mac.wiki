@@ -53,7 +53,7 @@ A short statement of what OWE keeps and contacts. See [[Privacy]].
 
 | Option | Default | What it does |
 |---|---|---|
-| **Sync properties across displays** | Off | Off: a wallpaper on several displays keeps each display's properties, as Wallpaper Engine does. On: one set of properties applies to every display. See [[Displays and playback rules|Displays-and-Playback-Rules]]. |
+| **Sync properties across displays** | Off | Off: a wallpaper on several displays keeps each display's properties, as Wallpaper Engine does. On: one set of properties applies to every display. See [Displays and playback rules](Displays-and-Playback-Rules). |
 
 ## Audio
 

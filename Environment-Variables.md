@@ -6,7 +6,7 @@ Every `OWE_*` environment variable in the code. The app reads three; the rest co
 
 | Variable | Read by | Effect |
 |---|---|---|
-| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults, folders and keychain services (same as `-OWEIsolatedState <tag>`). See [[Building and running|Building-and-Running]]. |
+| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults, folders and keychain services (same as `-OWEIsolatedState <tag>`). See [Building and running](Building-and-Running). |
 | `OWE_ASSETS=<folder>` | `WallpaperEngineAssets` | Under XCTest, the **only** source of WE assets (an assets folder or a WE install). A developer's own install or cache never leaks into tests. |
 | `OWE_STEAMCMD_SEARCH_ROOT=<folder>` | `SteamCmdLocator` | Redirects every SteamCMD search location except the user's path and the app's own copy, so a development copy behaves as if no SteamCMD were installed |
 

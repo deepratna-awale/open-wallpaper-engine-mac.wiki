@@ -8,7 +8,7 @@ The **Workshop** tab lets you browse, search and download Wallpaper Engine wallp
 
 | You need | Why | Where |
 |---|---|---|
-| SteamCMD | Downloads | Installed automatically; see [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]] |
+| SteamCMD | Downloads | Installed automatically; see [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
 | A Steam login | Downloads | The login form on the Workshop tab, or Terminal |
 | A Steam Web API key | Browsing and searching | See [below](#the-steam-web-api-key) |
 

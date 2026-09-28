@@ -15,7 +15,7 @@ Inside it:
 |---|---|
 | `<Workshop ID>` folders | Workshop wallpapers and their dependencies |
 | Other folders | Imported wallpapers and WE's default wallpapers |
-| `.owe-assets` (hidden) | The [[Wallpaper Engine assets|Wallpaper-Engine-Assets]] copy |
+| `.owe-assets` (hidden) | The [Wallpaper Engine assets](Wallpaper-Engine-Assets) copy |
 | `.owe-steamcmd` (hidden) | SteamCMD's download staging area; finished items are moved into place from here |
 | Hidden index files | Which items were downloaded only as dependencies |
 

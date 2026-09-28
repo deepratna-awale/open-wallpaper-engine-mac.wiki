@@ -46,7 +46,7 @@ See [[Wallpaper Engine assets|Wallpaper-Engine-Assets]].
 
 | Symptom | Try |
 |---|---|
-| Fans, heat, battery drain | Lower **FPS**; set **Render Resolution** to Desktop; add battery/fullscreen [[playback rules|Displays-and-Playback-Rules]] |
+| Fans, heat, battery drain | Lower **FPS**; set **Render Resolution** to Desktop; add battery/fullscreen [playback rules](Displays-and-Playback-Rules) |
 | One scene is slow | Keep **Scene Detail** at Match Display; set **Texture Resolution** to High Performance; lower **Volumetrics**, **Post-Processing** or the **Particle Budget** |
 | The first load of a scene is slow | Shaders are translated the first time a scene uses them, then cached. Later loads are fast. |
 | Several displays | One wallpaper on several displays with the same properties renders once; different properties run separately |
@@ -70,8 +70,8 @@ OWE protects you from a wallpaper that crashes, hangs or bogs down the Mac:
 | The install fails | Check your connection and free disk space, then **Try Again** |
 | Login fails or loops on Steam Guard | Use **Log in with SteamCMD in Terminal**, then **I've Signed In** |
 | "SteamCMD has no saved login for this account" | Finish signing in in Terminal first |
-| Downloads fail "isn't connected" | Connect the storage drive, or choose another [[storage folder|Wallpaper-Storage]] |
-| Workshop won't browse | Add a [[Steam Web API key|Steam-Workshop]] |
+| Downloads fail "isn't connected" | Connect the storage drive, or choose another [storage folder](Wallpaper-Storage) |
+| Workshop won't browse | Add a [Steam Web API key](Steam-Workshop) |
 
 More in [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]].
 

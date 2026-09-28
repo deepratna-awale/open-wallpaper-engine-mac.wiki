@@ -12,7 +12,7 @@ Click the OWE icon in the menu bar. The icon follows the menu bar's appearance (
 |---|---|---|
 | **Show Open Wallpaper Engine** | O | Opens the main window |
 | **Recent Wallpapers ›** | – | The wallpapers you used recently, with their type; rebuilt each time the menu opens |
-| **Set Up Assets…** | – | Shown only while the [[Wallpaper Engine assets|Wallpaper-Engine-Assets]] are missing; opens Settings › Assets |
+| **Set Up Assets…** | – | Shown only while the [Wallpaper Engine assets](Wallpaper-Engine-Assets) are missing; opens Settings › Assets |
 | **Browse Workshop** | W | Opens the Workshop tab |
 | **Settings** | , | Opens Settings |
 | **Support & FAQ** | I | Opens the project's page on GitHub |

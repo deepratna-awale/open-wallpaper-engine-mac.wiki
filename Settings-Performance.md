@@ -60,7 +60,7 @@ The **Preset** buttons set several options at once. None of them stays selected;
 |---|---|
 | The biggest win on Retina displays | Render Resolution › **Desktop** |
 | Heavy effects on big layers | Keep Scene Detail at **Match Display**; try Texture Resolution › **High Performance** |
-| Fans and battery | Lower **FPS** (30 or less) and use the battery and fullscreen [[playback rules|Displays-and-Playback-Rules]] |
+| Fans and battery | Lower **FPS** (30 or less) and use the battery and fullscreen [playback rules](Displays-and-Playback-Rules) |
 | Huge particle counts | A lower **Particle Budget** |
 | Volumetric light shafts | **Volumetrics** › Low or Disabled |
 

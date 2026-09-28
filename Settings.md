@@ -6,10 +6,10 @@ The Settings window holds every app-wide option. Open it with **⌘,**, the gear
 
 | Tab | What it covers | Page |
 |---|---|---|
-| **Performance** | Playback rules, quality presets, anti-aliasing, post-processing/HDR, texture and render resolution, scene detail, volumetrics, FPS, particle budget, reflections | [[Performance|Settings-Performance]] |
-| **General** | Startup, language, wallpaper storage, converted packages, Steam Web API key, privacy, menu bar, theme, displays, audio, video framework, advanced, log level, reset | [[General|Settings-General]] |
-| **Assets** | Wallpaper Engine assets and SteamCMD | [[Wallpaper Engine assets|Wallpaper-Engine-Assets]] and [[SteamCMD and Steam login|SteamCMD-and-Steam-Login]] |
-| **Plugins** | The Animates plugin | [[Plugins, Permissions, Diagnostics, About|Settings-Plugins-Permissions-Diagnostics-About]] |
+| **Performance** | Playback rules, quality presets, anti-aliasing, post-processing/HDR, texture and render resolution, scene detail, volumetrics, FPS, particle budget, reflections | [Performance](Settings-Performance) |
+| **General** | Startup, language, wallpaper storage, converted packages, Steam Web API key, privacy, menu bar, theme, displays, audio, video framework, advanced, log level, reset | [General](Settings-General) |
+| **Assets** | Wallpaper Engine assets and SteamCMD | [Wallpaper Engine assets](Wallpaper-Engine-Assets) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
+| **Plugins** | The Animates plugin | [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About) |
 | **Permissions** | Screen & System Audio Recording | same page |
 | **Diagnostics** | Assets path, shader compiler, shader cache | same page |
 | **About** | Version and contributors | same page |
