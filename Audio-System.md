@@ -4,8 +4,8 @@ How Open Wallpaper Engine hears your Mac's sound and turns it into Wallpaper Eng
 
 ## Capture
 
-- `SystemAudioCapture` captures system audio with **ScreenCaptureKit**. It is owned by `WallpaperServices`, and at most one `SCStream` exists app-wide.
-- It never calls ScreenCaptureKit while permission is missing (ScreenCaptureKit would show the system prompt itself). The prompt appears only from **Grant Access** (`PermissionHelper`); `AudioCapturePermissionGate` starts capture once the grant appears, with no restart needed.
+- `SystemAudioCapture` captures system audio with a **Core Audio process tap** on macOS 14.2+ (System Audio Recording permission), or with **ScreenCaptureKit** (Screen Recording) before that or when the tap can't start (`SystemAudioBackend`). It is owned by `WallpaperServices`, and at most one capture exists app-wide; it runs only while something needs audio (`AudioCaptureDemand`).
+- It never starts a capture while its permission is missing (ScreenCaptureKit would show the system prompt itself). The prompt appears only from **Grant Access** (`PermissionHelper`); `AudioCapturePermissionGate` starts capture once the grant appears, with no restart needed.
 - `CaptureRestartScheduler` restarts the stream after it stops (sleep/wake, errors), so audio reactivity survives sleep.
 - `AudioLevelTap` taps individual players (per-item levels).
 

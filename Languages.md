@@ -29,7 +29,7 @@ The project's README is also translated into each of these languages.
 
 1. Open **Settings › General › Basic Setup › Language**.
 2. Choose **Follow System** (the default) or a language, shown in its own name.
-3. Click **OK** and **reopen** OWE. A new language takes effect the next time the app opens.
+3. Click **OK** and **reopen** OWE (or click **Restart Now**). A new language takes effect the next time the app opens. The setup assistant's Welcome step offers the same choice.
 
 You can also set the app's language in **System Settings › General › Language & Region › Applications**; the setting is the same one.
 

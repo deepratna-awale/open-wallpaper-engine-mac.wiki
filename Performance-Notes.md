@@ -1,6 +1,6 @@
 # Performance notes
 
-What the optimisation work measured and changed. Figures come from `docs/roadmap.md`, the plans and the `perf:` commits; they were measured on Apple silicon (an M4 for the 4K runs) and will differ on other Macs.
+What the optimisation work measured and changed. Figures come from the optimisation plans and the `perf:` commits; they were measured on Apple silicon (an M4 for the 4K runs) and will differ on other Macs.
 
 ## Where the time goes
 

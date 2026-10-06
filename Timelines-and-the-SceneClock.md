@@ -1,6 +1,6 @@
 # Timelines and the SceneClock
 
-How scene time works in Open Wallpaper Engine: one clock per wallpaper instance, and Wallpaper Engine's timeline animations evaluated on it. The evidence and plan are in [`docs/timeline-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/timeline-plan.md).
+How scene time works in Open Wallpaper Engine: one clock per wallpaper instance, and Wallpaper Engine's timeline animations evaluated on it. The evidence and plan are in [`docs/timeline-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/timeline-plan.md).
 
 ## The SceneClock
 

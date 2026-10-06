@@ -8,7 +8,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 |---|---|
 | [What is Open Wallpaper Engine?](What-Is-Open-Wallpaper-Engine) | What OWE is, what it plays and what it doesn't |
 | [Requirements](Requirements) | macOS version, Steam ownership, permissions |
-| [Installing](Installing) | The download, first launch, Gatekeeper and the welcome sheet |
+| [Installing](Installing) | The download, first launch, Gatekeeper and the setup assistant |
 
 ## Assets and Steam
 
@@ -37,7 +37,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 ## Settings and tools
 
 - [Settings overview](Settings), with [Performance](Settings-Performance), [General](Settings-General) and [the other tabs](Settings-Plugins-Permissions-Diagnostics-About)
-- [Scene Inspector](Scene-Inspector)
+- [Scene Editor (Live)](Scene-Inspector)
 - [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
 - [Languages](Languages)
 

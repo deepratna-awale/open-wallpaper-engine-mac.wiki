@@ -6,12 +6,17 @@ Open Wallpaper Engine can show a different wallpaper on each display, pause disp
 
 Click **Displays** in the main window's toolbar.
 
-![Display Settings with two displays](images/display-settings.jpg)
+![Display Settings with two displays cloned](images/displays-clone.jpg)
+
+![Display Settings with one wallpaper stretched across two displays](images/displays-stretch.jpg)
 
 - A diagram shows your displays as arranged in macOS; the main display is starred. Each shows its name and wallpaper, or **Disabled**.
 - **Click** a display to select it; **⇧-click** to select several. **All Desktops** selects every display.
 - The card for the selection shows the name, resolution, an **Enabled** switch, the wallpaper's thumbnail, title and type, and **Remove**.
 - **Set Wallpaper** in Details applies to the selected display(s).
+- **Layout** picks how wallpapers cover the displays, as in Wallpaper Engine: **Wallpaper per display**, **Stretch single wallpaper** (one wallpaper spans the displays' bounding box) or **Clone single wallpaper** (every display shows the main clone display's wallpaper). The screen saver has its own layout picker.
+- **Right-click** a display to add it with the selected displays to a **Stretch Group** or **Clone Group**, **Add Split** (divide it vertically or horizontally), choose the **Main Clone Display**, **Flip Clone Display**, or **Mute** it.
+- The **Profile** menu saves the arrangement as a named profile (**Save profile…**) and imports a Wallpaper Engine profile (**Import Wallpaper Engine Profile…**).
 - **Done** (Return) or Esc closes the sheet.
 
 Newly connected displays are detected and enabled automatically. Wallpapers keep playing across all Spaces (desktops).
@@ -53,18 +58,18 @@ How it works in practice:
 - **Mute** and **Stop** act on the window's display too. **Stop** hides that display's wallpaper window to free memory.
 - A wallpaper on several displays keeps rendering while any of them plays; paused displays keep their last frame.
 - Web wallpapers are told they are paused and have their media suspended.
-- **Application Rules › Edit** is shown but not available yet.
+- **Application Rules › Edit** sets rules for specific apps: when a chosen app is running, focused, maximized, fullscreen or playing audio, pause, mute or stop the wallpapers, or load a wallpaper, playlist or display profile. "Playing audio" needs macOS 14.2 or later.
 
 ## Per-display properties
 
 As in Wallpaper Engine, the same wallpaper on two displays has **independent user properties**: change a colour on one display, and the other keeps its own.
 
-- **Settings › General › Displays › Sync properties across displays** (off by default) makes every display use one shared set of properties.
+- **Settings › Optimizations › Sync properties across displays** (off by default) makes every display use one shared set of properties.
 - With it off, displays whose properties are equal still share one running instance; a display whose properties differ runs its own.
-- The Details panel and the Scene Inspector edit the **selected** displays' properties.
+- The Details panel and the Scene Editor (Live) edit the **selected** displays' properties.
 
 ## Sound with several displays
 
-Each running wallpaper plays its sound **once**. A web wallpaper plays from its "audible" display (the main display when it shows it); pages on other displays are muted. **Settings › General › Audio Output** silences all wallpapers.
+Each running wallpaper plays its sound **once**. A web wallpaper plays from its "audible" display (the main display when it shows it); pages on other displays are muted. **Settings › Optimizations › Audio Output** silences all wallpapers.
 
 Read more (for developers): [Architecture](Architecture) ("Wallpaper instances") and [Timelines and the SceneClock](Timelines-and-the-SceneClock)

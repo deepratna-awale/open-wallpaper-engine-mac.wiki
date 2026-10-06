@@ -1,6 +1,6 @@
 # Architecture
 
-A summary of [`docs/architecture.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/architecture.md): how Open Wallpaper Engine is divided into modules, which way dependencies point, how a scene flows from files to pixels, and how one wallpaper runs on several displays.
+A summary of [`docs/architecture.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/architecture.md): how Open Wallpaper Engine is divided into modules, which way dependencies point, how a scene flows from files to pixels, and how one wallpaper runs on several displays.
 
 ## Big picture
 
@@ -17,7 +17,7 @@ A summary of [`docs/architecture.md`](https://github.com/deepratna-awale/open-wa
       └─────────┬─────────┘         │
                 └──────────┬────────┘
                     ┌──────▼──────┐
-                    │ Audio/      │  system capture (ScreenCaptureKit), per-item taps
+                    │ Audio/      │  system capture (process tap or SCK), item taps
                     └─────────────┘
 Core/  logging, diagnostics, settings store, asset locations: usable by everything above
 ```

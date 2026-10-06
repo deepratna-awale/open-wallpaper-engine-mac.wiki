@@ -1,11 +1,12 @@
 # Shader translator
 
-Wallpaper Engine ships its effects and materials as GLSL written in its own dialect. Open Wallpaper Engine translates them to Metal **in process**: GLSL → SPIR-V (glslang) → MSL (SPIRV-Cross), then compiles the MSL with Metal. This page covers the pipeline, variants and combos, the caches, and when to bump `ShaderVariantTranslator.revision`.
+Wallpaper Engine ships its effects and materials as GLSL written in its own dialect. Open Wallpaper Engine translates them to Metal in a **compile helper process**: GLSL → SPIR-V (glslang) → MSL (SPIRV-Cross), then compiles the MSL with Metal. This page covers the pipeline, variants and combos, the caches, and when to bump `ShaderVariantTranslator.revision`.
 
 ## The toolchain
 
 - glslang and SPIRV-Cross are vendored as source in `Vendor/ShaderToolchain` and built into the app as a local Swift package. Nothing needs installing.
 - `InProcessShaderCompiler` wraps them. glslang's global state isn't thread-safe, so calls are serialized inside the library.
+- The app runs it in a long-lived helper process (`HelperShaderCompiler`, the app's own executable with `--shader-compile-helper`), so a crash or hang in glslang or SPIRV-Cross costs the helper, not the app. A request whose helper dies is retried once on a new one. Tests translate in process.
 - `Scripts/check-toolchain-symbols.sh` (run by CI) checks the two static libraries for symbol clashes.
 - The old command-line fallback compiler was removed.
 
@@ -35,9 +36,9 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 
 | Cache | Where | Keyed on |
 |---|---|---|
-| **Variant cache** | `~/Library/Caches/com.winddog.wallpaper-engine/shader-variants/<generation>` | The inputs, `ShaderVariantTranslator.revision` and the toolchain fingerprint (compiler, versions, options) |
+| **Variant cache** | `~/Library/Caches/app.openwallpaperengine/shader-variants/<generation>` | The inputs, `ShaderVariantTranslator.revision` and the toolchain fingerprint (compiler, versions, options) |
 | **In-memory** | Per translator | Same key |
-| **Pipeline binary archive** | `EffectPipelineArchive`, in the caches directory | GPU (name and registry ID), OS build, app build, and its own `revision` |
+| **Pipeline binary archive** | `EffectPipelineArchive`, in the caches directory | GPU (name and registry ID), OS build, `ShaderVariantTranslator.revision` and the toolchain, and its own `revision` (not the app version, so an update keeps it) |
 
 - A **generation** directory holds everything one revision and compiler can produce. A change starts a new directory; other generations unused for a while are deleted (`pruneStaleGenerations`), so two builds used side by side each keep theirs.
 - The **binary archive** lets a later launch skip the GPU backend compile of every pipeline it has seen. A file Metal refuses is replaced; writes go to a staging file renamed into place; every write serializes a fresh archive; writes are debounced to the end of a compile burst; a failed write isn't retried in the same session (a Metal bug makes retries crash).
@@ -46,8 +47,8 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 ## Crash and hang protection
 
 - Every compile runs on one dedicated `ShaderCompileThread` under a **watchdog**. glslang can't be interrupted, so a compile that overruns abandons the thread; later compiles that session fail fast.
-- `InProcessCompileCrashGuard` records the shader being compiled. If the app crashes or hangs inside the compiler, that shader is **quarantined**: later launches skip it and compile every other one.
-- A source the compiler rejects is written to `/tmp/owe-failed-shaders`, one file per shader and stage, so the compiler's line numbers can be read against it.
+- `InProcessCompileCrashGuard` records the shader being compiled. If the compiler crashes or hangs on it, that shader is **quarantined**: later compiles skip it and compile every other one.
+- A source the compiler rejects is written to `~/Library/Caches/app.openwallpaperengine/FailedShaders` (a folder only the user can read), one file per shader and stage, so the compiler's line numbers can be read against it.
 - Failures are logged once in the `ShaderTranslator` category; no `try?` hides them.
 
 ## `ShaderVariantTranslator.revision`
@@ -60,6 +61,6 @@ This is the project's rule 6, "Caches are versioned": see [Contributing](Contrib
 ## HLSL and limits
 
 - WE's Direct3D-only HLSL sources are not used; the GLSL sources are.
-- Buffer bindings are renumbered densely so shaders fit Metal's 31 buffer slots.
+- All loose uniforms of a pair share one buffer (`WEUniforms`, buffer 0) rather than taking a buffer slot each.
 
 User guide: [Settings › Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)

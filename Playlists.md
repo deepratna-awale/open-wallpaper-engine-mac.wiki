@@ -1,6 +1,6 @@
 # Playlists
 
-A **playlist** rotates through a set of wallpapers, on a timer or when a video ends. Playlists live in the **Playlists** tab.
+A **playlist** rotates through a set of wallpapers: on a timer, when a video ends, at login, by time of day or by day of week. Playlists live in the **Playlists** tab.
 
 ## Creating a playlist
 
@@ -20,12 +20,28 @@ Select a playlist to see its detail view:
 | **Shuffle** | Picks the next wallpaper at random |
 | **Repeat** | Starts over after the last wallpaper |
 | **Change when video ends** | For video wallpapers, advances when the video finishes |
-| **Wallpaper duration** | How long each wallpaper shows, 5 seconds to 1 hour. The slider moves in 5 s steps below a minute and 15 s steps above; the label reads e.g. "45s", "1m15s", "1h". |
+| **Change wallpaper** | Shows the playlist's schedule, set in Playlist Settings |
+| **Wallpaper duration** | How long each wallpaper shows on a timer, 5 seconds to 1 hour. The slider moves in 5 s steps below a minute and 15 s steps above; the label reads e.g. "45s", "1m 15s", "1h". |
 | **Previous** / **Next** | Jumps manually |
 | Item rows | Thumbnail and title, **Move up** / **Move down**, **Remove from playlist** |
+| **Configure** (gear) | Opens **Playlist Settings** (below) |
+| Shortcut field | Records a system-wide hotkey that starts this playlist |
 | **Delete playlist** (trash) | Asks first: "Its wallpapers stay in your library." |
 
-The default duration is 5 minutes.
+The default duration is 5 minutes. Shuffle and Repeat don't apply to a Time of day or Day of week playlist, whose schedule picks the wallpaper.
+
+## Playlist Settings
+
+**Configure** opens Wallpaper Engine's playlist options:
+
+![Playlist Settings](images/playlists.jpg)
+
+| Setting | What it does |
+|---|---|
+| **Change wallpaper** | **When logging in**, **On a timer** (with the wallpaper duration), **Time of day** (each wallpaper gets a start time), **Day of week** (one wallpaper per day; at most 7) or **Never** |
+| **Change wallpaper when a video ends**, **Allow wallpaper to change while paused**, **Always begin with the first wallpaper**, **First wallpaper played at startup only** | Timer options, as in Wallpaper Engine |
+| **Transitions** | The transition between wallpapers, with a preview: none, random, or chosen effects (**Enable all** / **Disable all**) |
+| **Reset** | Puts every setting back to a new playlist's |
 
 ## Order and skipping
 

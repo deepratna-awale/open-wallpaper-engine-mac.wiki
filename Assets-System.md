@@ -23,6 +23,7 @@ The cache keeps only what wallpapers use:
 | Folder | Contents |
 |---|---|
 | `effects/` | Effect manifests, without editor preview art |
+| `presets/` | The editor's particle presets, without their preview projects |
 | `shaders/` | GLSL shaders and shared headers, without Direct3D (`HLSL/`) or editor shaders |
 | `fonts/`, `materials/`, `models/`, `particles/`, `scripts/`, `zcompat/` | Copied whole (`wholeFolders`) |
 | `locale/ui_*.json` | WE's UI strings (from beside `assets`), which translate label keys |
@@ -60,7 +61,6 @@ Scripts/fill-assets-cache.sh <WE install or its assets dir> [destination]
 ## Rules
 
 - Never add WE files to the repository, the app or `Tests/Fixtures`. Fixtures are written for the project.
-- A test that needs assets starts with `_ = try Fixtures.assets()` and skips without `OWE_ASSETS`, as on CI.
-- `docs/own-assets-plan.md` researched an own shader and asset set; it is **not implemented**.
+- A test that needs assets starts with `_ = try Fixtures.assets()` and skips without `OWE_ASSETS`.
 
 User guide: [Wallpaper Engine assets](Wallpaper-Engine-Assets)

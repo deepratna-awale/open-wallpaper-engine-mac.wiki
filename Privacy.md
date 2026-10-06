@@ -1,6 +1,6 @@
 # Privacy
 
-Open Wallpaper Engine keeps everything on your Mac. It has **no server**, collects **no data or analytics**, and it contacts only **Valve** and, for app updates, **GitHub**, without sending personal data.
+Open Wallpaper Engine keeps everything on your Mac. It has **no server**, collects **no data or analytics**, and it contacts **Valve**, **GitHub** for app updates, and the publisher of an optional plugin only when you install it, without sending personal data.
 
 ## What stays on your Mac
 
@@ -20,9 +20,12 @@ Everything OWE saves: your settings, library, caches and SteamCMD's login.
 |---|---|---|
 | **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, downloads (through SteamCMD) |
 | **Valve's server** | When SteamCMD needs installing | Downloading SteamCMD |
-| **GitHub** | When the app checks for updates (unless turned off) | Reading the update feed (appcast) on GitHub Pages and downloading signed updates from GitHub Releases. No personal data is sent |
+| **GitHub** | When the app checks for updates (unless turned off) | Reading the update feed (appcast, served from openwallpaperengine.app) and downloading signed updates from GitHub Releases. No personal data is sent |
+| **CEF builds** (cef-builds.spotifycdn.com) | Only when you install or update the **Chromium web engine** plugin | Downloading the pinned Chromium engine |
+| **Hugging Face** | Only when you install or update the **Depth Map Generation** plugin | Downloading Apple's Core ML depth model |
+| The address you give | When you use **Add Video/Image URL…** | Downloading that file |
 
-That's all. Update checks can be turned off in [Settings › General › Updates](Settings-General#updates); builds from source never check. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's.
+Update checks can be turned off in [Settings › Updates](Settings-General#updates); builds from source never check. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's. **Send Android Exports over Wi-Fi** and the **MCP Server** plugin work only on your local network or your own Mac.
 
 ## Your Steam login
 
@@ -34,7 +37,7 @@ That's all. Update checks can be turned off in [Settings › General › Updates
 
 ## Permissions
 
-- **Screen & System Audio Recording** is used only to capture system **audio** for audio-reactive wallpapers. OWE asks for it only when you click Grant Access.
+- **System Audio Recording** (Screen & System Audio Recording before macOS 14.2) is used only to capture system **audio** for audio-reactive wallpapers. OWE asks for it only when you click Grant Access.
 - **Now Playing** reads the current track locally from macOS, only while **Media integration support** is on.
 - File access: OWE reads the folders you choose to import or store wallpapers in.
 

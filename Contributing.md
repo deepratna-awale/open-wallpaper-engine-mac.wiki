@@ -1,10 +1,10 @@
 # Contributing
 
-A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [Architecture](Architecture) first. Each rule exists because breaking it once hid a real bug.
+A summary of [`CONTRIBUTING.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/CONTRIBUTING.md): where code goes, the rules, tests, and commits. Read [Architecture](Architecture) first. Each rule exists because breaking it once hid a real bug.
 
 ## Building
 
-See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWallpaperEngine**, Debug signs with *Apple Development* (don't commit your own team), no tools to install, no WE assets in the repo.
+See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWallpaperEngine**, Debug and Release sign with *Apple Development* (don't commit your own team), no tools to install, no WE assets in the repo.
 
 ## Where code goes
 
@@ -15,7 +15,7 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 | Shader translation, reflection, caching | `Scene/Shaders/` |
 | Metal drawing, render passes, render targets | `Scene/Rendering/` |
 | A SceneScript API member | `Scene/Scripting/` (JS in a bundled `.js` resource, not a Swift string) |
-| A settings control or scene inspector UI | `Settings/` or `Scene/UI/`; the view model next to its view |
+| A settings control or Scene Editor (Live) UI | `Settings/` or `Scene/UI/`; the view model next to its view |
 | Anything used by several features (logging, settings, asset paths) | `Core/` |
 
 **One type per file** unless the types are tiny and private. A file over about 600 lines, or a function over about 80, needs a reason; split along a real seam.
@@ -37,7 +37,7 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 - Tests go in `OpenWallpaperEngineTests`; fixtures in `Tests/Fixtures/`. **Every fix or feature comes with a test.** Known gaps use strict `XCTExpectFailure`.
 - Tests never touch the user's state or assets (`OWE_ASSETS` only).
 - **Launch dev copies isolated** with `OWE_ISOLATED_STATE`.
-- **Before pushing**, run the full suite with `TEST_RUNNER_OWE_ASSETS` set.
+- **Before merging**, a PR passes `Scripts/ci-local.sh` (the local gate), run with `OWE_ASSETS` and `OWE_SLOW_TESTS=1`.
 
 Details: [Testing](Testing).
 
@@ -49,7 +49,7 @@ Details: [Testing](Testing).
 
 ## The project file
 
-- Add new files through Xcode until the project uses folder-synced groups.
+- The project uses folder-synced groups, so putting a new file in the right folder is enough.
 - **Never** add Wallpaper Engine files to the repository, the app or `Tests/Fixtures`.
 
 User guide: [Legal and credits](Legal-and-Credits)

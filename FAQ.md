@@ -15,13 +15,13 @@ Wallpapers made for Wallpaper Engine are folders with a `project.json` and their
 **Application** wallpapers are not supported. Scene support is broad but still growing; a wallpaper that stalls or crashes the app is skipped on the next launch and marked in the library. See [Scene wallpapers](Scene-Wallpapers).
 
 ### Where are wallpapers stored?
-In `~/Documents/Open Wallpaper Engine` by default. You can choose another folder in Settings and move the library there. Every Workshop download lands in that folder. See [Wallpaper storage](Wallpaper-Storage).
+In `~/Documents/Open Wallpaper Engine` by default. You can choose another folder in Settings › Assets and move the library there. Every Workshop download lands in that folder. See [Wallpaper storage](Wallpaper-Storage).
 
 ### Is my Steam login safe?
 Your password is never stored. It goes straight to SteamCMD, which keeps its own cached session. The Steam Web API key is kept in the macOS Keychain. You can even log in through Terminal. See [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
 
 ### What data does the app keep or send?
-Everything stays on your Mac. There is no server and no analytics. OWE contacts Valve (Steam, and Valve's server for SteamCMD) and GitHub, to check for and download app updates without sending personal data; update checks can be turned off in Settings › General. Web wallpapers may load their own online content. See [Privacy](Privacy).
+Everything stays on your Mac. There is no server and no analytics. OWE contacts Valve (Steam, and Valve's server for SteamCMD), GitHub, to check for and download app updates without sending personal data, and an optional plugin's publisher only when you install that plugin; update checks can be turned off in Settings › Updates. Web wallpapers may load their own online content. See [Privacy](Privacy).
 
 ### Do I need to install SteamCMD, Homebrew or shader tools?
 No. OWE downloads SteamCMD from Valve when needed, and translates shaders with a compiler built into the app. Homebrew's `steamcmd` also works if you have it.
@@ -33,13 +33,13 @@ Yes. Use **Displays** in the main window. See [Displays and playback rules](Disp
 Its shaders are translated to Metal the first time, then cached on disk. Later loads are fast.
 
 ### Will it drain my battery?
-You decide: use the **Laptop on battery** rule, lower the FPS, or use Desktop render resolution. See [Settings › Performance](Settings-Performance).
+You decide: use the **Laptop on battery** rule, lower the FPS, keep Render Resolution at Display, or move the Quality ↔ Efficiency slider toward Efficiency. See [Settings › Performance](Settings-Performance).
 
 ### Why does Now Playing need macOS 15.4?
-From macOS 15.4, OWE reads the live media session through a small script run by the system's `/usr/bin/perl`; earlier versions use an older system interface. Turn on **Media integration support** in Settings › General.
+From macOS 15.4, OWE reads the live media session through a small script run by the system's `/usr/bin/perl`; earlier versions use an older system interface. Turn on **Media integration support** in Settings › Optimizations.
 
 ### Can I make my own wallpapers?
-Yes. Any valid Wallpaper Engine project works: make it in Wallpaper Engine's editor on Windows, or write the files by hand, and import the folder.
+Yes. Any valid Wallpaper Engine project works: make it in Wallpaper Engine's editor on Windows, or write the files by hand, and import the folder. OWE's own **Wallpaper Editor** (**Edit Wallpaper** under the library grid) edits a wallpaper's files on your Mac.
 
 ### Is OWE affiliated with Wallpaper Engine?
 No. See [Legal and credits](Legal-and-Credits).

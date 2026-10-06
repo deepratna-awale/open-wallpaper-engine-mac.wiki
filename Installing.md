@@ -4,10 +4,7 @@ How to get Open Wallpaper Engine onto your Mac, what happens the first time you 
 
 ## Download
 
-> [!NOTE]
-> **The notarized download is coming soon.** When it is published, it will be on the [Releases page](https://github.com/deepratna-awale/open-wallpaper-engine-mac/releases) and on the project website, as a DMG and a zip with SHA-256 checksums. Until then you can [build the app from source](Building-and-Running).
-
-Once a release is available:
+Releases are on the [Releases page](https://github.com/deepratna-awale/open-wallpaper-engine-mac/releases) and on the website, <https://openwallpaperengine.app>, as a DMG and a zip with SHA-256 checksums. The current releases are betas (pre-releases). You can also [build the app from source](Building-and-Running).
 
 1. Download the DMG.
 2. Open it and drag **Open Wallpaper Engine** to **Applications**.
@@ -23,16 +20,19 @@ You can check a download yourself; the commands are in [Releasing](Releasing) un
 
 ## First launch
 
-On first launch the main window opens centred, with a **welcome sheet** on top. It has four pages; use **Next**, **Back** and **Finish** (Return presses Next or Finish).
+On first launch a **setup assistant** opens. Its steps are listed on the left; use **Continue** and **Back**, or **Skip for Now** on the optional steps, and come back to any of them later.
 
-| Page | What it introduces |
+| Step | What it does |
 |---|---|
-| **Welcome to Open Wallpaper Engine** | Every wallpaper type, the Steam Workshop built in, one wallpaper per display |
-| **Scenes, Effects and Music** | The full effect stack, Sync to Music, the Scene Inspector |
-| **Make It Yours** | Video and image URLs, playlists and favourites, tuning every property |
-| **Runs Quietly in the Background** | Battery-friendly rules, performance settings, the menu bar icon |
+| **Terms** | Short summaries of the Terms of Use and the Privacy Policy, with the full texts. Tick **I have read the Terms of Use and Privacy Policy** to continue. |
+| **Welcome** | The language, and a short feature tour: every wallpaper type, the Workshop, displays, effects and music, the Scene Editor (Live), playlists, battery rules and the menu bar |
+| **Privacy** | What stays on your Mac and what the app contacts; automatic updates |
+| **Steam** | SteamCMD, the Steam login and an optional Steam Web API key |
+| **Assets** | Installs the Wallpaper Engine assets scenes need |
+| **Wallpapers** | Import a Workshop collection or a Steam library, or download your subscriptions |
+| **Done** | A summary, with shortcuts to Installed, Workshop and Display Settings |
 
-The checkbox **Never show this again until next update** keeps the sheet from coming back. You can show it again from **Help › Debug › Reset First Launch**.
+You can run the assistant again with **Settings › General › Run Setup Again…**. If the Terms of Use or Privacy Policy change, the app shows them again once after an update.
 
 The app also adds an icon to the menu bar. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts).
 
@@ -40,12 +40,12 @@ The app also adds an icon to the menu bar. See [Menu bar and keyboard shortcuts]
 
 1. **For scene wallpapers**, install the Wallpaper Engine assets: [Wallpaper Engine assets](Wallpaper-Engine-Assets). The menu bar menu shows **Set Up Assets…** while they are missing.
 2. **For the Workshop**, log in to Steam: [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
-3. **For audio-reactive wallpapers**, grant the Screen & System Audio Recording permission: [Permissions](Settings-Plugins-Permissions-Diagnostics-About).
+3. **For audio-reactive wallpapers**, grant the System Audio Recording permission (Screen Recording before macOS 14.2): [Permissions](Settings-Plugins-Permissions-Diagnostics-About).
 4. Add wallpapers: download from the [Steam Workshop](Steam-Workshop) or [import your own](Importing-Wallpapers).
 
 ## Updating and uninstalling
 
-- **Update:** replace the app in Applications with the new version.
+- **Update:** the app checks for updates and installs them itself (Sparkle); use **Open Wallpaper Engine › Check for Updates…** to check now, and Settings › Updates to change how it updates. You can also replace the app in Applications with the new version.
 - **Uninstall:** quit the app and move it to the Trash. Your wallpapers stay in the [Wallpaper storage](Wallpaper-Storage) folder (by default `~/Documents/Open Wallpaper Engine`), which also holds the assets copy (`.owe-assets`). Settings live in the app's defaults, and SteamCMD (if OWE installed it) in `~/Library/Application Support/Open Wallpaper Engine/steamcmd`. Delete those yourself if you want them gone.
 
 Read more (for developers): [Releasing](Releasing)

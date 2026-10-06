@@ -4,11 +4,11 @@ How Open Wallpaper Engine is tested: the unit test target, targeted runs, librar
 
 ## The test target
 
-- **`OpenWallpaperEngineTests`**: unit tests hosted in the app (about 300 files). Under XCTest the app starts **without its delegate**.
+- **`OpenWallpaperEngineTests`**: unit tests hosted in the app (over 500 files). Under XCTest the app starts **without its delegate**.
 - **Fixtures** live in `Tests/Fixtures/` (outside the target): scenes, effects, particles, models, timelines, SceneScript, Workshop, NowPlaying, video and more. Read them with `Fixtures.url(_:)`. They are written for the project; **never** WE files.
 - **Every fix or feature comes with a test.** Format and value tests decode fixtures; rendering checks go in `RenderCheckTests`.
 - **Known gaps** are asserted with `XCTExpectFailure("<snapshot id>: …")`. It is strict: fixing a gap makes its test fail until you delete the expectation.
-- **Tests never touch the user's state.** Under XCTest, `AppStorageLocation` switches to the suite `com.winddog.wallpaper-engine.isolated.tests`, `Open Wallpaper Engine (isolated tests)` folders and isolated Keychain services. `AppStorageIsolationTests` guards this.
+- **Tests never touch the user's state.** Under XCTest, `AppStorageLocation` switches to the suite `app.openwallpaperengine.isolated.tests`, `Open Wallpaper Engine (isolated tests)` folders and isolated Keychain services. `AppStorageIsolationTests` guards this.
 
 ## Running tests
 
@@ -34,14 +34,14 @@ Environment variables reach the test host through `xcodebuild` with the `TEST_RU
 | Tier | Needs | Examples | On CI |
 |---|---|---|---|
 | **Unit and fixture** | Nothing | Format decoding, values, the clock, particles, SceneScript, Workshop filters, settings | Run |
-| **Asset-gated** | `OWE_ASSETS` (an assets folder or WE install) | Shader translation of built-ins, WE labels, effect galleries, model tests using WE models. They start with `_ = try Fixtures.assets()` | **Skipped** |
+| **Asset-gated** | `OWE_ASSETS` (an assets folder or WE install) | Shader translation of built-ins, WE labels, effect galleries, model tests using WE models. They start with `_ = try Fixtures.assets()` | **Skipped** on PRs; run on `main` and nightly |
 | **Library** | A wallpaper library, found in the usual places or via `OWE_LIBRARY` (`:`-separated) | `LibrarySweepTests`, `ImageMaterialSweepTests`, `ParticleSimulationSweepTests`, `TimelineLibrarySweepTests`, `ModelLibraryRenderTests`, `BloomLibrarySweepTests`, `HDRLibrarySweepTests` | Skipped |
 | **Benchmarks** | Opt-in variables | `SceneFrameBenchmarkTests` (`OWE_SCENE_BENCH`), `SceneDetailEquivalenceTests`, `SceneSharedInstanceBenchmarkTests`, `SceneTextureLoadBenchmarkTests`, `ParticleLibraryBenchmarkTests`, `LightingFrameBenchmarkTests`, `SceneScriptLibraryCostTests`, `TimelineCostTests` | Skipped |
 | **Reference comparison** | WE captures | `WEReferenceComparisonTests` (`OWE_WE_REFERENCE`), `WEExtrasComparisonTests`, `ModelGroundTruthLibraryTests`, `ScenePuppetReferenceTests` | Skipped |
 
 ### Reference comparisons
 
-`WEReferenceComparisonTests` draws every captured wallpaper headlessly with the real loader and renderer and compares it with Wallpaper Engine's stills: one 1920×1080 display, the capture's settings, default properties, seeded particles, a warm-up until pipelines compile, then the scene clock stepped to each still's time. Metrics per 8×6 cell and for the frame: mean colour and luma differences, SSIM, and Sobel edge alignment. The report is [`docs/we-reference-report.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/we-reference-report.md).
+`WEReferenceComparisonTests` draws every captured wallpaper headlessly with the real loader and renderer and compares it with Wallpaper Engine's stills: one 1920×1080 display, the capture's settings, default properties, seeded particles, a warm-up until pipelines compile, then the scene clock stepped to each still's time. Metrics per 8×6 cell and for the frame: mean colour and luma differences, SSIM, and Sobel edge alignment.
 
 ### Guards on the rules
 
@@ -62,17 +62,17 @@ security add-generic-password -U -s owe-ci-steam -a password -w
 security add-generic-password -U -s owe-ci-steam -a shared-secret -w
 ```
 
-The default output is `~/Library/Caches/owe-we-assets` (`$OWE_WE_ASSETS_DIR`, or the first argument, overrides it); point `TEST_RUNNER_OWE_ASSETS` at it. Exit codes: 3 missing credentials, 4 login failed (password, Steam Guard, clock), 5 rate limited, 6 account doesn't own WE, 7 download failed, 8 DepotDownloader fetch or checksum failed. Setup and troubleshooting: `docs/ci-assets.md` in the repository. `Scripts/fill-assets-cache.sh` still copies from a WE install on disk.
+The default output is `~/Library/Caches/owe-we-assets` (`$OWE_WE_ASSETS_DIR`, or the first argument, overrides it); point `TEST_RUNNER_OWE_ASSETS` at it. Exit codes: 3 missing credentials, 4 login failed (password, Steam Guard, clock), 5 rate limited, 6 account doesn't own WE, 7 download failed, 8 DepotDownloader fetch or checksum failed, 9 build ID lookup failed (`--build-id`). Setup and troubleshooting: `docs/ci-assets.md` in the repository. `Scripts/fill-assets-cache.sh` still copies from a WE install on disk.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests, in two jobs. **`build-and-test`** runs everywhere (forks included) without assets. **`asset-tests`** runs for pushes and same-repository PRs: it restores the `we-assets-<build id>` cache (falling back to the latest), fetches from Steam on a miss, and runs the suite with `TEST_RUNNER_OWE_ASSETS`. Library-gated tests skip in both. The no-asset job:
+`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and on manual runs. **`build-and-test`** (the required check) runs everywhere (forks included) without assets: a `plan` job picks the test classes (on a PR, only those the changed files select through `.github/test-map.yml`), a `build` job builds the tests once, three `test` shards run them with `Scripts/ci-run-tests.sh`, and a `packages` job runs `swift test` on `Packages/`. **`asset-tests`** runs only on pushes to `main` and manual runs from `main` (the Steam secrets live in the `steam-ci` environment): `asset-cache` restores or refreshes the encrypted asset cache, then four shards run every class with `TEST_RUNNER_OWE_ASSETS`. `.github/workflows/nightly.yml` runs the whole suite with the assets and the slow tier (`OWE_SLOW_TESTS=1`) every night. Library-gated tests skip everywhere. The no-asset build:
 
 | Step | Details |
 |---|---|
 | Runner | **`macos-26`** (actool on macOS 15 crashes compiling the layered `AppIcon.icon`) |
 | Xcode | **26.3** (the macOS 26 SDK), falling back to the oldest Xcode 26 present |
-| Build and test | `xcodebuild test`, Debug, `CODE_SIGNING_ALLOWED=NO`, no assets (asset tests skip) |
+| Build | `xcodebuild build-for-testing`, Debug with `Scripts/test-build-settings.txt` (optimised), `CODE_SIGNING_ALLOWED=NO`, no assets (asset tests skip) |
 | Deployment target check | Fails if a linked library was built for a newer macOS than the app |
 | Toolchain symbols | `Scripts/check-toolchain-symbols.sh` checks glslang and SPIRV-Cross for clashes |
 | On failure | Uploads `xcodebuild.log` |
@@ -89,6 +89,6 @@ Rule of thumb: in tests, give expected values explicit types and keep arithmetic
 
 ## Before pushing
 
-Run the full suite with `TEST_RUNNER_OWE_ASSETS` set, so the asset-dependent tests run too (CI runs them only for same-repository branches).
+Run `Scripts/ci-local.sh` (the local gate, the suite the way CI runs it) with `OWE_ASSETS` set, so the asset-dependent tests run too (CI runs them only on `main` and nightly).
 
 User guide: [Troubleshooting](Troubleshooting)

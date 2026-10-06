@@ -23,9 +23,9 @@
 - **Settings and tools**
   - [Settings overview](Settings)
   - [Performance](Settings-Performance)
-  - [General](Settings-General)
+  - [General, Optimizations, Updates, Privacy](Settings-General)
   - [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)
-  - [Scene Inspector](Scene-Inspector)
+  - [Scene Editor (Live)](Scene-Inspector)
   - [Menu bar and shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
   - [Languages](Languages)
 - **Help**

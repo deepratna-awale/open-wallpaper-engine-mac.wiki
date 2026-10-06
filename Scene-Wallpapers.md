@@ -43,9 +43,9 @@
 - Scripts can create layers, particle systems and sounds, move the fog, drive bloom, and pose puppets and models.
 
 ### Audio and media
-- **Audio-reactive** layers, effects, particles and scripts, from a spectrum computed the way Wallpaper Engine computes it, in stereo. Needs the [Screen & System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About).
+- **Audio-reactive** layers, effects, particles and scripts, from a spectrum computed the way Wallpaper Engine computes it, in stereo. Needs the [System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About) (Screen & System Audio Recording before macOS 14.2).
 - **Sound layers** play on the scene's clock, with spatial sound placed as in Wallpaper Engine. **Scene Music** in Details turns a scene's own music on or off and sets its volume.
-- **Now Playing**: scenes receive the current track (title, artist, album art) and playback state on **macOS 15.4 or later**, when **Media integration support** is on in [Settings › General](Settings-General).
+- **Now Playing**: scenes receive the current track (title, artist, album art) and playback state on **macOS 15.4 or later**, when **Media integration support** is on in [Settings › Optimizations](Settings-General#optimizations).
 
 ### Properties
 - The author's properties show in Details: sliders, checkboxes, lists, text, colours, and file/folder pickers, honouring their conditions, text rows and slider formats.
@@ -56,7 +56,7 @@
 
 - **Placement** in Details: Fill, Fit, Center, Stretch or Zoom.
 - **User Scene Settings** in Details: Animation Speed, adjustments, parallax and user text.
-- **The [Scene Inspector](Scene-Inspector)** shows every object and lets you edit it live.
+- **The [Scene Editor (Live)](Scene-Inspector)** shows every object and lets you edit it live.
 - **[Performance settings](Settings-Performance)** trade quality for speed.
 
 ## Limits

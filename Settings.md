@@ -4,23 +4,29 @@ The Settings window holds every app-wide option. Open it with **⌘,**, the gear
 
 ## Tabs
 
+A search field finds any setting and jumps to it.
+
 | Tab | What it covers | Page |
 |---|---|---|
-| **Performance** | Playback rules, quality presets, anti-aliasing, post-processing/HDR, texture and render resolution, scene detail, volumetrics, FPS, particle budget, reflections | [Performance](Settings-Performance) |
-| **General** | Startup, language, wallpaper storage, converted packages, Steam Web API key, privacy, menu bar, theme, displays, audio, video framework, advanced, log level, reset | [General](Settings-General) |
-| **Assets** | Wallpaper Engine assets and SteamCMD | [Wallpaper Engine assets](Wallpaper-Engine-Assets) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
-| **Plugins** | The Animates plugin | [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About) |
-| **Permissions** | Screen & System Audio Recording | same page |
-| **Diagnostics** | Assets path, shader compiler, shader cache | same page |
+| **General** | Startup, language, appearance, menu bar and lock screen, theming, setup assistant, transitions, screenshots, hotkeys and keyboard shortcuts | [General](Settings-General) |
+| **Performance** | Playback rules, application rules, quality presets, anti-aliasing, post-processing/HDR, texture and render resolution, scene detail, shadows, volumetrics, FPS, particle budget, reflections | [Performance](Settings-Performance) |
+| **Optimizations** | Converted wallpapers, sync properties across displays, video framework, audio, rendering options | [General](Settings-General#optimizations) |
+| **Assets** | Wallpaper Engine assets, SteamCMD, wallpaper storage, library folders, Steam Web API key, blocked Workshop items | [Wallpaper Engine assets](Wallpaper-Engine-Assets) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
+| **Updates** | Automatic updates, beta updates, release notes | [General](Settings-General#updates) |
+| **Privacy** | What OWE keeps and contacts, the Terms of Use and Privacy Policy, reporting a security issue | [Privacy](Privacy) |
+| **Permissions** | System Audio Recording (Screen Recording before macOS 14.2) | [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About) |
+| **Diagnostics** | Assets path, shader compiler, shader cache, log level, reset | same page |
+| **Plugins** | Screen Saver, Chromium web engine, Depth Map Generation, MCP Server | same page |
 | **About** | Version and contributors | same page |
 
 ## Saving
 
-- Most settings are saved when you click **OK**. While there are unsaved edits, the window shows **Edited** with a yellow mark.
+- Most settings are saved when you click **OK**. While there are unsaved edits, the window shows **Edited**.
 - **Cancel**, or closing the window, discards unsaved edits.
-- The **Assets** page and the **Plugins** page apply their changes at once; OK and Cancel don't cover them. The Steam Web API key is saved by its own **Check & Save** button.
+- The **Assets** and **Plugins** tabs apply their changes at once; OK and Cancel don't cover them. The Steam Web API key is saved by its own **Check & Save** button.
+- A dot marks a setting changed from its default. The **⋯** menu has **Restore Defaults of This Tab…**, **Export Settings…** and **Import Settings…**.
 
 > [!TIP]
-> **General › Reset › Reset Config** puts every setting back to its default (click OK to keep that).
+> **Diagnostics › Reset › Reset Config** puts every setting back to its default.
 
 Read more (for developers): [UI, localization and settings storage](UI-Localization-and-Settings-Storage)

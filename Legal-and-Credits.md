@@ -11,24 +11,24 @@ Who made Open Wallpaper Engine, its licence, and its relationship to Wallpaper E
 - The fonts keep their own licences; their licence files come with them.
 - **Wallpapers belong to their Steam Workshop authors** and are not part of this project.
 
-The single place the project credits Wallpaper Engine is [`ATTRIBUTION.txt`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/ATTRIBUTION.txt).
+The single place the project credits Wallpaper Engine is [`ATTRIBUTION.txt`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/ATTRIBUTION.txt).
 
 ## Licence
 
-Open Wallpaper Engine is free software under the **GNU General Public License v3.0** (GPL-3.0), the same licence as the original project. See [`LICENSE`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/LICENSE).
+Open Wallpaper Engine is free software under the **GNU General Public License v3.0** (GPL-3.0), the same licence as the original project. See [`LICENSE`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/LICENSE).
 
 ## Credits
 
 | Who | Role |
 |---|---|
-| **[Deepratna Awale](https://github.com/deepratna-awale)** | Author and maintainer of this release: the Metal scene renderer and effect pipeline, GLSL→MSL shader translation and caching, the SceneScript runtime, audio-reactive rendering, the Workshop and Downloads overhaul, placement and performance settings, the Scene Inspector, and the logo redesign |
+| **[Deepratna Awale](https://github.com/deepratna-awale)** | Author and maintainer of this release: the Metal scene renderer and effect pipeline, GLSL→MSL shader translation and caching, the SceneScript runtime, audio-reactive rendering, the Workshop and Downloads overhaul, placement and performance settings, the Scene Editor (Live), and the logo redesign |
 | **[Haren Chen](https://github.com/haren724)** | Original creator of Open Wallpaper Engine for Mac: the core app architecture (SwiftUI, video wallpaper playback, the import system, the playlist UI) |
 | **[MrWindDog](https://github.com/MrWindDog)** | Maintainer of the upstream fork: new features and UI refinements |
 | **[Klaus Zhu](https://github.com/klauszhu1105)** | The original app logo design (redesigned by Deepratna Awale for macOS 26's Liquid Glass icons) |
 | **[Chen Chia Yang](https://github.com/Unayung)** | Scene wallpaper rendering, web wallpaper fixes, Steam Workshop integration, multi-display support, zip import |
 | **1ris_W** | Chinese translation |
 
-Contributors are also listed in [`AUTHORS.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/AUTHORS.md) and on the app's About page.
+Contributors are also listed in [`AUTHORS.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/AUTHORS.md) and on the app's About page.
 
 ## Related projects
 

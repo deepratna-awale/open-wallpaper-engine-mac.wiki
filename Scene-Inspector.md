@@ -1,8 +1,31 @@
-# Scene Inspector
+# Scene Editor (Live)
 
-The **Scene Inspector** shows every object in a scene wallpaper (layers, effects, particle systems, models, sounds), lets you inspect their textures, shaders and properties, and edit them **live** while the wallpaper plays. Open it with **Scene Inspector** in the Details panel.
+The **Scene Editor (Live)** (formerly the Scene Inspector) shows every object in a scene wallpaper (layers, effects, particle systems, models, sounds), lets you inspect their textures, shaders and properties, and edit them **live** while the wallpaper plays. Open it with **Scene Editor (Live)** in the Details panel, or **Window › Scene Editor (Live)** (⌥⌘I) for the wallpaper on screen.
 
-![The Scene Inspector](images/scene-inspector.jpg)
+![The Scene Editor (Live) on its Wallpaper tab](images/scene-editor-live.jpg)
+
+## Modes
+
+The **Mode** picker at the top switches what you edit. Only scene wallpapers can leave the Wallpaper mode.
+
+| Mode | What it does |
+|---|---|
+| **Wallpaper** | Edits the running wallpaper |
+| **Screen Saver** | Edits its own copy and records a seamless loop of it as your screen saver (**Record**) |
+| **iPhone & iPad Export** | Previews the scene as an iPhone or iPad lock screen and exports a Live Photo |
+| **Android Export** | Frames the scene for an Android device and exports a `.mpkg` for Wallpaper Engine's Android app |
+
+The Screen Saver and export modes edit their own copy, so your desktop doesn't change.
+
+![The Screen Saver tab](images/scene-editor-screen-saver.jpg)
+
+![The iPhone & iPad Export tab](images/scene-editor-iphone-ipad.jpg)
+
+![The Android Export tab](images/scene-editor-android.jpg)
+
+In the Android Export tab, **Send over Wi-Fi…** lets the phone download the package from your Mac: scan the QR code or open the address in the phone's browser, on the same network. Sharing stops 15 minutes after the last request, or with **Stop Sending**.
+
+![Send over Wi-Fi, with the QR code and address blurred](images/send-over-wifi.jpg)
 
 ## Layout
 
@@ -46,12 +69,14 @@ A parameter the author bound to a user property keeps that binding and shows no 
 
 ## Undoing edits
 
-- **Reset Edits** (toolbar) asks "Reset Scene Inspector Edits", then drops every inspector edit (object JSON, origin, scale, visibility, package-file JSON, effect overrides and their music sync). The wallpaper's properties are kept.
+- **Reset Edits** (toolbar) asks "Reset Scene Editor (Live) Edits", then drops every edit (object JSON, origin, scale, visibility, package-file JSON, effect overrides and their music sync). The wallpaper's properties are kept.
 - **Reset** in the Details panel resets the properties **and** the inspector edits. See [Library and Installed](Library-and-Installed).
 
 Edits are stored per display, like properties (see [Displays and playback rules](Displays-and-Playback-Rules)).
 
 > [!NOTE]
-> Wallpaper Engine has no equivalent of the Scene Inspector; it is an OWE tool. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
+> Wallpaper Engine has no equivalent of the Scene Editor (Live); it is an OWE tool. To make your own version of a wallpaper (add layers and effects, animate a timeline, write SceneScript), use the **Wallpaper Editor** (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E); its edits are kept beside the wallpaper, never in its files, and **Save as Local Wallpaper…** writes a copy with them. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
+
+![The Wallpaper Editor](images/wallpaper-editor.jpg)
 
 Read more (for developers): [Scene pipeline](Scene-Pipeline) and [Architecture](Architecture) (`Scene/UI`)

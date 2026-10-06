@@ -47,15 +47,9 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 |---|---|
 | `CONTRIBUTING.md` | The rules for changing the code |
 | `docs/architecture.md` | Module layout and invariants |
-| `docs/roadmap.md` | Order of work and status |
-| `docs/progress-snapshot.md` | A dated audit of the engine (2026-09-25) that started the rework |
 | `docs/scenescript-plan.md`, `docs/timeline-plan.md`, `docs/lighting-plan.md`, `docs/models-plan.md` | Evidence and plans per area |
-| `docs/we-values-audit.md` | Where every WE-authored value comes from |
-| `docs/we-reference-report.md` | Comparison of OWE's frames with WE's captures |
 | `docs/test-risks.md` | Adversarial risk list for the renderer and shaders |
 | `docs/localization-glossary.md` | Terms every translation uses |
-| `docs/ui-capabilities.md` | Inventory of every user-facing UI capability |
 | `docs/releasing.md` | The release workflow |
-| `docs/own-assets-plan.md` | Research on an own shader and asset set (not implemented) |
 
 User guide: [User Guide](User-Guide)

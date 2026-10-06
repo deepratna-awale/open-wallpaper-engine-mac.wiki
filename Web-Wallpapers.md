@@ -1,6 +1,6 @@
 # Web wallpapers
 
-**Web** wallpapers are HTML pages, often with WebGL, played in WebKit. Open Wallpaper Engine gives them Wallpaper Engine's web API, so pages that react to their properties, to audio and to the music playing work as their authors intended.
+**Web** wallpapers are HTML pages, often with WebGL, played in WebKit, or in Chromium when the optional **Chromium web engine** plugin is installed (Settings › Plugins) and a wallpaper needs it. Open Wallpaper Engine gives them Wallpaper Engine's web API, so pages that react to their properties, to audio and to the music playing work as their authors intended.
 
 ## What works
 
@@ -14,7 +14,7 @@
 | **External embeds** | Pages may embed online content such as YouTube or Vimeo |
 | **Compatibility patches** | Wallpaper Engine's own per-item compatibility patches (from its assets) are applied to the pages they are written for |
 
-Audio needs the [Screen & System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About).
+Audio needs the [System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About) (Screen & System Audio Recording before macOS 14.2).
 
 ## Several displays
 

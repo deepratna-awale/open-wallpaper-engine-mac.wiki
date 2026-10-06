@@ -9,8 +9,8 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 | Type | What it is | In OWE |
 |---|---|---|
 | **Scene** | Layered 2D/3D artwork with effects, particles, text, scripts, lights and sound | Rendered natively with Metal through each wallpaper's original shaders, translated to Metal. See [Scene wallpapers](Scene-Wallpapers). |
-| **Video** | A looping video file | MP4, MOV and M4V through AVFoundation; WebM through WebKit. See [Video wallpapers](Video-Wallpapers). |
-| **Web** | An HTML/JavaScript/WebGL page | Played in WebKit with WE's web API. See [Web wallpapers](Web-Wallpapers). |
+| **Video** | A looping video file | MP4, MOV and M4V through AVFoundation; WebM through WebKit (or Chromium when that plugin is installed). See [Video wallpapers](Video-Wallpapers). |
+| **Web** | An HTML/JavaScript/WebGL page | Played in WebKit, or in the optional Chromium web engine plugin, with WE's web API. See [Web wallpapers](Web-Wallpapers). |
 | **Application** | A Windows program | **Not supported** and never will be: these are Windows executables. |
 
 > [!IMPORTANT]
@@ -26,7 +26,7 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 - **A native Mac app** with Liquid Glass on macOS 26, a menu bar icon, and 16 interface languages.
 - **Private**: everything stays on your Mac. See [Privacy](Privacy).
 
-![The Installed tab with the Details panel](images/library-installed.jpg)
+![The Installed tab with the Details panel](images/library.jpg)
 
 ## Where it comes from
 

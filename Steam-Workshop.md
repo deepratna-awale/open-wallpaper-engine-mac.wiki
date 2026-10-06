@@ -14,6 +14,8 @@ The **Workshop** tab lets you browse, search and download Wallpaper Engine wallp
 
 ## Browsing and searching
 
+The **Discover** tab shows Wallpaper Engine's curated Workshop lists, each a row of cards; **See More** opens one as a grid. Its cards work like the Workshop tab's.
+
 - The first visit searches automatically.
 - Type in the **search field** and press Return to search from page 1; clearing the field searches again.
 - **Sort**: **Trending**, **Most Recent**, **Most Popular** (highest rated) or **Most Subscribed**. Changing it searches from page 1.
@@ -74,7 +76,7 @@ Some Workshop wallpapers need other Workshop items (asset packs, shared effects)
 Browsing and searching the Workshop needs a free **Steam Web API key**.
 
 1. Get one at <https://steamcommunity.com/dev/apikey>.
-2. Enter it when the Workshop tab asks, or in **Settings › General › Steam Web API Key**, then click **Check & Save**.
+2. Enter it when the Workshop tab asks, or in **Settings › Assets › Steam Web API Key**, then click **Check & Save**.
 3. OWE checks it with Steam before saving, and stores it in your **macOS Keychain**. The settings show **Key set** with **Replace…** and **Remove**.
 
 > [!IMPORTANT]

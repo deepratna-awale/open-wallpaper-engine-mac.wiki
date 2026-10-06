@@ -21,7 +21,7 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 - `SteamCmdRunner` runs `steamcmd` with a script on stdin (stdin closed, so it reads EOF after `quit`), streams output on a background queue, supports cancellation and timeouts.
 - `SteamCmdRunning` is a protocol, so tests use a fake.
 - Output is parsed for status and progress (authenticating, downloading %, validating, copying).
-- Downloads are queued, retryable, and shown in the Downloads tab (`DownloadQueuePanel`, `DownloadsView`).
+- Downloads are queued, retryable, and shown in the Downloads tab (`DownloadsView`).
 
 ## Filters and search (`WorkshopFilter`)
 

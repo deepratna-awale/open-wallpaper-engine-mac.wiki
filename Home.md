@@ -35,9 +35,10 @@
 
 - **Requires** macOS 14 Sonoma or later on a Mac with Metal. The Liquid Glass interface appears on macOS 26.
 - **Languages:** English plus 15 others. See [Languages](Languages).
-- **Privacy:** no server, no analytics; it contacts only Valve, and GitHub for app updates (no personal data; can be turned off). See [Privacy](Privacy).
+- **Privacy:** no server, no analytics; it contacts Valve, GitHub for app updates (no personal data; can be turned off), and an optional plugin's publisher only when you install that plugin. See [Privacy](Privacy).
 
 ## Project links
 
+- Website: <https://openwallpaperengine.app>
 - Source code: <https://github.com/deepratna-awale/open-wallpaper-engine-mac>
 - Releases: <https://github.com/deepratna-awale/open-wallpaper-engine-mac/releases>

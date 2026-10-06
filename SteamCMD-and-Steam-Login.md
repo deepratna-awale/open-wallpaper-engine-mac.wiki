@@ -45,7 +45,7 @@ If you prefer to type your password only into Valve's tool, click **Prefer to si
 > Your **password and Steam Guard code go straight to SteamCMD** and are **never stored, logged or sent anywhere else**. OWE remembers only your **account name**, to reuse SteamCMD's saved login. SteamCMD keeps its own login token on your Mac.
 
 - The account name and the Steam Web API key are kept in the macOS Keychain.
-- OWE only contacts Valve: Steam for the Workshop and assets, and Valve's server to download SteamCMD.
+- For Steam, OWE contacts only Valve: Steam for the Workshop and assets, and Valve's server to download SteamCMD.
 
 See [Privacy](Privacy) for the full picture.
 

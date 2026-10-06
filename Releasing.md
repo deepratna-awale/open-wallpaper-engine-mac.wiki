@@ -1,6 +1,6 @@
 # Releasing
 
-The same as [`docs/releasing.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/releasing.md), which is the reference; update both together.
+Follows [`docs/releasing.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/releasing.md), which is the reference (it also covers the domain and DNS, the bundle IDs, the bundle-ID migration and local Release builds); update both together.
 
 `.github/workflows/release.yml` builds the app, signs it with **Developer ID** under the
 **hardened runtime**, **notarizes** and **staples** it, and attaches a zip, a DMG, SHA-256
@@ -9,8 +9,8 @@ without a Gatekeeper warning.
 
 Publishing the draft runs `.github/workflows/appcast.yml`, which adds the release to the
 **Sparkle** update feed, `site/appcast.xml`, served by GitHub Pages at
-<https://deepratna-awale.github.io/open-wallpaper-engine-mac/appcast.xml>. Installed copies
-update themselves from it (Settings › General › Updates).
+<https://openwallpaperengine.app/appcast.xml> (the app's `SUFeedURL`, which `release.yml`
+checks). Installed copies update themselves from it (Settings › Updates).
 
 ## One-time setup: repository secrets
 
@@ -136,7 +136,8 @@ certificate into a temporary keychain → archive (manual signing, hardened runt
 `--timestamp`, no `get-task-allow`, `SPARKLE_PUBLIC_ED_KEY` and `OWE_VERSION_LABEL` set) →
 export (`developer-id`) → verify every Mach-O is Developer ID + runtime + timestamp, the
 version, label, `SUPublicEDKey` and `SUFeedURL`, and that the only executables besides the app
-are Sparkle's → notarize the app (`notarytool submit --wait`; on failure it prints
+are the known ones (Sparkle's, the framework, the Wallpaper Editor, `owe-mcp`, the Chromium
+helpers and the screen saver) → notarize the app (`notarytool submit --wait`; on failure it prints
 `notarytool log`) → staple → zip → DMG (signed, notarized, stapled) → verify with
 `codesign`, `spctl` and `stapler validate` → sign the zip with `sign_update` into
 `<zip>.sparkle.json` → draft release named *Open Wallpaper Engine 1.1.0 Beta 1* (for
@@ -188,7 +189,7 @@ everyone.
 
 ## Updating installed copies
 
-- **Update automatically** (on by default) checks daily, downloads in the background and
+- **Update automatically** (on by default) checks every four hours, downloads in the background and
   installs: on quit, or once the Mac has been idle for 10 minutes, or at the latest a day after
   the download (`PendingUpdateInstallPolicy`). The relaunch takes a few seconds and restores
   the wallpapers, and the windows, tab and Settings page that were open
@@ -244,14 +245,17 @@ A pre-release's files carry its label: `OpenWallpaperEngine-1.1.0-beta.1.zip`.
 
 `OpenWallpaperEngine/OpenWallpaperEngine.entitlements`: not sandboxed,
 `cs.allow-jit` (JavaScriptCore in SceneScript), network client, user-selected files,
-Downloads read-only. Metal, WebKit (out of process), ScreenCaptureKit audio (a TCC prompt,
+Downloads read-only, Photos library (for "Also Save to Photos Album"). Metal, WebKit (out of process), system audio capture (a TCC prompt,
 not an entitlement) and running `/usr/bin/perl` with the bundled `nowPlayingAdapter.pl`
 (a resource, not an executable) need nothing more under the hardened runtime.
 
-The only nested code is `Sparkle.framework` (Swift package, embedded by Xcode) with its
-`Autoupdate` tool, `Updater.app` and two XPC services. The app isn't sandboxed, so it doesn't
-use the XPC services; they ship inside the framework, signed. Xcode's `developer-id` export
-re-signs all of it with the Developer ID identity, hardened runtime and a timestamp; the verify
-step checks every Mach-O for that, checks each Sparkle component with
+The nested code is the app's own (`OpenWallpaperEngine.framework`, `Wallpaper Editor.app` and
+`owe-mcp` in `Contents/Helpers`, the `owe-chromium-helper` XPC service and its four
+`OWE Chromium Helper` apps, and `Open Wallpaper Engine.saver` in `Contents/Resources`) and
+`Sparkle.framework` (Swift package, embedded by Xcode) with its `Autoupdate` tool, `Updater.app`
+and two XPC services. The app isn't sandboxed, so it doesn't use Sparkle's XPC services; they
+ship inside the framework, signed. Xcode's `developer-id` export re-signs all of it with the
+Developer ID identity, hardened runtime and a timestamp; the verify step checks every Mach-O for
+that, checks the Sparkle components, the framework and the saver with
 `codesign --verify --strict`, and fails on any other executable. No `--deep` signing is used
 (Apple advises against it); `codesign --verify --deep --strict` checks the whole bundle.

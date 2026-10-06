@@ -7,7 +7,7 @@ All your wallpapers, Workshop downloads, their dependencies and the Wallpaper En
 | | Location |
 |---|---|
 | **Default** | `~/Documents/Open Wallpaper Engine` |
-| **Custom** | Any folder you choose in **Settings › General › Wallpaper Storage** |
+| **Custom** | Any folder you choose in **Settings › Assets › Wallpaper Storage** |
 
 Inside it:
 
@@ -24,7 +24,7 @@ Inside it:
 
 ## Moving it
 
-1. Open **Settings › General › Wallpaper Storage** and click **Choose...**.
+1. Open **Settings › Assets › Wallpaper Storage** and click **Choose...**.
 2. Pick a folder. OWE asks:
    - **Move Current Wallpapers** – moves your wallpapers to the new folder. Hidden folders, such as the `.owe-assets` copy, are not moved: afterwards, check **Settings › Assets** and install the assets again if it says **Missing**.
    - **Use Empty Folder** – leaves them where they are and uses the new folder from now on.
@@ -33,13 +33,15 @@ Inside it:
 
 Saved display assignments, recent wallpapers and the downloaded-items index follow a moved library.
 
+**Settings › Assets › Library Folders** can add more folders of wallpapers; their wallpapers are listed in the Installed tab too, but downloads always go to the storage folder.
+
 ## Other data OWE keeps
 
 | Data | Where |
 |---|---|
-| Settings, playlists, per-display assignments, properties | The app's preferences (bundle ID `com.winddog.wallpaper-engine`) |
+| Settings, playlists, per-display assignments, properties | The app's preferences (bundle ID `app.openwallpaperengine`) |
 | Steam account name, Steam Web API key | The macOS Keychain |
-| Translated shader cache | `~/Library/Caches/com.winddog.wallpaper-engine/shader-variants` |
+| Translated shader cache | `~/Library/Caches/app.openwallpaperengine/shader-variants` |
 | OWE's own SteamCMD | `~/Library/Application Support/Open Wallpaper Engine/steamcmd` |
 
 See [Privacy](Privacy) for what leaves your Mac (nothing but Steam traffic).

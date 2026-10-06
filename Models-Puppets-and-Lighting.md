@@ -1,6 +1,6 @@
 # Models, puppets and lighting
 
-The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, puppet warp, skinning and morph targets, scene lights, shadows, planar reflections, bloom and HDR, fog and volumetrics. The evidence and plans are in [`docs/models-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/models-plan.md) and [`docs/lighting-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/deepratna/feature-work/docs/lighting-plan.md).
+The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, puppet warp, skinning and morph targets, scene lights, shadows, planar reflections, bloom and HDR, fog and volumetrics. The evidence and plans are in [`docs/models-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/models-plan.md) and [`docs/lighting-plan.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/lighting-plan.md).
 
 ## 3D models
 
@@ -15,7 +15,7 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 
 ### Perspective scenes
 
-- `general.projection` decides orthographic or perspective; missing, `null` and zero sizes are perspective (1920×1080).
+- `general.orthogonalprojection` decides orthographic or perspective; missing, `null` and zero sizes are perspective (1920×1080).
 - `SceneCamera`: reversed-Z, right-handed, WE's defaults and fov clamp. Camera layers with their paths, scene camera paths and `camerafade`.
 - WE's 4×4 transform hierarchy with `origin.z` and `scale.z`.
 - A depth buffer with WE's reversed depth; each draw sets its depth and cull state. Draw order follows `transparentsorting`/`customsortorder`.
@@ -43,7 +43,7 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 - `_rt_shadowAtlas` with WE's shelf packer, growth and map sizes (`SceneShadowAtlas`).
 - Spot, point (cube) and cascaded directional shadow views with WE's snap and bias behaviour (`SceneShadowViews`, `SceneShadowPass`).
 - Casters draw their `[PASS] shadow` variants; lit models, images and volumes read the atlas.
-- Quality comes from the `shadows` setting (Disabled…Ultra, default Medium). It has **no UI control yet**; see [Settings › Performance](Settings-Performance).
+- Quality comes from the **Shadows** setting (Disabled…Ultra, default Medium) in [Settings › Performance](Settings-Performance).
 
 ## Reflections
 
@@ -67,9 +67,7 @@ These areas were checked against WE's own shipped shaders, the binary's behaviou
 
 ## Open points
 
-- Clear, ambient and skylight colours are decoded but not applied.
-- Lit particles don't bind the shadow atlas yet.
-- `perspective: true` on particle systems in orthographic scenes isn't decoded; particle simulation stays in the scene plane and is carried into 3D by one matrix.
+- Earlier gaps are now handled: clear, ambient and skylight colours are applied (`g_LightAmbientColor`, `g_LightSkylightColor`, `SceneFrameLighting`), lit particles read the shadow atlas, and a particle system's perspective flag draws it through a perspective camera in an orthographic scene.
 
 See [Roadmap and known issues](Roadmap-and-Known-Issues).
 
