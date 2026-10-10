@@ -33,13 +33,13 @@ Yes. Use **Displays** in the main window. See [Displays and playback rules](Disp
 Its shaders are translated to Metal the first time, then cached on disk. Later loads are fast.
 
 ### Will it drain my battery?
-You decide: use the **Laptop on battery** rule, lower the FPS, keep Render Resolution at Display, or move the Quality ↔ Efficiency slider toward Efficiency. See [Settings › Performance](Settings-Performance).
+You decide: use the **Laptop on battery** rule, lower the FPS, keep Render Resolution at Your Display, or move the Quality ↔ Efficiency slider toward Efficiency. See [Settings › Performance](Settings-Performance).
 
 ### Why does Now Playing need macOS 15.4?
 From macOS 15.4, OWE reads the live media session through a small script run by the system's `/usr/bin/perl`; earlier versions use an older system interface. Turn on **Media integration support** in Settings › Optimizations.
 
 ### Can I make my own wallpapers?
-Yes. Any valid Wallpaper Engine project works: make it in Wallpaper Engine's editor on Windows, or write the files by hand, and import the folder. OWE's own **Wallpaper Editor** (**Edit Wallpaper** under the library grid) edits a wallpaper's files on your Mac.
+Yes. Any valid Wallpaper Engine project works: make it in Wallpaper Engine's editor on Windows, or write the files by hand, and import the folder. OWE's own **Wallpaper Editor** (**Edit Wallpaper** under the library grid) edits scene wallpapers on your Mac: **File › Save** keeps your changes beside the wallpaper, and **Save as New Wallpaper…** adds your version to the library as a normal Wallpaper Engine wallpaper.
 
 ### Is OWE affiliated with Wallpaper Engine?
 No. See [Legal and credits](Legal-and-Credits).

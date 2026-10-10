@@ -52,6 +52,7 @@ How they combine:
 | Download one | The download button on its card, or right-click › **Download** |
 | Download several | Select cards (click, ⌘-click, ⇧-click), then **Download Selected (N)**; more than one asks for confirmation. **Clear selection** deselects. |
 | Preview first | Double-click a card. The preview window plays the wallpaper live, with play/pause and volume for videos and **Set Wallpaper**. |
+| Set it as your wallpaper or screen saver | Right-click › **Set as Wallpaper** or **Set as Screen Saver**: the item downloads first (with its dependencies, skipped when it's installed already), then is applied, or recorded and set as the screen saver |
 | Add to a playlist or favourites | Right-click the card |
 
 Each card shows the state: preparing, downloading (with status and progress), done (**Downloaded**), failed (with the message) or "Log in to download".

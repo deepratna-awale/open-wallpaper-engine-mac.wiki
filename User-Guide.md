@@ -25,7 +25,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 | [Importing wallpapers](Importing-Wallpapers) | Folders, zip files, videos and web URLs |
 | [Wallpaper storage](Wallpaper-Storage) | Where wallpapers live and how to move them |
 | [Steam Workshop](Steam-Workshop) | Browsing, filters, downloads, dependencies and the Web API key |
-| [Playlists](Playlists) | Rotating wallpapers on a timer |
+| [Playlists](Playlists) | Changing wallpapers on a timer, at login, by time of day or day of week, with transitions |
 | [Displays and playback rules](Displays-and-Playback-Rules) | A wallpaper per display, pausing, and battery/fullscreen rules |
 
 ## Wallpaper types
