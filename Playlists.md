@@ -28,7 +28,7 @@ Select a playlist to see its detail view:
 | Shortcut field | Records a system-wide hotkey that starts this playlist |
 | **Delete playlist** (trash) | Asks first: "Its wallpapers stay in your library." |
 
-The default duration is 5 minutes. Shuffle and Repeat don't apply to a Time of day or Day of week playlist, whose schedule picks the wallpaper.
+The default duration is 5 minutes. Rotate automatically, Shuffle and Repeat are kept across restarts. Shuffle and Repeat don't apply to a Time of day or Day of week playlist, whose schedule picks the wallpaper.
 
 ## Playlist Settings
 
@@ -38,9 +38,9 @@ The default duration is 5 minutes. Shuffle and Repeat don't apply to a Time of d
 
 | Setting | What it does |
 |---|---|
-| **Change wallpaper** | **When logging in**, **On a timer** (with the wallpaper duration), **Time of day** (each wallpaper gets a start time), **Day of week** (one wallpaper per day; at most 7) or **Never** |
+| **Change wallpaper** | **When logging in**, **On a timer** (with the wallpaper duration), **Time of day** (each wallpaper gets a start time, snapped to 5 minutes), **Day of week** (one wallpaper per day; at most 7) or **Never** |
 | **Change wallpaper when a video ends**, **Allow wallpaper to change while paused**, **Always begin with the first wallpaper**, **First wallpaper played at startup only** | Timer options, as in Wallpaper Engine |
-| **Transitions** | The transition between wallpapers, with a preview: none, random, or chosen effects (**Enable all** / **Disable all**) |
+| **Transitions** | The transition between wallpapers, with a live preview: none, one of Wallpaper Engine's 27 transitions (Fade, Mosaic, Clouds, Burnt paper, Zipper, CRT, Glass shatter…), or **Random** from a pool you pick (**Enable all** / **Disable all**), over 0 to 3 s |
 | **Reset** | Puts every setting back to a new playlist's |
 
 ## Order and skipping

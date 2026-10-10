@@ -31,7 +31,7 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 ### Theming
 
-**Theme macOS with the Wallpaper's Color** (off by default) uses the scheme color of the wallpaper on the main display. Choose what it colors: **Menu Bar**, **Accent Color** (the closest of macOS's accent colors, plus a matching highlight color), **Tinted Icon Color** and **Folder Color**. **Restart the Dock automatically to apply icon and folder colors** (or **Restart Dock**) makes the Dock show a new icon style; your windows stay open. **Use the wallpaper's main color when it has no scheme color** and **Restore on Quit** are also here. Your own settings are saved before the first change and put back when an option is turned off.
+**Theme macOS with the Wallpaper's Color** (off by default) uses the scheme color of the wallpaper on the main display. Choose what it colors: **Menu Bar** (a tint behind the menu bar that fades out downwards into the wallpaper), **Accent Color**, **Tinted Icon Color** and **Folder Color**. With Accent Color on, **System Accent** sets what the rest of the Mac uses: **Nearest Apple Accent** (the closest of macOS's eight accent colors) or **Multicolor** (each app keeps its own). **Open Wallpaper Engine's Accent** sets the app's own windows: **Exact Wallpaper Color** or **Follow System Accent**. The text highlight is the wallpaper's exact color. **Restart the Dock automatically to apply icon and folder colors** (or **Restart Dock**) makes the Dock show a new icon style; your windows stay open. **Use the wallpaper's main color when it has no scheme color** and **Restore on Quit** are also here. Your own settings are saved before the first change and put back when an option is turned off.
 
 ![The Theming section of the General tab](images/theming.jpg)
 
@@ -41,7 +41,7 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 ### Transitions
 
-The transition shown when you choose a wallpaper in the library. Each playlist has its own transition in its settings (see [Playlists](Playlists)).
+**Wallpaper browser transition** is the transition shown when you choose a wallpaper in the library (off by default): **None**, **None (reduce flicker)**, **Random** (from a pool you tick) or one of Wallpaper Engine's 27 transitions, with a **Transition time** of 0 to 3 s. Each playlist has its own transition in its settings (see [Playlists](Playlists)).
 
 ### Screenshots
 
@@ -91,7 +91,7 @@ Metal draws video through the scene renderer so effects and music sync apply to 
 |---|---|---|
 | **Optimise textures** | On | Compresses wallpaper images once in the background so they use about a third of the GPU memory |
 | **Cheaper shadows** | On | Draws shadow maps at half size |
-| **Render web wallpapers at standard resolution** | Off | Under the Retina or Full render resolution, draws web wallpapers at standard resolution |
+| **Render web wallpapers at standard resolution** | Off | Draws web wallpapers at standard resolution, a quarter of the pixels on Retina, for less GPU |
 | **Draw large glowing particles at half resolution** | Off | Large additive particle effects in 2D scenes draw a quarter of the pixels |
 | **Process Priority** | Normal | **Below Normal** runs OWE at a lower CPU priority so other apps go first |
 | **Pause when VRAM is exhausted** | Off | Pauses every wallpaper while the GPU runs out of video memory, and resumes them when memory frees up |
