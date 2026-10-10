@@ -4,6 +4,8 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 ## General
 
+![Settings › General](images/settings-general.jpg)
+
 ### Automatic Startup
 
 | Option | Default | What it does |
