@@ -32,6 +32,10 @@ Open **Settings** (⌘, or the menu bar icon), then the **Assets** tab. Changes 
 | **Stop Using Folder** | Forgets the chosen folder; the downloaded copy (if any) takes over. |
 | **Remove…** | Removes the downloaded copy. If default wallpapers were added, you can choose **Remove Assets and Default Wallpapers** or **Remove Assets Only**. Default wallpapers go to the Trash. |
 
+### Wallpaper Engine favourites
+
+Wallpaper Engine keeps its favourites in your Steam account (your Workshop favourites), not in its folder. Once the assets are installed or a Wallpaper Engine folder is chosen, this page (and the setup assistant) asks **Also import your Wallpaper Engine favourites?** when Steam lists some that aren't in **My Favourites** yet; **Import** adds them and shows how many. Your current favourites stay, and importing again adds only new ones. **Import Wallpaper Engine Favourites…** checks again. It needs a [Steam Web API key](Steam-Workshop) and a Steam login (or a Wallpaper Engine folder inside a Steam folder); without them nothing is offered.
+
 ## Install from Steam, step by step
 
 1. Make sure you are logged in to Steam in the **Workshop** tab with an account that **owns Wallpaper Engine** (see [SteamCMD and Steam login](SteamCMD-and-Steam-Login)).

@@ -28,7 +28,7 @@ On first launch a **setup assistant** opens. Its steps are listed on the left; u
 | **Welcome** | The language, and a short feature tour: every wallpaper type, the Workshop, displays, effects and music, Scene Edit / Export, playlists, battery rules and the menu bar |
 | **Privacy** | What stays on your Mac and what the app contacts; automatic updates |
 | **Steam** | SteamCMD, the Steam login and an optional Steam Web API key |
-| **Assets** | Installs the Wallpaper Engine assets scenes need |
+| **Assets** | Installs the Wallpaper Engine assets scenes need, and offers to import your Wallpaper Engine favourites into My Favourites (see [Wallpaper Engine assets](Wallpaper-Engine-Assets#wallpaper-engine-favourites)) |
 | **Wallpapers** | Import a Workshop collection or a Steam library, or download your subscriptions |
 | **Done** | A summary, with shortcuts to Installed, Workshop and Display Settings |
 

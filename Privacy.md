@@ -18,7 +18,7 @@ Everything OWE saves: your settings, library, caches and SteamCMD's login.
 
 | Contact | When | Why |
 |---|---|---|
-| **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, downloads (through SteamCMD) |
+| **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, your Workshop favourites (to import Wallpaper Engine's favourites), downloads (through SteamCMD) |
 | **Valve's server** | When SteamCMD needs installing | Downloading SteamCMD |
 | **GitHub** | When the app checks for updates (unless turned off) | Reading the update feed (appcast, served from openwallpaperengine.app) and downloading signed updates from GitHub Releases. No personal data is sent |
 | **CEF builds** (cef-builds.spotifycdn.com) | Only when you install or update the **Chromium web engine** plugin | Downloading the pinned Chromium engine |
