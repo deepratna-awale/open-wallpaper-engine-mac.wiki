@@ -45,8 +45,8 @@ See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 
 | Symptom | Try |
 |---|---|
-| Fans, heat, battery drain | Lower **FPS**; keep **Render Resolution** at Display or turn on MetalFX **Upscaling**; move **Quality ↔ Efficiency** toward Efficiency; add battery/fullscreen [playback rules](Displays-and-Playback-Rules) |
-| One scene is slow | Keep **Scene Detail** at Match Display; set **Texture Resolution** to High Performance; lower **Volumetrics**, **Post-Processing** or the **Particle Budget** |
+| Fans, heat, battery drain | Lower **FPS**; keep **Render Resolution** at Your Display or turn on **Upscaling**; move **Quality ↔ Efficiency** toward Efficiency; add battery/fullscreen [playback rules](Displays-and-Playback-Rules) |
+| One scene is slow | Keep **Effect Detail** at Match Display; set **Texture Resolution** to High Performance; lower **Volumetrics**, **Post-Processing** or the **Particle Budget** |
 | The first load of a scene is slow | Shaders are translated the first time a scene uses them, then cached. Later loads are fast. |
 | Several displays | One wallpaper on several displays with the same properties renders once; different properties run separately |
 
@@ -94,7 +94,7 @@ OWE writes to the macOS unified log under the subsystem `app.openwallpaperengine
 Add `AND category == "ShaderTranslator"` (or another category) to narrow it.
 
 > [!TIP]
-> When a shader fails to translate, OWE writes the source the compiler rejected to `/tmp/owe-failed-shaders`, one file per shader and stage. Attach those files to a bug report.
+> When a shader fails to translate, OWE writes the source the compiler rejected to `~/Library/Caches/app.openwallpaperengine/FailedShaders`, one file per shader and stage. Attach those files to a bug report.
 
 ## Reporting a bug
 
@@ -104,7 +104,7 @@ Open an issue at <https://github.com/deepratna-awale/open-wallpaper-engine-mac/i
 - the OWE version (Settings › About);
 - the wallpaper's **Workshop ID** or a link (don't attach Wallpaper Engine's own files);
 - what you expected and what happened, with a screenshot if possible;
-- the relevant log lines and, for shader problems, the files from `/tmp/owe-failed-shaders`;
+- the relevant log lines and, for shader problems, the files from `~/Library/Caches/app.openwallpaperengine/FailedShaders`;
 - the values from **Settings › Diagnostics**.
 
 Read more (for developers): [Testing](Testing) and [WE-fidelity principles](WE-Fidelity-Principles)

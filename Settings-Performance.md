@@ -26,12 +26,12 @@ The **Preset** buttons set several options at once. None of them stays selected;
 
 | Preset | Anti-aliasing | Post-Processing | Texture Resolution | Shadows and Volumetrics | FPS | Reflections | Particle Budget | Upscaling |
 |---|---|---|---|---|---|---|---|---|
-| **Low** | None | Disabled | High Quality | Low | 15 | Off | Low | MetalFX at 50 % |
+| **Low** | None | Disabled | High Quality | Low | 15 | Off | Low | Off |
 | **Medium** | None | Enabled | High Quality | Medium | 30 | On | Medium | Off |
 | **High** | MSAA x2 | Enabled | High Quality | High | 60 | On | High | Off |
 | **Ultra** | MSAA x2 | Ultra | High Quality | Ultra | 240 (no limit) | On | Unlimited | Off |
 
-Medium, High and Ultra also set Render Resolution to **Display**.
+Every preset also sets Render Resolution to **Your Display** and turns Upscaling off.
 
 ### Options
 
@@ -40,9 +40,9 @@ Medium, High and Ultra also set Render Resolution to **Display**.
 | **Anti-aliasing** | None, MSAA x2, MSAA x4, MSAA x8 | None | Smooths jagged edges. A red warning at ×8: "only recommended for powerful high-end desktop graphics cards." |
 | **Post-Processing** | Disabled, Enabled, Ultra, Ultra (Display HDR) | Enabled | Bloom and other post effects. **Ultra** adds HDR bloom to supported wallpapers (yellow warning). **Ultra (Display HDR)** appears only when a display has HDR (EDR) headroom, and outputs EDR on it; on a display without headroom it draws as Ultra. |
 | **Texture Resolution** | High Quality, High Performance, Automatic | Automatic | Wallpaper Engine's setting. High Performance loads textures at half size and runs effects at half size too. Automatic does so for a scene with more than 3.9 times the display's pixels (a 4K scene on a 1080p display), and for a 3D scene on a display smaller than 1080p. |
-| **Scene Detail** | Match Display, Full (Wallpaper Engine) | Match Display | Match Display draws no more detail than the display shows: a scene larger than the display is drawn at the display's size, and each layer's effects at the size it appears on screen. Full draws every effect at its texture's full size, as Wallpaper Engine does. |
-| **Render Resolution** | Display, Retina, Full (each with its size) | Display | Display renders at the display's size in points (a quarter of the pixels on Retina) and scales up; web wallpapers then draw at standard resolution too. Retina renders the native pixels one for one. Full renders the wallpaper's authored size scaled to fit. |
-| **Upscaling** | Off, MetalFX | Off | MetalFX draws the scene at the **Render Scale** (shown while upscaling; default 75 %) and scales it up. Where MetalFX isn't available, or for HDR, the frame is scaled smoothly instead. |
+| **Effect Detail** | Match Display, Full (Wallpaper Engine) | Match Display | Sets only the size each layer's effects run at. Match Display runs them at no more than the size the layer appears on screen. Full runs them at the layer's full texture size, as Wallpaper Engine does. Render Resolution sets the size of the scene itself. |
+| **Render Resolution** | Your Display, 4K, Full (each with its size) | Your Display | Your Display draws at your display's own pixels, whatever size the wallpaper was made at. 4K draws at 4K at your display's shape (3840×2160 at 16:9) and fits that to the display: text, particles and effects get sharper on a smaller display, for more GPU work. Full draws at the wallpaper's own size and places it on the display, as Wallpaper Engine does. |
+| **Upscaling** | On/Off | Off | Draws the scene at the **Render Scale** (75, 67 or 50 % of each side, shown while upscaling; default 75 %) and scales it up smoothly: fewer pixels to draw, a softer picture. |
 | **Shadows** | Disabled, Low, Medium, High, Ultra | Medium | Shadows cast by wallpapers' lights. Higher qualities draw larger shadow maps. |
 | **Volumetrics** | Disabled, Low, Medium, High, Ultra | Medium | Light shafts from wallpapers' volumetric lights. Higher qualities march more samples at a finer resolution; Low and Medium blur a coarser buffer. |
 | **FPS** | 10–240 (slider and field; 240 means no limit) | 30 | The frame rate cap for scene and web wallpapers. Yellow warning above 30, red above 60 ("High FPS may slow down your Mac!"). |
@@ -62,8 +62,8 @@ More options that trade quality for speed (Optimise textures, Cheaper shadows an
 
 | To gain speed | Change |
 |---|---|
-| The biggest win on Retina displays | Keep Render Resolution at **Display**, or turn on **Upscaling** › MetalFX |
-| Heavy effects on big layers | Keep Scene Detail at **Match Display**; try Texture Resolution › **High Performance** |
+| The biggest win on large displays | Keep Render Resolution at **Your Display**, or turn on **Upscaling** with a lower Render Scale |
+| Heavy effects on big layers | Keep Effect Detail at **Match Display**; try Texture Resolution › **High Performance** |
 | Fans and battery | Lower **FPS** (30 or less) and use the battery and fullscreen [playback rules](Displays-and-Playback-Rules) |
 | Huge particle counts | A lower **Particle Budget** |
 | Volumetric light shafts | **Volumetrics** › Low or Disabled |

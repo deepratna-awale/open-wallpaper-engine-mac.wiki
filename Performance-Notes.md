@@ -17,7 +17,7 @@ What the optimisation work measured and changed. Figures come from the optimisat
 
 ### Effects and render targets
 - A chain's **static prefix** is kept; ping-pong targets are made on first use; a chain is reused while its live-bound constants hold.
-- **Scene Detail: Match Display** runs effects at on-screen size. GPU ms at a 3840×2160 display, before → full / match / match+desktop: 27.7 → 23.3 / 19.7 / 5.1 on one heavy scene, 30.2 → 30.2 / 10.0 / 4.0 on another.
+- **Effect Detail: Match Display** runs effects at on-screen size. GPU ms at a 3840×2160 display, before → full / match / match+desktop: 27.7 → 23.3 / 19.7 / 5.1 on one heavy scene, 30.2 → 30.2 / 10.0 / 4.0 on another.
 - A scaled-up composition layer keeps its own buffer size (one 4.1× ring shaded 67 MPix a frame before).
 - Render targets are pooled, leased, and evicted by an LRU byte budget (256 MB) and idle time; spare effect targets are kept by bytes, not count.
 - Scene-reading effects read the paused scene target; the reflection snapshot shares the mip-mapped buffer (−122 MB at 5K on one scene).

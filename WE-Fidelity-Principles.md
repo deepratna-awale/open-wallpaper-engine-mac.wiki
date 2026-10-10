@@ -20,7 +20,7 @@ Every default, threshold, range, step, option list, label and unit comes from WE
 
 ### 4. GPU, with no hidden limits
 
-Render on the GPU. Don't silently cap effects, passes, shaders or particles. Where a limit helps performance (the particle budget, texture resolution, scene detail, render resolution), it is a **user setting** mirroring WE's own settings where WE has one, with a full-quality option ("Unlimited", "Full (Wallpaper Engine)").
+Render on the GPU. Don't silently cap effects, passes, shaders or particles. Where a limit helps performance (the particle budget, texture resolution, effect detail, render resolution), it is a **user setting** mirroring WE's own settings where WE has one, with a full-quality option ("Unlimited", "Full (Wallpaper Engine)").
 
 ### 5. Loud failures and honest caches
 

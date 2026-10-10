@@ -16,7 +16,7 @@ A summary of the plan and the open items across the design documents. The order 
 - **Lighting** (roadmap area 5): lights, lit images, bloom, HDR and display HDR, volumetrics, reflections, shadows (lit particles included); the scene's clear, ambient and skylight colours.
 - **3D models and puppets** (roadmap areas 6 and 7): `.mdl`, perspective cameras, depth, skinning, morph targets, root motion, animation layers and the script bone API, bone physics, attachments, planar reflection, particle `collisionmodel`.
 - **One instance per wallpaper** across displays; per-display pause; the maximized-window rule.
-- **Resolution settings**: Texture Resolution, Render Resolution, Scene Detail.
+- **Resolution settings**: Texture Resolution, Render Resolution, Effect Detail.
 - WebM video through WebKit; WE's assets from the user's Steam copy, SteamCMD installed by the app, 15 translations, Liquid Glass.
 
 ## Next

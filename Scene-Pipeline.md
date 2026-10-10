@@ -63,7 +63,7 @@ Built-in uniforms (`g_Time`, `g_Screen`, `g_Texture*Resolution`, `g_PointerPosit
 - The image goes through the passes using **two ping-pong targets** at the layer's size. A pass without a `target` renders into the other buffer and becomes the current image; a pass with a `target` renders into that effect's FBO. `previous` is the effect's input.
 - Declared `fbos` (including half/quarter scales), `bind` and `target` are honoured; `_rt_FullFrameBuffer`, `_rt_imageLayerComposite_<id>_a` and the mip-mapped frame buffer are provided.
 - A chain's **static prefix** is kept and reused while its inputs, colour, alpha, script revision and live-bound values hold (`StaticChainKey`).
-- **Scene Detail: Match Display** runs a layer's effects at its on-screen size on an area-averaged copy, while built-ins report the full-size chain's sizes so texel-sized kernels span the same image.
+- **Effect Detail: Match Display** runs a layer's effects at its on-screen size on an area-averaged copy, while built-ins report the full-size chain's sizes so texel-sized kernels span the same image.
 
 ### Render targets
 
@@ -79,6 +79,6 @@ Built-in uniforms (`g_Time`, `g_Screen`, `g_Texture*Resolution`, `g_PointerPosit
 
 ### Scene target size
 
-The scene target follows the display's pixel density (`SceneRenderResolution`), within Scene Detail and Render Resolution. With several displays the frame renders once at the largest target any display needs and each display presents it with its own size and placement.
+The scene target size is set by Render Resolution alone (`SceneRenderResolution`): the display's own pixels, 4K at its shape, or the wallpaper's own size; Upscaling then draws 75, 67 or 50 % of each side and scales it up. With several displays the frame renders once at the largest target any display needs and each display presents it with its own size and placement.
 
 User guide: [Scene wallpapers](Scene-Wallpapers) and [Settings › Performance](Settings-Performance)
