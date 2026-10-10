@@ -19,6 +19,8 @@ In **Details › Properties** for a video:
 | **Volume** | The video's own volume |
 | **Video Speed** / **Audio Speed** | Playback rates, with a toggle to link them |
 
+Videos open in [Scene Edit / Export](Scene-Inspector) too, on its **Screen Saver** (the video itself becomes the screen saver), **iPhone & iPad Export** (a Live Photo from the video's frames) and **Android Export** (the file packed as Wallpaper Engine packs it) tabs.
+
 The menu bar's **Mute** and **Pause** apply to videos too, and so do the [playback rules](Displays-and-Playback-Rules), per display. A video shown on several displays uses one player and plays its sound once.
 
 ## Music sync

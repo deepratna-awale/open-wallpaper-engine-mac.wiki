@@ -26,7 +26,7 @@ Newly connected displays are detected and enabled automatically. Wallpapers keep
 
 ## Pausing
 
-- **Menu bar › Pause** pauses playback; **Mute** silences it. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts).
+- **Menu bar › Pause** pauses playback; **Mute** silences it. **Stop Wallpapers** (beside Pause, also in the Playback menu and as a hotkey) unloads every wallpaper to free its CPU, GPU and memory; the desktop shows your macOS desktop picture until you resume. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts).
 - A scene doesn't stop abruptly: it eases its speed down to zero, as Wallpaper Engine does, then stops drawing.
 - The playback rules below can pause **one display** while the others keep playing.
 

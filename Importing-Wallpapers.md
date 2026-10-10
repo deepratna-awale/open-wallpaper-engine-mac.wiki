@@ -43,6 +43,6 @@ In [Settings › Optimizations](Settings-General#optimizations) › **Converted 
 
 ## Unknown content warning
 
-Opening a wallpaper that OWE can't vouch for (an external web page, or a file of an unknown type) shows a warning: "Please be aware of malware." **Proceed** is enabled after a short countdown. **Don't ask again for this wallpaper** trusts it; **Help › Debug › Reset All Trusted Wallpapers** undoes that.
+Opening a wallpaper that OWE can't vouch for (an external web page, or a file of an unknown type) shows a warning: "Please be aware of malware." **Proceed** is enabled after a short countdown. **Don't ask again for this wallpaper** trusts its files as they are: after a Workshop update, or anything else that changes them, the warning asks again and says "This wallpaper changed since you trusted it." Renaming or tagging the wallpaper doesn't count. **Help › Debug › Reset All Trusted Wallpapers** undoes every trust.
 
 Read more (for developers): [Architecture](Architecture) (the `Library/` module) and [Scene pipeline](Scene-Pipeline)

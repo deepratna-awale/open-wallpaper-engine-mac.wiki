@@ -11,7 +11,7 @@ A search field finds any setting and jumps to it.
 | **General** | Startup, language, appearance, menu bar and lock screen, theming, setup assistant, transitions, screenshots, hotkeys and keyboard shortcuts | [General](Settings-General) |
 | **Performance** | Playback rules, application rules, quality presets, anti-aliasing, post-processing/HDR, texture and render resolution, effect detail, upscaling, shadows, volumetrics, FPS, particle budget, reflections | [Performance](Settings-Performance) |
 | **Optimizations** | Converted wallpapers, sync properties across displays, video framework, audio, rendering options | [General](Settings-General#optimizations) |
-| **Assets** | Wallpaper Engine assets, SteamCMD, wallpaper storage, library folders, Steam Web API key, blocked Workshop items | [Wallpaper Engine assets](Wallpaper-Engine-Assets) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
+| **Assets** | Wallpaper Engine assets, importing Wallpaper Engine's favourites, SteamCMD, wallpaper storage, library folders, Steam Web API key, blocked Workshop items | [Wallpaper Engine assets](Wallpaper-Engine-Assets) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
 | **Updates** | Automatic updates, beta updates, release notes | [General](Settings-General#updates) |
 | **Privacy** | What OWE keeps and contacts, the Terms of Use and Privacy Policy, reporting a security issue | [Privacy](Privacy) |
 | **Permissions** | System Audio Recording (Screen Recording before macOS 14.2) | [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About) |
