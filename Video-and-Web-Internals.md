@@ -6,8 +6,8 @@ How video and web wallpapers are played: the AVKit path, the Metal video path, W
 
 | Path | When | Components |
 |---|---|---|
-| **AVKit** (default) | MP4, MOV, M4V with **Video Framework = Apple AVKit** | `VideoWallpaperViewModel` (one decoding player and one audio player per video), `WallpaperAVPlayer`, `VideoWallpaperView` (each display's `AVPlayerView` shows the shared player) |
-| **Metal** (experimental) | **Video Framework = Metal** | `VideoTextureStream` publishes decoded frames as Metal textures so the scene renderer draws the video, as WE draws video through its scene pipeline (a video texture on a `genericimage` material); effects and music sync apply |
+| **AVKit** | MP4, MOV, M4V with **Video Framework = Apple AVKit** (the default on a Mac without a Metal device, and the fallback without the assets) | `VideoWallpaperViewModel` (one decoding player and one audio player per video), `WallpaperAVPlayer`, `VideoWallpaperView` (each display's `AVPlayerView` shows the shared player) |
+| **Metal** (experimental; the default on a Mac with Metal) | **Video Framework = Metal** | `VideoTextureStream` publishes decoded frames as Metal textures so the scene renderer draws the video, as WE draws video through its scene pipeline (a video texture on a `genericimage` material); effects and music sync apply |
 | **WebKit** | A local WebM (VP8/VP9) that AVFoundation reports it can't play | `WebKitVideoPlayer`, `WebKitVideoWallpaperView`: the file opens as WebKit's media document with read access limited to its wallpaper folder, no network. Placement is styled on the `<video>`; playback state is re-applied until the document has one. Music sync applies as on the AVKit path. With the Chromium engine installed and routing web content, the same player runs in a Chromium page (`ChromiumVideoWallpaperView`). |
 
 - **Music sync** (`VideoMusicSync`): zoom, tilt, saturation and pace amounts, routed so both SwiftUI and the renderer see changes at once.

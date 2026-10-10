@@ -36,7 +36,7 @@ Core/  logging, diagnostics, settings store, asset locations: usable by everythi
 | `Scene/Scripting/` | The SceneScript runtime (JavaScriptCore), one per wallpaper instance on its own thread; `Host/` ties it to the renderer |
 | `Scene/Loading/` | Turns a wallpaper into render content: loads, resolves and builds |
 | `Scene/Sound/` | Sound layers, mixing and spatialisation |
-| `Scene/UI/` | Scene-specific SwiftUI (the inspector, user properties); the only scene files allowed to import SwiftUI views |
+| `Scene/UI/` | Scene-specific SwiftUI (Scene Edit / Export and the isolated sessions its export modes edit, user properties); the only scene files allowed to import SwiftUI views |
 | `Audio/` | System audio capture with a restart lifecycle, per-player taps, the spectrum; one producer, many consumers |
 | `Video/`, `Web/` | Each type's player, view, view model and features |
 | `Library/` | The library model, import paths, playlists, installed listing, property scopes |
