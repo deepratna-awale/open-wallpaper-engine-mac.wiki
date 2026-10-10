@@ -33,6 +33,8 @@ The playback rate scales the analyser's step, as it scales everything on the [Sc
 
 `Scene/Sound` plays WE's sound layers on the scene's clock: modes, gain, timers, mute and pause, script control (`SceneSoundLayers`, `SceneSoundMixer`, `SceneSoundVoices`) and **spatial sound** placed as in WE (`SceneSoundSpatialization`).
 
+Mute, pause and resume fade over about 0.75 s, as in WE. When a wallpaper starts (loaded, switched to or at launch) its sound also fades in over the same time (`fadeInFromSilence`), which is OWE's own touch: WE starts at full volume.
+
 `WallpaperAudioRouting` makes each running wallpaper play its sound once; **Audio Output** in Settings silences all, and the menu bar's volume and mute apply to all.
 
 ## Now Playing
