@@ -30,7 +30,7 @@ Every value that can be user-, script- or animation-bound is resolved through `S
 - `SceneGeneralSettings`, `SceneCameraSettings`, `SceneFogSettings`, `SceneColorCorrectionSettings`, `SceneLightValues`: the `general` block with WE's defaults.
 - `SceneParticleOverrides`: particle `instanceoverride` values, resolved every frame.
 
-Priority: a timeline beats the static and user value; a script's return wins for its frame. A Scene Editor (Live) edit replaces only the static base (`SceneValueSource.replacingBase`), so bindings survive.
+Priority: a timeline beats the static and user value; a script's return wins for its frame. A Scene Edit / Export edit replaces only the static base (`SceneValueSource.replacingBase`), so bindings survive.
 
 ## 3. Content building (`Scene/Loading`)
 

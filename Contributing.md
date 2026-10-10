@@ -15,7 +15,7 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 | Shader translation, reflection, caching | `Scene/Shaders/` |
 | Metal drawing, render passes, render targets | `Scene/Rendering/` |
 | A SceneScript API member | `Scene/Scripting/` (JS in a bundled `.js` resource, not a Swift string) |
-| A settings control or Scene Editor (Live) UI | `Settings/` or `Scene/UI/`; the view model next to its view |
+| A settings control or Scene Edit / Export UI | `Settings/` or `Scene/UI/`; the view model next to its view |
 | Anything used by several features (logging, settings, asset paths) | `Core/` |
 
 **One type per file** unless the types are tiny and private. A file over about 600 lines, or a function over about 80, needs a reason; split along a real seam.

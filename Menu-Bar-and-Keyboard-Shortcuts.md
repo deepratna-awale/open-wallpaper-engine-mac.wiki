@@ -52,7 +52,7 @@ The shortcuts are the app's menu shortcuts; the menu shows them for reference. W
 | | Next / Previous Wallpaper (in Playlist) | ⌥⌘→ / ⌥⌘← |
 | Window | Minimize | ⌘M |
 | | Wallpaper Explorer (main window) | ⇧⌘1 |
-| | Scene Editor (Live) | ⌥⌘I |
+| | Scene Edit / Export | ⌥⌘I |
 | | Wallpaper Editor | ⌥⌘E |
 | Help | Open Wallpaper Engine Help (this wiki) | ⌘? |
 | | Support & FAQ, Keyboard Shortcuts, Terms of Use, Privacy Policy, Report a Security Issue | – |
@@ -71,7 +71,7 @@ You can change these in System Settings › Keyboard › Keyboard Shortcuts › 
 | Installed and Workshop grids | ⌘-click / ⌃-click | Add to or remove from the selection |
 | | ⇧-click | Select a range |
 | | Double-click | Open the preview window |
-| Scene Editor (Live) | ⌘K | Focus the search field |
+| Scene Edit / Export | ⌘K | Focus the search field |
 | | Arrow keys | Move the selected object 10 px (⇧ 50 px, ⌃ 1 px) |
 | Sheets (Display Settings, Create Playlist, Add URL) | Return / Esc | Confirm / cancel |
 | Workshop preview window | Esc | Close it and stop playback |

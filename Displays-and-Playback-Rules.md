@@ -66,7 +66,7 @@ As in Wallpaper Engine, the same wallpaper on two displays has **independent use
 
 - **Settings › Optimizations › Sync properties across displays** (off by default) makes every display use one shared set of properties.
 - With it off, displays whose properties are equal still share one running instance; a display whose properties differ runs its own.
-- The Details panel and the Scene Editor (Live) edit the **selected** displays' properties.
+- The Details panel and Scene Edit / Export edit the **selected** displays' properties.
 
 ## Sound with several displays
 

@@ -25,7 +25,7 @@
   - [Performance](Settings-Performance)
   - [General, Optimizations, Updates, Privacy](Settings-General)
   - [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)
-  - [Scene Editor (Live)](Scene-Inspector)
+  - [Scene Edit / Export](Scene-Inspector)
   - [Menu bar and shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
   - [Languages](Languages)
 - **Help**

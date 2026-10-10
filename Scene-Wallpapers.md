@@ -56,7 +56,7 @@
 
 - **Placement** in Details: Fill, Fit, Center, Stretch or Zoom.
 - **User Scene Settings** in Details: Animation Speed, adjustments, parallax and user text.
-- **The [Scene Editor (Live)](Scene-Inspector)** shows every object and lets you edit it live.
+- **[Scene Edit / Export](Scene-Inspector)** shows every object and lets you edit it live.
 - **[Performance settings](Settings-Performance)** trade quality for speed.
 
 ## Limits

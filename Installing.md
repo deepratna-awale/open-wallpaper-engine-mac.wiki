@@ -25,7 +25,7 @@ On first launch a **setup assistant** opens. Its steps are listed on the left; u
 | Step | What it does |
 |---|---|
 | **Terms** | Short summaries of the Terms of Use and the Privacy Policy, with the full texts. Tick **I have read the Terms of Use and Privacy Policy** to continue. |
-| **Welcome** | The language, and a short feature tour: every wallpaper type, the Workshop, displays, effects and music, the Scene Editor (Live), playlists, battery rules and the menu bar |
+| **Welcome** | The language, and a short feature tour: every wallpaper type, the Workshop, displays, effects and music, Scene Edit / Export, playlists, battery rules and the menu bar |
 | **Privacy** | What stays on your Mac and what the app contacts; automatic updates |
 | **Steam** | SteamCMD, the Steam login and an optional Steam Web API key |
 | **Assets** | Installs the Wallpaper Engine assets scenes need |

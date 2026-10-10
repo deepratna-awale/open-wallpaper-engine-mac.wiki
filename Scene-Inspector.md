@@ -1,21 +1,21 @@
-# Scene Editor (Live)
+# Scene Edit / Export
 
-The **Scene Editor (Live)** (formerly the Scene Inspector) shows every object in a scene wallpaper (layers, effects, particle systems, models, sounds), lets you inspect their textures, shaders and properties, and edit them **live** while the wallpaper plays. Open it with **Scene Editor (Live)** in the Details panel, or **Window › Scene Editor (Live)** (⌥⌘I) for the wallpaper on screen.
+**Scene Edit / Export** (formerly the Scene Editor (Live), and before that the Scene Inspector) shows every object in a scene wallpaper (layers, effects, particle systems, models, sounds), lets you inspect their textures, shaders and properties, and edit them **live** while the wallpaper plays. Every export happens here too. Open it with **Scene Edit / Export** in the Details panel, or **Window › Scene Edit / Export** (⌥⌘I) for the wallpaper on screen.
 
-![The Scene Editor (Live) on its Wallpaper tab](images/scene-editor-live.jpg)
+![Scene Edit / Export on its Wallpaper tab](images/scene-editor-live.jpg)
 
 ## Modes
 
-The **Mode** picker at the top switches what you edit. Only scene wallpapers can leave the Wallpaper mode.
+The **Mode** tabs in the toolbar switch what you edit. A scene shows all four. A video opens on Screen Saver, iPhone & iPad Export and Android Export (it has no Wallpaper tab); a web wallpaper shows Wallpaper, with Android Export unavailable, as in Wallpaper Engine.
 
 | Mode | What it does |
 |---|---|
 | **Wallpaper** | Edits the running wallpaper |
-| **Screen Saver** | Edits its own copy and records a seamless loop of it as your screen saver (**Record**) |
+| **Screen Saver** | Edits its own copy and records a seamless loop of it as your screen saver (**Record**); a video is set as the screen saver as it is |
 | **iPhone & iPad Export** | Previews the scene as an iPhone or iPad lock screen and exports a Live Photo |
 | **Android Export** | Frames the scene for an Android device and exports a `.mpkg` for Wallpaper Engine's Android app |
 
-The Screen Saver and export modes edit their own copy, so your desktop doesn't change.
+The Screen Saver and export modes edit their own copy, so your desktop doesn't change. In the export modes, the toolbar's **Export Settings** button (a share icon) holds the export settings, Save, Send and **Export More with These Settings…**, which exports other wallpapers from the library with the same settings; the right-hand panel is the selected layer's **Layer Adjustments**. Android Export starts on **Dynamic (Balanced)**, as Wallpaper Engine's dialog does.
 
 ![The Screen Saver tab](images/scene-editor-screen-saver.jpg)
 
@@ -23,7 +23,7 @@ The Screen Saver and export modes edit their own copy, so your desktop doesn't c
 
 ![The Android Export tab](images/scene-editor-android.jpg)
 
-In the Android Export tab, **Send over Wi-Fi…** lets the phone download the package from your Mac: scan the QR code or open the address in the phone's browser, on the same network. Sharing stops 15 minutes after the last request, or with **Stop Sending**.
+In the Android Export tab, **Send over Wi-Fi…** (also **File › Send Android Exports over Wi-Fi…** and the menu bar menu) opens one window with your whole list of Android exports: pick packages, add `.mpkg` files and share. The phone downloads them from your Mac: scan the QR code or open the address (`owe-fileshare.<your Mac's name>.local`) in the phone's browser, on the same network. Sharing stops 15 minutes after the last request, or with **Stop Sending**.
 
 ![Send over Wi-Fi, with the QR code and address blurred](images/send-over-wifi.jpg)
 
@@ -31,12 +31,12 @@ In the Android Export tab, **Send over Wi-Fi…** lets the phone download the pa
 
 | Area | Contents |
 |---|---|
-| **Sidebar** | **Versions** and **Scene Objects**. Each object has a kind icon and a visibility switch (Hide/Show object). A search field at the top filters by name, kind, paths, effects and parameters; **⌘K** focuses it. |
+| **Sidebar** | **Versions** (one dropdown per property that picks a version, such as Language or Clock Location) and **Scene Objects**, the scene's hierarchy as the Wallpaper Editor lists it, groups as folders. Each object has a kind icon and a visibility switch (Hide/Show object). A search field at the top filters by name, kind, paths, effects and parameters; **⌘K** focuses it. |
 | **Detail** | The selected object's type, source, material, textures (decoded previews), shaders and effects, plus JSON editors |
 | **Move & Align** column | Toggled from the toolbar; moves, sizes and aligns the selected object |
-| **Toolbar** | **Copy Path** (copies the wallpaper folder; shows "Copied"), **Move & Align**, **Reset Edits** |
+| **Toolbar** | The sidebar toggle (⌃⌘S), the mode tabs, **Copy Path** (copies the wallpaper folder; shows "Copied"), **Reset Edits** (Wallpaper), **Record** (Screen Saver) or **Export Settings** (export tabs), and the right-hand panel's toggle at the far right |
 
-The window title shows the selected object's name. The window is at least 1120 × 560.
+The window is at least 1120 × 560.
 
 ## Editing effects
 
@@ -69,13 +69,13 @@ A parameter the author bound to a user property keeps that binding and shows no 
 
 ## Undoing edits
 
-- **Reset Edits** (toolbar) asks "Reset Scene Editor (Live) Edits", then drops every edit (object JSON, origin, scale, visibility, package-file JSON, effect overrides and their music sync). The wallpaper's properties are kept.
-- **Reset** in the Details panel resets the properties **and** the inspector edits. See [Library and Installed](Library-and-Installed).
+- **Reset Edits** (toolbar) asks "Reset Scene Edits", then drops every edit (object JSON, origin, scale, visibility, package-file JSON, effect overrides and their music sync). The wallpaper's properties are kept.
+- **Reset** in the Details panel resets the properties **and** the scene edits. See [Library and Installed](Library-and-Installed).
 
 Edits are stored per display, like properties (see [Displays and playback rules](Displays-and-Playback-Rules)).
 
 > [!NOTE]
-> Wallpaper Engine has no equivalent of the Scene Editor (Live); it is an OWE tool. To make your own version of a wallpaper (add layers and effects, animate a timeline, write SceneScript), use the **Wallpaper Editor** (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E); its edits are kept beside the wallpaper, never in its files, and **Save as Local Wallpaper…** writes a copy with them. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
+> Wallpaper Engine has no equivalent of Scene Edit / Export; it is an OWE tool. To make your own version of a wallpaper (add layers and effects, animate a timeline, write SceneScript), use the **Wallpaper Editor** (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E). It edits a draft that only its canvas runs: **File › Save** (⌘S) makes the changes the wallpaper's, **Save as New Wallpaper…** (⇧⌘S) adds a new wallpaper with them, and **Revert to Saved** goes back to the last save. Closing or quitting with unsaved changes asks to save them, and a draft survives a crash. Its edits are kept beside the wallpaper, never in its files. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
 
 ![The Wallpaper Editor](images/wallpaper-editor.jpg)
 

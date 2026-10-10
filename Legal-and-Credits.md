@@ -21,7 +21,7 @@ Open Wallpaper Engine is free software under the **GNU General Public License v3
 
 | Who | Role |
 |---|---|
-| **[Deepratna Awale](https://github.com/deepratna-awale)** | Author and maintainer of this release: the Metal scene renderer and effect pipeline, GLSL→MSL shader translation and caching, the SceneScript runtime, audio-reactive rendering, the Workshop and Downloads overhaul, placement and performance settings, the Scene Editor (Live), and the logo redesign |
+| **[Deepratna Awale](https://github.com/deepratna-awale)** | Author and maintainer of this release: the Metal scene renderer and effect pipeline, GLSL→MSL shader translation and caching, the SceneScript runtime, audio-reactive rendering, the Workshop and Downloads overhaul, placement and performance settings, Scene Edit / Export, and the logo redesign |
 | **[Haren Chen](https://github.com/haren724)** | Original creator of Open Wallpaper Engine for Mac: the core app architecture (SwiftUI, video wallpaper playback, the import system, the playlist UI) |
 | **[MrWindDog](https://github.com/MrWindDog)** | Maintainer of the upstream fork: new features and UI refinements |
 | **[Klaus Zhu](https://github.com/klauszhu1105)** | The original app logo design (redesigned by Deepratna Awale for macOS 26's Liquid Glass icons) |

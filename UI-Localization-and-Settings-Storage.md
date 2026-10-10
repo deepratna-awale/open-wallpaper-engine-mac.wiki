@@ -10,7 +10,7 @@ Guidelines, from the code (`UI/Components/GlassCompat.swift`):
 
 - **Every glass-only API goes through `GlassCompat`**, so views don't repeat availability checks: `glassButtonStyle(.prominent / .standard)` (glass on 26, bordered/borderedProminent before), `borderlessOnGlassButtonStyle()` (no glass on glass), `glassBackground(in:fallback:)`, and `GlassGroup` to group nearby glass so it samples the backdrop once.
 - **Chrome is glass, content is opaque.** Wallpaper previews, grid tiles, thumbnails, the Metal/AV/Web views, JSON editors and texture previews never get glass.
-- **Frosted backgrounds** (`FrostedBackground`, an `NSVisualEffectView` behind the window) sit under the main window, Settings, the Scene Editor (Live) and About, so the live wallpaper shows through blurred. They follow the window's active state and Reduce Transparency.
+- **Frosted backgrounds** (`FrostedBackground`, an `NSVisualEffectView` behind the window) sit under the main window, Settings, Scene Edit / Export and About, so the live wallpaper shows through blurred. They follow the window's active state and Reduce Transparency.
 - Settings pages use grouped `Form`s with `.scrollContentBackground(.hidden)`; sheets use `.regularMaterial`.
 - Icon-only buttons always have help text and accessibility labels.
 

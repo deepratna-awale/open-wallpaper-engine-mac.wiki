@@ -37,7 +37,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 ## Settings and tools
 
 - [Settings overview](Settings), with [Performance](Settings-Performance), [General](Settings-General) and [the other tabs](Settings-Plugins-Permissions-Diagnostics-About)
-- [Scene Editor (Live)](Scene-Inspector)
+- [Scene Edit / Export](Scene-Inspector)
 - [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
 - [Languages](Languages)
 
