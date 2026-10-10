@@ -30,17 +30,18 @@ Installed lists what Wallpaper Engine lists: items whose `project.json` type is 
 | Open the folder | Right-click › **Open in Finder**, or the background's **Open All in Finder** |
 | Create a playlist from the selection | **Create Playlist** under the grid |
 
-Each tile shows its preview (animated GIF previews play while the app is active; in Low Power Mode only the tile under the pointer plays), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [Troubleshooting](Troubleshooting)). The grid is paged to fit the window.
+Each tile shows its preview (animated GIF previews play while the app is active; in Low Power Mode only the tile under the pointer plays), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [Troubleshooting](Troubleshooting)). The whole library is one scrolling grid; animated previews play only while on screen.
 
 ### Tile context menu
 
+- **Set as Wallpaper** applies it, as **Set Wallpaper** in Details does
+- **Set as Screen Saver** opens it in [Scene Edit / Export](Scene-Inspector) on its Screen Saver tab
 - **Add to Playlist ›** (the selection, or this tile; "Create a playlist first" if you have none)
 - **Unsubscribe** / **Unsubscribe Selected (N)**
 - **Add to Favorites** / **Remove from Favorites**
 - **Open in Workshop** (Workshop items)
 - **Related Wallpapers ›**: **Browse All by** the author, and **Browse Presets** (Workshop items)
 - **Report…** opens the item's Workshop page, where you can report it to Steam
-- **Export for Android…**
 - **Open in Finder**
 
 ## Search and sort
@@ -75,18 +76,18 @@ Within a group, any checked option matches. Groups narrow the results together. 
 Select a wallpaper to see it in **Details**:
 
 - **Preview**, **title** (double-click to rename; Return saves it to `project.json`), **author** (click to see their Workshop items), favourite heart with subscriber count, **type** and **size on disk**, and **tag pills** (hover a tag to remove it, "+" to add one).
-- **Set Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it. **Scene Editor (Live)** opens the [Scene Editor (Live)](Scene-Inspector). **Export for Android…** exports it for Wallpaper Engine's Android app. **Edit Wallpaper**, under the grid, opens the selected wallpaper in the Wallpaper Editor.
+- **Set Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it. **Scene Edit / Export** opens it in [Scene Edit / Export](Scene-Inspector), where every export (Android, iPhone & iPad, screen saver) happens. **Edit Wallpaper**, under the grid, opens the selected wallpaper in the Wallpaper Editor.
 - **Properties**: Age Rating (local wallpapers), **Placement** (Fill, Fit, Center, Stretch, Zoom); for videos **Volume**, **Video Speed** and **Audio Speed** with a link toggle; for scenes a **missing dependencies** banner (**Download All**) and **Scene Music** with its volume.
 - **Wallpaper Settings**: the properties the author exposed (sliders, checkboxes, lists, text, colours, file and folder pickers), each with an optional **Sync to Music** and amount. Double-click a slider to reset it.
 - **User Scene Settings**: OWE's own adjustments such as Animation Speed, parallax and user text.
-- **Your Presets**: **Save** stores the current properties and Scene Editor (Live) edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
+- **Your Presets**: **Save** stores the current properties and Scene Edit / Export edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
 
 ### Reset to defaults
 
 **Reset** asks for confirmation ("Reset Properties", naming the wallpaper and the displays it reaches), then returns every property the panel shows to its default, as Wallpaper Engine's reset does:
 
 - Wallpaper Settings go back to the author's `project.json` values; User Scene Settings to OWE's defaults.
-- Music sync on a property is dropped, and so are the wallpaper's **Scene Editor (Live) edits**.
+- Music sync on a property is dropped, and so are the wallpaper's **scene edits** (Scene Edit / Export's).
 - It resets the displays an edit would reach: all of them while [properties are synced](Displays-and-Playback-Rules), otherwise the selected display(s).
 - Video Volume/Speed/Placement, Scene Music and Sync Video to Music keep their values.
 
