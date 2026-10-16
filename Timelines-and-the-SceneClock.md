@@ -16,7 +16,7 @@ A rate change affects only the next step, so animations never jump.
 
 ### Pausing
 
-A pause **eases** the rate to 0, as WE does (a fraction of the gap each frame), and the displays stop drawing only once it has reached 0. This applies to the app's Pause and to the [playback rules](Displays-and-Playback-Rules) pausing every display a wallpaper shows on. A single display paused while others play the same instance freezes at once, since its frames are the instance's.
+A pause **eases** the rate to 0, as WE does (a fraction of the gap each frame), and the displays stop drawing only once it has reached 0. This applies to the app's Pause, to the [playback rules](Displays-and-Playback-Rules) pausing every display a wallpaper shows on, and to the pause while the screen is locked or another user is switched in (WE's session notifications), which combines with the rules (a stricter rule such as Stop still wins). A single display paused while others play the same instance freezes at once, since its frames are the instance's.
 
 The Animation Speed is read from the instance's own property store (`ScenePlaybackSpeed`). Sound layers' timers take the scene step.
 
@@ -32,6 +32,14 @@ The Animation Speed is read from the instance's own property store (`ScenePlayba
 Priority: the timeline beats the static and user value; a script's return wins for its frame. Animated `visible` stays undrawn, as in WE.
 
 The maths match a float32 reference model of WE's evaluation **bit for bit** (`Scripts/timeline-reference.py`).
+
+### Animation layers
+
+A model's or puppet's animation layer can have timelines of its own (its `blend` or `rate` keyed to a named timeline). They run with the wallpaper's other timelines: scripts start them with `getAnimationLayer(name).getAnimation(name).play()` (and `pause`, `stop`, `setFrame`), and their events reach the object's scripts. Puppet Warp clips key a bone's Opacity and Depth offset, and a clip's Frame offset starts it that many frames in.
+
+### In the Wallpaper Editor
+
+**View › Low FPS Simulation** caps the canvas's instance at WE's 22 frames a second (`SceneWallpaperInstance.frameRateCap`), so timelines and scripts can be checked at a slow computer's rate. **Stop Preview** in the script editor holds the canvas's scripts, and **Run Preview** starts them again from the beginning.
 
 ### Texture animations
 

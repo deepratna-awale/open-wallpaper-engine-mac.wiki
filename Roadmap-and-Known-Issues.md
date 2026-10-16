@@ -18,6 +18,11 @@ A summary of the plan and the open items across the design documents. The order 
 - **One instance per wallpaper** across displays; per-display pause; the maximized-window rule.
 - **Resolution settings**: Texture Resolution, Render Resolution, Effect Detail.
 - WebM video through WebKit; WE's assets from the user's Steam copy, SteamCMD installed by the app, 15 translations, Liquid Glass.
+- **Shaders through one front end**: the line-matching pair rewriter is gone; FXC's rules and the pair's linkage work on tokens for every kind of shader.
+- **The Wallpaper Editor at WE's editor's level**: the View menu, multiple selection and the context menu commands, gizmo modes and a 3D gizmo, effect gizmos, Add Layer's full Add Asset list, the image importer's options, editable effects with the Shader Editor and Shader Options, Scene Options and Project Settings, image and sound layer properties, project tools, Foreground Separation, Character Sheet Creation and Normal Map Generation, FBX and OBJ model import with the Model Editor, Thumbnail (snapshot and GIF), Show Stats, the script editor's menus, the remaining user property types and New Wallpaper.
+- **Models and puppets**: multi-pass model materials, fur shells, cursor events and hit boxes on models, puppets' cull winding, keyed opacity and depth, particle collision with puppets.
+- **The live screen saver**: nothing recorded; scenes, videos, web pages and WebM drawn live, two savers and a background item.
+- WE's command line (`-control`), Play in Window, hotkeys for wallpapers and display profiles, the battery quality preset, video loading in memory, HDR video on the Metal path, the audio recording device, the media blocklist, web devtools, web folder properties, author translations, texture variants and Texture user properties, Installed folders.
 
 ## Next
 
@@ -39,6 +44,9 @@ A summary of the plan and the open items across the design documents. The order 
 | A particle rate bound to a script can cost 0.5–4 ms a frame | SceneScript |
 | Where WE fills `g_PointerState`'s other components is unknown | Built-ins |
 | The library's Source filter isn't matched against wallpapers yet | UI |
+| A text layer's `anchor` (authored or scripted) moves nothing yet | Text |
+| The size Wallpaper Engine gives a newly imported model isn't known, so it starts at scale 1; 7 of the 34 default-project meshes join near-equal corners differently from WE | Model import |
+| Scene gravity and wind are decoded but change nothing drawn yet: in WE only Puppet Warp's rope simulation uses them, and no library wallpaper has a rope | Puppets |
 | `application` wallpapers | Out of scope |
 
 Blocked on WE ground truth: see "needs WE ground truth" in `docs/test-risks.md`.

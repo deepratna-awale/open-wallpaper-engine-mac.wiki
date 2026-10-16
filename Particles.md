@@ -33,11 +33,13 @@ Both simulations share `ParticleShared.h`, `ParticleProgram.h`, `ParticleNoise`,
 
 ## Features
 
-- 3D simulation with 3D control points; control-point flags (cursor, scene position, parent's point) as WE defines them.
-- **Children**: static and event children with probability, `maxcount`, nesting and inheritance; link flag 1 makes a child's control points the parent's particles.
+- 3D simulation with 3D control points; control-point flags (cursor, scene position, parent's point) as WE defines them. Flag 8 copies the parent system's point raw, in the parent's space; with both "copy from parent" and "worldspace" the parent is checked first, as WE does. Control points' `angles` stay unread, as in WE, which parses them but never applies them.
+- **Children**: static and event children with probability, `maxcount`, nesting and inheritance; link flag 1 makes a child's control points the parent's particles. In a perspective scene a link's full 3D matrix (`origin.z`, `scale.z`, `angles.x` / `angles.y`) applies, as WE builds it.
+- **Initializers**: a `colorlist` keeps every colour (WE's editor offers up to ten) and picks among all of them, on the GPU and the CPU alike.
 - **Emitters**: bursts, `delay`, `duration`, periodic emission with random periods, "limit to one per frame", emitting from a layer's image (`ParticleEmitterImage`).
 - **Operators**: turbulence, vortex, attractors, boids, drag (with WE's low-frame-rate behaviour), maintain-distance, remap, audio response on rate, turbulence and vortex.
-- **Collision**: planes, spheres, quads, bounds (bounce, slide, stop, delete) and **model bones** (`ParticleModelCapsules`).
+- **Collision**: planes, spheres, quads, bounds (bounce, slide, stop, delete) and **model bones** (`ParticleModelCapsules`). A `collisionmodel` operator linked to a Puppet Warp image collides with a capsule per bone of its rig, posed as its animation layers move it (or with the rig's box when it has no per-bone boxes), as WE reads a puppet's rig as a model's.
+- **Debug views**: the Wallpaper Editor's **View › Show Debug** draws the systems' collision shapes (`ParticleCollisionShape`) and control points.
 - **Renderers**: sprites, sprite trails, ropes and rope trails, with WE's orientation, axis and rope UV options; rotation about every axis.
 - Emitters follow their live parents (scripts, timeline); particles live in the emitter's space unless `worldspace`.
 

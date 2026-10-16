@@ -19,7 +19,9 @@ In **Details › Properties** for a video:
 | **Volume** | The video's own volume |
 | **Video Speed** / **Audio Speed** | Playback rates, with a toggle to link them |
 
-Videos open in [Scene Edit / Export](Scene-Inspector) too, on its **Screen Saver** (the video itself becomes the screen saver), **iPhone & iPad Export** (a Live Photo from the video's frames) and **Android Export** (the file packed as Wallpaper Engine packs it) tabs.
+Videos open in [Scene Edit / Export](Scene-Inspector) too, on its **Screen Saver** (the video itself, drawn live), **iPhone & iPad Export** (a Live Photo from the video's frames) and **Android Export** (the file packed as Wallpaper Engine packs it) tabs.
+
+In the [screen saver](Screen-Saver), a video wallpaper plays live, silent and looping, as the desktop places it. When the desktop already plays it on that display, the screen saver draws from that player, so the video is decoded once. [Play in Window](Play-in-Window) plays a video in a window of its own.
 
 The menu bar's **Mute** and **Pause** apply to videos too, and so do the [playback rules](Displays-and-Playback-Rules), per display. A video shown on several displays uses one player and plays its sound once.
 
@@ -30,6 +32,24 @@ Video wallpapers can move with the music: **Sync Video to Music** in Details (Us
 ## WebM limits
 
 WebM plays through WebKit, confined to the wallpaper's folder (no network). **Placement, looping, volume, speed, per-display pause and music sync** work.
+
+## HDR videos
+
+HDR videos (PQ / HDR10 or HLG) show in HDR on a display with EDR headroom:
+
+- With the **Metal** video framework, set **Settings › Performance › Post-Processing** to **Ultra (Display HDR)**. Highlights above SDR white show above it, clamped as Wallpaper Engine clamps them. SDR videos, and every video under the other settings, play as before, at the same cost.
+- With **Apple AVKit**, HDR videos already show as EDR.
+
+## Video loading
+
+**Settings › Optimizations › Video › Video loading** is Wallpaper Engine's video read mode:
+
+| Option | What it does |
+|---|---|
+| **From disk** (default) | Reads the video file again on every loop, as before |
+| **In memory** | Reads the file once and plays it from memory, so the disk can rest (useful for a hard disk or a network volume), for about the file's size in memory |
+
+It applies to both video frameworks, from the next time a video opens.
 
 ## Video Framework (experimental)
 

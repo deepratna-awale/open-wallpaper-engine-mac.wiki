@@ -1,9 +1,9 @@
 # Wallpaper Engine assets
 
-Scene wallpapers are built on top of Wallpaper Engine's shared files: its built-in effects, shaders, materials, models, particles, fonts and SceneScript runtime. **Open Wallpaper Engine doesn't ship any of them.** This page explains how to give OWE those files from your own Wallpaper Engine copy, in **Settings › Assets**.
+Scene wallpapers are built on top of Wallpaper Engine's shared files: its built-in effects, shaders, materials, models, particles, fonts and SceneScript runtime. The [Wallpaper Editor](Wallpaper-Editor) uses them too. **Open Wallpaper Engine doesn't ship any of them.** This page explains how to give OWE those files from your own Wallpaper Engine copy, in **Settings › Assets**.
 
 > [!IMPORTANT]
-> Without the assets, scene wallpapers say that they need them and don't render. **Video and web wallpapers play without them.**
+> Without the assets, scene wallpapers say that they need them and don't render, and the library shows a banner: "Scenes need Wallpaper Engine assets from your Steam copy." **Video and web wallpapers play without them.**
 
 ## Settings › Assets
 
@@ -36,6 +36,10 @@ Open **Settings** (⌘, or the menu bar icon), then the **Assets** tab. Changes 
 
 Wallpaper Engine keeps its favourites in your Steam account (your Workshop favourites), not in its folder. Once the assets are installed or a Wallpaper Engine folder is chosen, this page (and the setup assistant) asks **Also import your Wallpaper Engine favourites?** when Steam lists some that aren't in **My Favourites** yet; **Import** adds them and shows how many. Your current favourites stay, and importing again adds only new ones. **Import Wallpaper Engine Favourites…** checks again. It needs a [Steam Web API key](Steam-Workshop) and a Steam login (or a Wallpaper Engine folder inside a Steam folder); without them nothing is offered.
 
+### Wallpaper Engine folders
+
+Wallpaper Engine keeps the folders of its Installed tab in its `config.json`, beside the app. When you **Choose Folder…** a Wallpaper Engine install that has folders, this page (and the setup assistant) asks **Also import your Wallpaper Engine folders?**. They merge into your [Installed folders](Library-and-Installed#folders): nothing is replaced, and importing again adds nothing. **Import Wallpaper Engine Folders…** checks again. A download from Steam has no `config.json`, so there is nothing to import from it.
+
 ## Install from Steam, step by step
 
 1. Make sure you are logged in to Steam in the **Workshop** tab with an account that **owns Wallpaper Engine** (see [SteamCMD and Steam login](SteamCMD-and-Steam-Login)).
@@ -44,7 +48,16 @@ Wallpaper Engine keeps its favourites in your Steam account (your Workshop favou
 4. It copies the subset scenes use into the assets copy, then deletes the rest of the download.
 5. WE's **default wallpapers** (from its `projects/defaultprojects` folder) join your library. **Application wallpapers are skipped**, since they can't run.
 
-What is kept: effect manifests (without editor preview art), GLSL shaders and shared headers (without Direct3D or editor shaders), materials, models, particles, the SceneScript runtime, compatibility patches, the built-in fonts with their licence files, and WE's UI strings (`locale/ui_*.json`) that translate labels.
+What is kept: effect manifests and presets (without editor preview art), GLSL shaders and shared headers (without Direct3D or editor shaders), materials, models, particles, the SceneScript runtime and its modules, compatibility patches, the built-in fonts with their licence files, WE's UI strings (`locale/ui_*.json`) that translate labels, WE's project templates (`projects/templates`) and its script snippets (`ui/dist/monaco/snippets`).
+
+## What the Wallpaper Editor uses
+
+The [Wallpaper Editor](Wallpaper-Editor) reads these from the assets copy (or the chosen folder):
+
+- Wallpaper Engine's effects, particle systems and presets for **Add Effect** and **Add Layer**, with their previews.
+- WE's blank effect for **Add Effect › New**, and WE's basic and masked effect shaders for the [Shader Editor](Shader-Editor)'s **Replace Shader**.
+- WE's 2D scene templates for **New Wallpaper… › From a Template** (the Empty scene needs none).
+- WE's SceneScript snippets and modules for the script editor's **Snippets** menu; the editor's own versions stand in where WE has none.
 
 > [!NOTE]
 > The copy is built beside the old one and swapped in only when complete, so a failure or cancellation leaves the previous copy as it was.

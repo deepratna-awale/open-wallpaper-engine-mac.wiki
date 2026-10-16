@@ -4,29 +4,30 @@ A **playlist** rotates through a set of wallpapers: on a timer, when a video end
 
 ## Creating a playlist
 
-- In the **Playlists** tab, click **+** ("Create playlist"), type a name and press Return (or click the add button).
+- In the **Playlists** tab, click **+** ("Create playlist"), or **Create Playlist** while you have none. The new playlist's name is ready to edit.
 - Or in **Installed**, select wallpapers and click **Create Playlist** under the grid. A sheet asks for a name and lists the wallpapers; **Save** creates it.
 - Add more wallpapers later from a tile's context menu: **Add to Playlist ›**. On the Workshop tab, a card's context menu has the same item.
 
-Choosing a playlist in the list makes it the **active** playlist (it is checked).
+## The Playlists tab
 
-## Editing a playlist
+The sidebar lists your playlists. Each has a cover made from its first four wallpapers, its count of wallpapers, and a mark on the one playing.
 
-Select a playlist to see its detail view:
+Select a playlist to see its page:
 
-| Control | What it does |
+| Part | What it does |
 |---|---|
-| **Rotate automatically** | Advances on its own after the wallpaper duration |
+| **Cover**, **name**, count | Click the name to rename the playlist. The header also shows how long a round takes, its timing and its transition. |
+| **Play** / **Stop** | Shows this playlist on the selected displays and changes the wallpaper automatically, or stops changing it |
 | **Shuffle** | Picks the next wallpaper at random |
-| **Repeat** | Starts over after the last wallpaper |
-| **Change when video ends** | For video wallpapers, advances when the video finishes |
-| **Change wallpaper** | Shows the playlist's schedule, set in Playlist Settings |
-| **Wallpaper duration** | How long each wallpaper shows on a timer, 5 seconds to 1 hour. The slider moves in 5 s steps below a minute and 15 s steps above; the label reads e.g. "45s", "1m 15s", "1h". |
 | **Previous** / **Next** | Jumps manually |
-| Item rows | Thumbnail and title, **Move up** / **Move down**, **Remove from playlist** |
 | **Configure** (gear) | Opens **Playlist Settings** (below) |
 | Shortcut field | Records a system-wide hotkey that starts this playlist |
 | **Delete playlist** (trash) | Asks first: "Its wallpapers stay in your library." |
+| **Rotate automatically** | Advances on its own after the wallpaper duration |
+| **Repeat** | Starts over after the last wallpaper |
+| **Change when video ends** | For video wallpapers, advances when the video finishes (timer playlists) |
+| **Wallpaper duration** | How long each wallpaper shows on a timer, 5 seconds to 1 hour. The slider moves in 5 s steps below a minute and 15 s steps above; the label reads e.g. "45s", "1m 15s", "1h". |
+| **Wallpapers** | A **Grid** or a **List**, with each wallpaper's type and how long it shows. Drag to reorder. A wallpaper's menu has **Set as Wallpaper**, **Show in Installed**, **Move Up**, **Move Down** and **Remove from playlist**. |
 
 The default duration is 5 minutes. Rotate automatically, Shuffle and Repeat are kept across restarts. Shuffle and Repeat don't apply to a Time of day or Day of week playlist, whose schedule picks the wallpaper.
 

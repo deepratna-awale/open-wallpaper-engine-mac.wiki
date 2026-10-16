@@ -1,11 +1,12 @@
 # Importing wallpapers
 
-Besides the [Steam Workshop](Steam-Workshop), you can add wallpapers from folders, zip files, video files and web links. Imported wallpapers go into your [storage folder](Wallpaper-Storage).
+Besides the [Steam Workshop](Steam-Workshop), you can add wallpapers from folders, zip files, video files and web links, or make a new one from a picture or a template. Imported and new wallpapers go into your [storage folder](Wallpaper-Storage). Most ways start from the toolbar's **Add Wallpaper** menu (**+**).
 
 ## Ways to import
 
 | Source | How |
 |---|---|
+| **A picture or a template** | **+ › New Wallpaper…** (see [below](#new-wallpaper)) |
 | **A wallpaper folder** (with a `project.json`) | Toolbar **+ › Open Wallpaper…**, or **File › Import Wallpaper from Folder…** (⌘I). You can select a single wallpaper folder or a parent folder holding several. |
 | **A `.zip` package** | Toolbar **+ › Open Wallpaper…** (it accepts folders and zip files), or drag it onto the grid. OWE extracts the wallpapers inside. |
 | **A video file** (MP4, MOV, M4V) | Toolbar **+ › Add Video Wallpaper…**, or drag it onto the grid. |
@@ -24,6 +25,18 @@ Besides the [Steam Workshop](Steam-Workshop), you can add wallpapers from folder
 | Image | `png`, `jpg`, `jpeg`, `gif`, `heic`, `webp` |
 
 If the link isn't valid, the sheet says "Enter a valid HTTP or HTTPS image/video URL." or "The URL must end in a supported image or video extension." Images are turned into a scene, so the effect stack applies to them as well.
+
+## New Wallpaper…
+
+**+ › New Wallpaper…** is Wallpaper Engine's editor welcome page and template wizard. It has three tabs:
+
+| Tab | What it makes |
+|---|---|
+| **From a Picture** | A scene the picture fills, with a **Title** and a **Scheme Color** (the picture's dominant colour to start). A picture that isn't a display size gets Wallpaper Engine's advice and **Resize Picture**, to one of WE's sizes in the picture's shape (the largest it fills is recommended); it is scaled to cover that size and cropped to the centre. A portrait picture is warned about. |
+| **From a Template** | Wallpaper Engine's **Empty** scene at a size you enter, or a copy of one of the 2D scene templates of your Wallpaper Engine copy, with each picture the template asks for replaced by one you choose. Templates need the [Wallpaper Engine assets](Wallpaper-Engine-Assets#what-the-wallpaper-editor-uses). |
+| **Import Folder** | A web wallpaper from a folder with an `index.html`, or a wallpaper's folder imported as it is. |
+
+**Create** puts the new wallpaper in the Wallpaper Storage folder with a preview, and a new scene opens in the [Wallpaper Editor](Wallpaper-Editor).
 
 ## Converted wallpapers
 

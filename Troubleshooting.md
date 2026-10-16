@@ -19,7 +19,7 @@ See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 | Application wallpaper does nothing | `application` wallpapers are Windows programs | Not supported |
 | A Workshop scene renders partly | Missing Workshop **dependencies** | Details › **Download All** |
 | A scene draws wrong or not at all | An unsupported feature, a shader that failed to translate | Check the logs (below) and [report it](#reporting-a-bug) |
-| A web wallpaper is blank or grey | The page needs online content, or its own scripts fail | Check your connection; see the logs in the `Web` category |
+| A web wallpaper is blank or grey | The page needs online content, or its own scripts fail | Check your connection; see the logs in the `Web` category, or inspect the page with [web wallpaper devtools](Web-Wallpaper-Devtools). Try the other engine with Details › **Web engine**. |
 | The wallpaper was skipped at launch | Safe restart (below) | Retry from the notice or apply it again |
 
 ## Black screen or no wallpaper
@@ -29,23 +29,39 @@ See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 - Check that **Pause** or **Stop Wallpapers** in the menu bar menu isn't on.
 - After an unclean exit, the previous wallpapers are **not** restored automatically (see safe restart).
 - A scene without assets shows that it needs them.
+- Wallpapers pause while the screen is locked and play again when you unlock.
 
 ## Audio-reactive wallpapers don't move
 
 - Grant **System Audio Recording** (Screen & System Audio Recording before macOS 14.2) in [Settings › Permissions](Settings-Plugins-Permissions-Diagnostics-About), then click **Recheck**. No restart is needed.
 - Without the permission, wallpapers receive silence.
 - Something must actually be playing on the Mac.
+- If you chose an **Audio recording device** in Settings › Optimizations › Audio, grant the **Microphone** permission (until then the system audio is recorded) and check the device is connected. **Recording volume** at 0 silences the wallpapers; 50 is normal.
 
 ## Now Playing shows nothing
 
 - Turn on **Media integration support** in [Settings › Optimizations](Settings-General#optimizations).
+- Check that the app playing isn't in the media blocklist below that setting.
 - The live session needs macOS 15.4 or later.
+
+## The screen saver is black or shows a still
+
+- Check the **Screen Saver** plugin is on in [Settings › Plugins](Settings-Plugins-Permissions-Diagnostics-About), and that Open Wallpaper Engine is chosen in System Settings' screen saver settings.
+- Until the first live frames come, each display shows its lock-screen picture. When the app isn't running, the screen saver starts it in the background through its background item; if Settings › Plugins › Screen Saver says the background item is off, turn it on in System Settings › General › Login Items.
+- Web wallpapers and WebM videos move in the screen saver only with the Chromium engine.
+
+See [Screen saver](Screen-Saver).
+
+## Disk space
+
+- **Settings › Performance › Caches › Clear Caches…** deletes the caches except what is in use. See [Wallpaper storage](Wallpaper-Storage#caches-and-disk-space).
+- **Settings › Optimizations › Converted Wallpapers › Reclaim Now** removes original packages that are no longer needed.
 
 ## Performance
 
 | Symptom | Try |
 |---|---|
-| Fans, heat, battery drain | Lower **FPS**; keep **Render Resolution** at Your Display or turn on **Upscaling**; move **Quality ↔ Efficiency** toward Efficiency; add battery/fullscreen [playback rules](Displays-and-Playback-Rules) |
+| Fans, heat, battery drain | Lower **FPS**; keep **Render Resolution** at Your Display or turn on **Upscaling**; move **Quality ↔ Efficiency** toward Efficiency; turn on **On battery: use a lower quality preset**; add battery/fullscreen [playback rules](Displays-and-Playback-Rules). See [Battery and power](Battery-and-Power). |
 | One scene is slow | Keep **Effect Detail** at Match Display; set **Texture Resolution** to High Performance; lower **Volumetrics**, **Post-Processing** or the **Particle Budget** |
 | The first load of a scene is slow | Shaders are translated the first time a scene uses them, then cached. Later loads are fast. |
 | Several displays | One wallpaper on several displays with the same properties renders once; different properties run separately |
@@ -71,6 +87,7 @@ OWE protects you from a wallpaper that crashes, hangs or bogs down the Mac:
 | "SteamCMD has no saved login for this account" | Finish signing in in Terminal first |
 | Downloads fail "isn't connected" | Connect the storage drive, or choose another [storage folder](Wallpaper-Storage) |
 | Workshop won't browse | Add a [Steam Web API key](Steam-Workshop) |
+| A download fails | The Downloads tab shows SteamCMD's message on the failed row; **Retry download**, or **Retry All Failed** |
 
 More in [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
 

@@ -137,7 +137,9 @@ certificate into a temporary keychain → archive (manual signing, hardened runt
 export (`developer-id`) → verify every Mach-O is Developer ID + runtime + timestamp, the
 version, label, `SUPublicEDKey` and `SUFeedURL`, and that the only executables besides the app
 are the known ones (Sparkle's, the framework, the Wallpaper Editor, `owe-mcp`, the Chromium
-helpers and the screen saver) → notarize the app (`notarytool submit --wait`; on failure it prints
+helpers, the screen saver, the screen saver extension and `owe-saver-broker`), that the extension
+is sandboxed with the app's team and App Group, and that the broker's launch agent points at
+`Contents/Helpers/owe-saver-broker` → notarize the app (`notarytool submit --wait`; on failure it prints
 `notarytool log`) → staple → zip → DMG (signed, notarized, stapled) → verify with
 `codesign`, `spctl` and `stapler validate` → sign the zip with `sign_update` into
 `<zip>.sparkle.json` → draft release named *Open Wallpaper Engine 1.1.0 Beta 1* (for
@@ -241,17 +243,28 @@ xcrun stapler validate OpenWallpaperEngine-1.0.0.dmg
 
 A pre-release's files carry its label: `OpenWallpaperEngine-1.1.0-beta.1.zip`.
 
+## Screen saver extension and broker
+
+Only builds with `OWE_EMBED_SCREEN_SAVER_EXTENSION=YES` (Release, so archives) carry the screen
+saver extension, its broker and the broker's launch agent; the app target's "Embed Screen Saver
+Extension and Broker" phase removes them from Debug builds, because Xcode registers every app it
+builds and each Debug copy's extension would show as another screen saver. The extension needs
+the Developer ID team for its App Group. `Scripts/build-saver-lab.sh` builds a lab copy for
+testing; see [Building and running](Building-and-Running#screen-saver-extension).
+
 ## Entitlements and nested code
 
 `OpenWallpaperEngine/OpenWallpaperEngine.entitlements`: not sandboxed,
-`cs.allow-jit` (JavaScriptCore in SceneScript), network client, user-selected files,
+`cs.allow-jit` (JavaScriptCore in SceneScript), audio input (the audio recording device), network client, user-selected files,
 Downloads read-only, Photos library (for "Also Save to Photos Album"). Metal, WebKit (out of process), system audio capture (a TCC prompt,
 not an entitlement) and running `/usr/bin/perl` with the bundled `nowPlayingAdapter.pl`
 (a resource, not an executable) need nothing more under the hardened runtime.
 
 The nested code is the app's own (`OpenWallpaperEngine.framework`, `Wallpaper Editor.app` and
 `owe-mcp` in `Contents/Helpers`, the `owe-chromium-helper` XPC service and its four
-`OWE Chromium Helper` apps, and `Open Wallpaper Engine.saver` in `Contents/Resources`) and
+`OWE Chromium Helper` apps, `Open Wallpaper Engine.saver` in `Contents/Resources`, and in Release
+builds `OpenWallpaperEngineSaverExtension.appex` in `Contents/PlugIns` with `owe-saver-broker` in
+`Contents/Helpers` and its launch agent in `Contents/Library/LaunchAgents`) and
 `Sparkle.framework` (Swift package, embedded by Xcode) with its `Autoupdate` tool, `Updater.app`
 and two XPC services. The app isn't sandboxed, so it doesn't use Sparkle's XPC services; they
 ship inside the framework, signed. Xcode's `developer-id` export re-signs all of it with the

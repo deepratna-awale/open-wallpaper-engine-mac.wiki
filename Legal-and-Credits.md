@@ -9,6 +9,7 @@ Who made Open Wallpaper Engine, its licence, and its relationship to Wallpaper E
 
 - Neither the repository nor the app contains any of Wallpaper Engine's files. The app takes the files scenes need from **the user's own copy** of Wallpaper Engine on Steam, or from an existing install the user chooses. See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 - The fonts keep their own licences; their licence files come with them.
+- Libraries bundled with the app keep their own licences, for example **ufbx** (MIT), which the Wallpaper Editor reads FBX and OBJ models with. The optional plugins (the Chromium engine and the Depth Map Generation model) are downloaded from their publishers only when you install them.
 - **Wallpapers belong to their Steam Workshop authors** and are not part of this project.
 
 The single place the project credits Wallpaper Engine is [`ATTRIBUTION.txt`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/ATTRIBUTION.txt).

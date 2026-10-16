@@ -1,15 +1,15 @@
 # Library and Installed
 
-The **Installed** tab is your wallpaper library: every wallpaper in your [storage folder](Wallpaper-Storage), shown as a grid with filters on the left and a **Details** panel on the right. This page covers browsing, filtering, searching, the Details panel, resetting properties and deleting.
+The **Installed** tab is your wallpaper library: every wallpaper in your [storage folder](Wallpaper-Storage), shown as a grid with filters on the left and a **Details** panel on the right. This page covers browsing, folders, filtering, searching, the Details panel, resetting properties and deleting.
 
 ![The Installed tab with the Details panel](images/library.jpg)
 
 ## The main window
 
-The toolbar holds five tabs: **Installed**, **Discover**, **Workshop**, **Downloads** and **Playlists**. Its buttons show or hide the filter sidebar and the Details panel, open **Displays** ([Display Settings](Displays-and-Playback-Rules)) and **Settings**.
+The toolbar holds five tabs: **Installed**, **Discover**, **Workshop**, **Downloads** and **Playlists**. Its buttons show or hide the filter sidebar and the Details panel, open **Add Wallpaper** (**+**, see [Importing wallpapers](Importing-Wallpapers)), **Displays** ([Display Settings](Displays-and-Playback-Rules)) and **Settings**.
 
 > [!TIP]
-> Closing the main window puts it into a power-saving state ("Power Saving Mode, Sleeping..."): its contents are torn down while the wallpapers keep playing. Reopen it from the Dock or the menu bar.
+> Closing the main window unloads the library to save memory while the wallpapers keep playing. Reopen it from the menu bar, the Dock, or Applications and Spotlight; the library loads as soon as the window is on screen. With **Show in Dock** and **Show in Menu Bar** both off ([Settings › General › macOS](Settings-General#macos)), the app keeps running in the background once its windows close.
 
 ## What is listed
 
@@ -25,29 +25,47 @@ Installed lists what Wallpaper Engine lists: items whose `project.json` type is 
 | Select and inspect | Click a tile |
 | Add to or remove from the selection | ⌘-click or ⌃-click |
 | Select a range | ⇧-click |
+| Select everything the folder shown lists (after search and filters) | ⌘A, or **Edit › Select All** |
 | Open the preview window | Double-click |
+| Move wallpapers into a folder | Drag a tile (or the selection it is in) onto a folder tile or a breadcrumb |
 | Change tile size | Right-click the background › **View › Icon Size**: Small, Medium, Large or XL |
 | Open the folder | Right-click › **Open in Finder**, or the background's **Open All in Finder** |
 | Create a playlist from the selection | **Create Playlist** under the grid |
+| Edit the selected scene | **Edit Wallpaper** under the grid opens the [Wallpaper Editor](Wallpaper-Editor) |
 
-Each tile shows its preview (animated GIF previews play while the app is active; in Low Power Mode only the tile under the pointer plays), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [Troubleshooting](Troubleshooting)). The whole library is one scrolling grid; animated previews play only while on screen.
+Each tile shows its preview (animated GIF previews play while the app is active; in Low Power Mode only the tile under the pointer plays), its title and its tags. The wallpaper on screen is outlined. A tile with a **warning triangle** was flagged by safe restart (see [Troubleshooting](Troubleshooting)). The whole library is one scrolling grid, folders first; animated previews play only while on screen. Dragging a tile moves wallpapers, not the window: the window moves by its title bar and toolbar. Files dragged from Finder onto the grid still import.
 
 ### Tile context menu
 
-- **Set as Wallpaper** applies it, as **Set Wallpaper** in Details does
-- **Set as Screen Saver** opens it in [Scene Edit / Export](Scene-Inspector) on its Screen Saver tab
+- **Set as Wallpaper** applies it, as **Set as Wallpaper** in Details does
+- **Set as Screen Saver** makes it the screen saver at once, with its default settings (see [Screen saver](Screen-Saver))
+- **Play in Window ›**: **Full HD Preview**, **Phone Preview** or **Maximized Preview** (see [Play in Window](Play-in-Window))
 - **Add to Playlist ›** (the selection, or this tile; "Create a playlist first" if you have none)
 - **Unsubscribe** / **Unsubscribe Selected (N)**
 - **Add to Favorites** / **Remove from Favorites**
+- **Move to Folder ›** (a folder, or **Top Level**) and **Create Folder**, which makes a folder in the folder shown, moves the wallpaper (or the selection) into it and asks for its name
+- **Assign Hotkey…**: a system-wide shortcut that sets this wallpaper on the display that was selected when you assigned it. Once assigned, the menu shows **Hotkey: ⌃⌥1** (for example) with **Change Hotkey…** and **Remove Hotkey**. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts#hotkeys).
 - **Open in Workshop** (Workshop items)
 - **Related Wallpapers ›**: **Browse All by** the author, and **Browse Presets** (Workshop items)
 - **Report…** opens the item's Workshop page, where you can report it to Steam
 - **Open in Finder**
 
+## Folders
+
+As in Wallpaper Engine, the Installed tab can sort wallpapers into folders.
+
+- **Create Folder…** in the grid's context menu (or the button under the grid) makes a folder in the folder shown. Folders can nest.
+- Folders show first in the grid and open with a click. The breadcrumbs (and ⌘[) go back up.
+- A folder's menu has **Rename…**, **Change Icon**, **Change Color** (Wallpaper Engine's icons and colours), **Move to Folder** and **Remove Folder…**. Removing a folder puts its wallpapers back at the top level; no wallpaper is deleted.
+- Move wallpapers by dragging them onto a folder or a breadcrumb, or with **Move to Folder** in their menu. A folder can be dragged into another (never into itself). The target is highlighted while you hover. A wallpaper is in one folder at most.
+- Search and filters apply within the folder shown.
+- Folders are kept with your settings by the same keys as favourites, so a Workshop wallpaper downloaded again goes back into its folder. They travel with **Export Settings…**.
+- Wallpaper Engine's own folders can be imported; see [Wallpaper Engine assets](Wallpaper-Engine-Assets#wallpaper-engine-folders).
+
 ## Search and sort
 
 - The **search field** matches the title, type, description, tags, Workshop ID and folder name.
-- **Sort By**: **Name**, **Rating**, **File Size** or **Date Downloaded**. The direction button toggles **Ascending**/**Descending**. Both are remembered.
+- **Sort By**, in Wallpaper Engine's order: **Name**, **Rating**, **Favorite** (your favourites first, each part by name), **File Size**, **Date Downloaded** and **Last Updated** (the most recently updated Workshop items first, by Steam's update time when the app has read it and otherwise by when the item's folder last changed; local wallpapers last). The direction button toggles **Ascending**/**Descending** and reverses every sort. Both are remembered.
 - **Refresh** rescans the library.
 
 ## Filters
@@ -76,9 +94,14 @@ Within a group, any checked option matches. Groups narrow the results together. 
 Select a wallpaper to see it in **Details**:
 
 - **Preview**, **title** (double-click to rename; Return saves it to `project.json`), **author** (click to see their Workshop items), favourite heart with subscriber count, **type** and **size on disk**, and **tag pills** (hover a tag to remove it, "+" to add one).
-- **Set Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it. **Scene Edit / Export** opens it in [Scene Edit / Export](Scene-Inspector), where every export (Android, iPhone & iPad, screen saver) happens. **Edit Wallpaper**, under the grid, opens the selected wallpaper in the Wallpaper Editor.
+- **Set as Wallpaper** applies it to the displays selected in Display Settings. **Delete** (trash) removes it.
+- **Set as Screen Saver**, below it, makes it the screen saver. It is disabled, with the reason, where it can't apply; a web wallpaper without the Chromium engine shows **Install the Chromium Engine** under it. When the wallpaper is the screen saver, the button reads **Screen Saver** with a checkmark, with **Stop Using as Screen Saver** beside it. See [Screen saver](Screen-Saver).
+- **Scene Edit / Export** opens it in [Scene Edit / Export](Scene-Inspector), where every export (Android, iPhone & iPad) and the screen saver's own version happen. **Edit Wallpaper**, under the grid, opens the selected wallpaper in the [Wallpaper Editor](Wallpaper-Editor).
 - **Properties**: Age Rating (local wallpapers), **Placement** (Fill, Fit, Center, Stretch, Zoom); for videos **Volume**, **Video Speed** and **Audio Speed** with a link toggle; for scenes a **missing dependencies** banner (**Download All**) and **Scene Music** with its volume.
-- **Wallpaper Settings**: the properties the author exposed (sliders, checkboxes, lists, text, colours, file and folder pickers), each with an optional **Sync to Music** and amount. Double-click a slider to reset it.
+- **Wallpaper Settings**: the properties the author exposed (sliders, checkboxes, lists, text, colours, file and folder pickers), each with an optional **Sync to Music** and amount. Double-click a slider to reset it. Titles and choices the author translated show in the app's language (see [Languages](Languages#what-is-translated)). Two kinds need you to choose something:
+  - A **texture** property shows a file row: the picture (PNG, JPEG…) or video (MP4, MOV) you pick replaces that layer's image, and a video plays. With nothing picked, the layer keeps its own image.
+  - A **user shortcut** shows what it is bound to, and **Assign Shortcut** offers Wallpaper Engine's choices: **Open File**, **Open Folder**, **Open Website** or **Run Command**, with Test, Clear and Apply. Clicking the wallpaper's element then opens the file in its default app, the folder in Finder, the website in your browser, or runs the command in zsh with your login environment. Only you bind one: the author's value, presets and Share JSON never do, and a binding copied from another Mac stays blocked until you assign it again.
+- **Web engine** (web wallpapers): **Automatic** (Chromium only for a page that needs it, when the engine is installed), **WebKit** or **Chromium**. See [Web wallpapers](Web-Wallpapers).
 - **User Scene Settings**: OWE's own adjustments such as Animation Speed, parallax and user text.
 - **Your Presets**: **Save** stores the current properties and Scene Edit / Export edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
 

@@ -4,11 +4,12 @@ How Open Wallpaper Engine is tested: the unit test target, targeted runs, librar
 
 ## The test target
 
-- **`OpenWallpaperEngineTests`**: unit tests hosted in the app (over 500 files). Under XCTest the app starts **without its delegate**.
+- **`OpenWallpaperEngineTests`**: unit tests hosted in the app (over 600 files). Under XCTest the app starts **without its delegate**.
 - **Fixtures** live in `Tests/Fixtures/` (outside the target): scenes, effects, particles, models, timelines, SceneScript, Workshop, NowPlaying, video and more. Read them with `Fixtures.url(_:)`. They are written for the project; **never** WE files.
 - **Every fix or feature comes with a test.** Format and value tests decode fixtures; rendering checks go in `RenderCheckTests`.
 - **Known gaps** are asserted with `XCTExpectFailure("<snapshot id>: …")`. It is strict: fixing a gap makes its test fail until you delete the expectation.
-- **Tests never touch the user's state.** Under XCTest, `AppStorageLocation` switches to the suite `app.openwallpaperengine.isolated.tests`, `Open Wallpaper Engine (isolated tests)` folders and isolated Keychain services. `AppStorageIsolationTests` guards this.
+- **Tests never touch the user's state.** Under XCTest, `AppStorageLocation` switches to the suite `app.openwallpaperengine.isolated.tests`, `Open Wallpaper Engine (isolated tests)` folders, its own Metal shader cache and temporary folder, and Keychain items held in memory (`InMemoryKeychain`), so a test host never waits on a keychain prompt. `AppStorageIsolationTests` guards this.
+- **The editor package** (`Packages/OWEEditor`) has its own tests (`OWESceneEditingTests`, `OWEEditorTests`, `OWEInspectorKitTests`, `OWEModelImportTests`), run with `swift test` in the package. They cover the edit session, gizmos, the image and model importers (`WEDefaultProjectModelTests` compares compiled models with WE's default projects, with `OWE_WE_INSTALL`), image tools, shader and script snippets and localization.
 
 ## Running tests
 
@@ -38,6 +39,7 @@ Environment variables reach the test host through `xcodebuild` with the `TEST_RU
 | **Library** | A wallpaper library, found in the usual places or via `OWE_LIBRARY` (`:`-separated) | `LibrarySweepTests`, `ImageMaterialSweepTests`, `ParticleSimulationSweepTests`, `TimelineLibrarySweepTests`, `ModelLibraryRenderTests`, `BloomLibrarySweepTests`, `HDRLibrarySweepTests` | Skipped |
 | **Benchmarks** | Opt-in variables | `SceneFrameBenchmarkTests` (`OWE_SCENE_BENCH`), `SceneDetailEquivalenceTests`, `SceneSharedInstanceBenchmarkTests`, `SceneTextureLoadBenchmarkTests`, `ParticleLibraryBenchmarkTests`, `LightingFrameBenchmarkTests`, `SceneScriptLibraryCostTests`, `TimelineCostTests` | Skipped |
 | **Reference comparison** | WE captures | `WEReferenceComparisonTests` (`OWE_WE_REFERENCE`), `WEExtrasComparisonTests`, `ModelGroundTruthLibraryTests`, `ScenePuppetReferenceTests` | Skipped |
+| **Shader comparison** | `OWE_ASSETS`, a run folder | `ShaderComparisonSuiteTests` through `Scripts/shader-compare.sh`: every shader pair translated with several combo sets, and listed scenes drawn and compared with a baseline run (mean difference and SSIM) | Skipped |
 
 ### Reference comparisons
 
@@ -66,7 +68,7 @@ The default output is `~/Library/Caches/owe-we-assets` (`$OWE_WE_ASSETS_DIR`, or
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and on manual runs. **`build-and-test`** (the required check) runs everywhere (forks included) without assets: a `plan` job picks the test classes (on a PR, only those the changed files select through `.github/test-map.yml`), a `build` job builds the tests once, three `test` shards run them with `Scripts/ci-run-tests.sh`, and a `packages` job runs `swift test` on `Packages/`. **`asset-tests`** runs only on pushes to `main` and manual runs from `main` (the Steam secrets live in the `steam-ci` environment): `asset-cache` restores or refreshes the encrypted asset cache, then four shards run every class with `TEST_RUNNER_OWE_ASSETS`. `.github/workflows/nightly.yml` runs the whole suite with the assets and the slow tier (`OWE_SLOW_TESTS=1`) every night. Library-gated tests skip everywhere. The no-asset build:
+`.github/workflows/ci.yml` runs twice per change: on the pull request once it has the **ready to merge** label, and on `main` after it merges (and on manual runs). Label a PR only when it's done and up to date with `main`: the run fails straight away if the branch is behind `main`. Pushing to a labelled PR runs CI again; a PR without the label runs nothing. The CodeQL scan (`.github/workflows/codeql.yml`) follows the same rule and also runs weekly. **`build-and-test`** (the required check) runs without assets (forks included): a `plan` job picks the test classes (on a PR, only those the changed files select through `.github/test-map.yml`), a `build` job builds the tests once, three `test` shards run them with `Scripts/ci-run-tests.sh`, and a `packages` job runs `swift test` on `Packages/`. **`asset-tests`** runs only on pushes to `main` and manual runs from `main` (the Steam secrets live in the `steam-ci` environment): `asset-cache` restores or refreshes the encrypted asset cache, then four shards run every class with `TEST_RUNNER_OWE_ASSETS`. `.github/workflows/nightly.yml` runs the whole suite with the assets and the slow tier (`OWE_SLOW_TESTS=1`) every night. Library-gated tests skip everywhere. The no-asset build:
 
 | Step | Details |
 |---|---|

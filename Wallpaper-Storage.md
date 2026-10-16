@@ -14,8 +14,9 @@ Inside it:
 | Item | What it is |
 |---|---|
 | `<Workshop ID>` folders | Workshop wallpapers and their dependencies |
-| Other folders | Imported wallpapers and WE's default wallpapers |
+| Other folders | Imported wallpapers, wallpapers made with **New Wallpaper…** or **Save as New Wallpaper…**, and WE's default wallpapers |
 | `.owe-assets` (hidden) | The [Wallpaper Engine assets](Wallpaper-Engine-Assets) copy |
+| `.owe-cache` (hidden) | Optimised textures (see **Optimise textures** in [Settings › Optimizations](Settings-General#rendering)) |
 | `.owe-steamcmd` (hidden) | SteamCMD's download staging area; finished items are moved into place from here |
 | Hidden index files | Which items were downloaded only as dependencies |
 
@@ -42,7 +43,16 @@ Saved display assignments, recent wallpapers and the downloaded-items index foll
 | Settings, playlists, per-display assignments, properties | The app's preferences (bundle ID `app.openwallpaperengine`) |
 | Steam account name, Steam Web API key | The macOS Keychain |
 | Translated shader cache | `~/Library/Caches/app.openwallpaperengine/shader-variants` |
+| Other caches (loading pictures, editor previews, scene video textures, repaired videos) | `~/Library/Caches/Open Wallpaper Engine` |
 | OWE's own SteamCMD | `~/Library/Application Support/Open Wallpaper Engine/steamcmd` |
+
+## Caches and disk space
+
+The caches clean up after themselves: entries unused for 60 days are deleted a while after launch and then daily in the background. What the wallpapers on screen use is always kept, and a deleted wallpaper's repaired videos go with it.
+
+**Settings › Performance › Caches** shows the **Cache Size** (macOS's GPU shader cache for the app included) and has **Clear Caches…**, which deletes the caches now except what is in use. Wallpapers load slower once afterwards while their caches are made again, and the GPU shader cache is cleared the next time the app starts. See [Settings › Performance](Settings-Performance#caches).
+
+To free more space, **Settings › Optimizations › Converted Wallpapers** can remove the original packages of converted wallpapers (see [Importing wallpapers](Importing-Wallpapers#converted-wallpapers)).
 
 See [Privacy](Privacy) for what leaves your Mac (nothing but Steam traffic).
 

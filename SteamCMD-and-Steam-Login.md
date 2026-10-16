@@ -39,6 +39,10 @@ If you prefer to type your password only into Valve's tool, click **Prefer to si
 3. SteamCMD asks for your password and Steam Guard code there.
 4. Back in OWE, click **I've Signed In**. OWE reuses the login SteamCMD saved. If there is none, it says "SteamCMD has no saved login for this account. Finish signing in in Terminal, then try again."
 
+## Downloads keep one SteamCMD session
+
+After the first Workshop download, SteamCMD **stays running and logged in** between downloads, so queued downloads run back to back instead of starting SteamCMD and logging in again for each one. It quits after five idle minutes, when the login changes, before other SteamCMD work (such as installing the assets) and when the app quits. If it stops answering or loses its connection, the item gets one more try in a new SteamCMD. Previews and logging in still start SteamCMD on their own.
+
 ## Privacy of your login
 
 > [!IMPORTANT]

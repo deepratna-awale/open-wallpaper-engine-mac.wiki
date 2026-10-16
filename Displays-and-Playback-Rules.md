@@ -13,10 +13,11 @@ Click **Displays** in the main window's toolbar.
 - A diagram shows your displays as arranged in macOS; the main display is starred. Each shows its name and wallpaper, or **Disabled**.
 - **Click** a display to select it; **⇧-click** to select several. **All Desktops** selects every display.
 - The card for the selection shows the name, resolution, an **Enabled** switch, the wallpaper's thumbnail, title and type, and **Remove**.
-- **Set Wallpaper** in Details applies to the selected display(s).
+- **Set as Wallpaper** in Details applies to the selected display(s).
 - **Layout** picks how wallpapers cover the displays, as in Wallpaper Engine: **Wallpaper per display**, **Stretch single wallpaper** (one wallpaper spans the displays' bounding box) or **Clone single wallpaper** (every display shows the main clone display's wallpaper). The screen saver has its own layout picker.
 - **Right-click** a display to add it with the selected displays to a **Stretch Group** or **Clone Group**, **Add Split** (divide it vertically or horizontally), choose the **Main Clone Display**, **Flip Clone Display**, or **Mute** it.
-- The **Profile** menu saves the arrangement as a named profile (**Save profile…**) and imports a Wallpaper Engine profile (**Import Wallpaper Engine Profile…**).
+- Under **Wallpaper per display**, right-click a display (or a split region) that shows a wallpaper for **Copy to ›** (puts its wallpaper, with that wallpaper's properties and display options, on the display you pick) or **Swap with ›** (exchanges the two displays' wallpapers and settings). Displays in a clone or stretch group aren't offered.
+- The **Profile** menu saves the arrangement as a named profile (**Save profile…**), imports a Wallpaper Engine profile (**Import Wallpaper Engine Profile…**), and has **Hotkeys**, which lists each profile with its hotkey: choosing one assigns, changes or removes it. A deleted profile's hotkey goes with it. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts#hotkeys).
 - **Done** (Return) or Esc closes the sheet.
 
 Newly connected displays are detected and enabled automatically. Wallpapers keep playing across all Spaces (desktops).
@@ -29,6 +30,7 @@ Newly connected displays are detected and enabled automatically. Wallpapers keep
 - **Menu bar › Pause** pauses playback; **Mute** silences it. **Stop Wallpapers** (beside Pause, also in the Playback menu and as a hotkey) unloads every wallpaper to free its CPU, GPU and memory; the desktop shows your macOS desktop picture until you resume. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts).
 - A scene doesn't stop abruptly: it eases its speed down to zero, as Wallpaper Engine does, then stops drawing.
 - The playback rules below can pause **one display** while the others keep playing.
+- Wallpapers **pause while the screen is locked** or another user is switched in, and play again when you unlock or switch back, as Wallpaper Engine does. A stricter rule (such as **Stop**) still wins, and your own Pause stays.
 
 ## Playback rules
 
@@ -43,7 +45,7 @@ In **Settings › Performance › Playback**:
 | **Other Application Fullscreen** | A window covers the whole display (a native full-screen Space) | Keep Running, Mute, Pause*, Stop (free memory) |
 | **Other Application Playing Audio** | Another app is playing sound (macOS 14.2+) | Keep Running, Mute, Pause |
 | **Display asleep** | The displays sleep | Keep Running, Pause, Stop (free memory) |
-| **Laptop on battery** | The Mac runs on battery | Keep Running, Pause, Stop (free memory) |
+| **Laptop on battery** | The Mac runs on battery (listed only on Macs with a battery) | Keep Running, Pause, Stop (free memory) |
 
 \* With **more than one display**, "Pause" becomes two choices, as in Wallpaper Engine:
 
@@ -58,6 +60,7 @@ How it works in practice:
 - **Mute** and **Stop** act on the window's display too. **Stop** hides that display's wallpaper window to free memory.
 - A wallpaper on several displays keeps rendering while any of them plays; paused displays keep their last frame.
 - Web wallpapers are told they are paused and have their media suspended.
+- **On battery: use a lower quality preset**, below the rules, draws wallpapers with a lower preset and an optional frame rate cap on battery or in Low Power Mode instead of pausing them. See [Battery and power](Battery-and-Power).
 - **Application Rules › Edit** sets rules for specific apps: when a chosen app is running, focused, maximized, fullscreen or playing audio, pause, mute or stop the wallpapers, or load a wallpaper, playlist or display profile. "Playing audio" needs macOS 14.2 or later.
 
 ## Per-display properties
@@ -70,6 +73,6 @@ As in Wallpaper Engine, the same wallpaper on two displays has **independent use
 
 ## Sound with several displays
 
-Each running wallpaper plays its sound **once**. A web wallpaper plays from its "audible" display (the main display when it shows it); pages on other displays are muted. **Settings › Optimizations › Audio Output** silences all wallpapers.
+Each running wallpaper plays its sound **once**. In the Chromium web engine, a cloned or stretched web wallpaper runs once and its sound plays once. In WebKit each display loads its own page, and a web wallpaper plays from its "audible" display (the main display when it shows it); pages on other displays are muted. **Mute** on a display silences it. **Settings › Optimizations › Audio Output** silences all wallpapers.
 
 Read more (for developers): [Architecture](Architecture) ("Wallpaper instances") and [Timelines and the SceneClock](Timelines-and-the-SceneClock)

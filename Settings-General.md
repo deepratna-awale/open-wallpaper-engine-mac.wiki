@@ -1,6 +1,6 @@
 # Settings › General, Optimizations, Updates and Privacy
 
-This page covers four Settings tabs: **General** (startup, language, appearance, macOS integration, theming, the setup assistant, transitions, screenshots, hotkeys and shortcuts), **Optimizations** (converted wallpapers, displays, video, audio and rendering), **Updates** and **Privacy**.
+This page covers four Settings tabs: **General** (startup, language, appearance, macOS integration, theming, the setup assistant, transitions, screenshots, hotkeys and shortcuts), **Optimizations** (converted wallpapers, displays, video, audio, rendering and developer tools), **Updates** and **Privacy**.
 
 ## General
 
@@ -28,8 +28,11 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 | Option | Default | What it does |
 |---|---|---|
+| **Show in Dock** | Off | Keeps the icon in the Dock while no window is open. Off, it shows only while a window is open. |
+| **Show in Menu Bar** | On | Shows Open Wallpaper Engine's menu in the menu bar, with recent wallpapers, pause and the rest. With both off, the app keeps running in the background once its windows close; open it again from Applications or Spotlight to show its window. |
 | **Adjust Menu Bar Color** | On | While a video or web wallpaper plays, sets the desktop picture to a frame of it, so macOS tints the menu bar to match. Off restores your own picture. |
 | **Show Wallpaper on Lock Screen** | On | Sets each display's desktop picture to the scene wallpaper's snapshot, so the lock screen shows it. Off restores your own pictures. |
+| **Screen Saver Same as Wallpaper** | On | Each display's screen saver shows that display's own wallpaper. **Set as Screen Saver** on a wallpaper turns it off; turning it on clears that choice; turning it off sets the main display's wallpaper as the screen saver on every display. It applies at once, so Cancel doesn't undo it. See [Screen saver](Screen-Saver). |
 
 ### Theming
 
@@ -51,7 +54,7 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 ### Hotkeys and keyboard shortcuts
 
-**Hotkeys** work in every app and need no permission; each needs ⌘, ⌥ or ⌃. **Keyboard Shortcuts** lists the shortcuts of every menu, and **Playlists** lists the playlists' hotkeys. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts).
+**Hotkeys** work in every app and need no permission; each needs ⌘, ⌥ or ⌃. The **Change Wallpaper** group lists the hotkeys you assigned to wallpapers (in their context menu) and to display profiles (in the Displays sheet's Profile menu), each with a Remove button. **Keyboard Shortcuts** lists the shortcuts of every menu, and **Playlists** lists the playlists' hotkeys. See [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts#hotkeys).
 
 ## Optimizations
 
@@ -75,8 +78,9 @@ See [Importing wallpapers](Importing-Wallpapers).
 | Option | Choices | Default |
 |---|---|---|
 | **Video Framework** | Apple AVKit, Metal (effects apply to video) | Metal (AVKit on a Mac without a Metal device) |
+| **Video loading** | From disk, In memory | From disk |
 
-Metal draws video through the scene renderer so effects and music sync apply to it; it needs the Wallpaper Engine assets, and without them videos play through AVKit. **Experimental.** See [Video wallpapers](Video-Wallpapers).
+Metal draws video through the scene renderer so effects and music sync apply to it; it needs the Wallpaper Engine assets, and without them videos play through AVKit. **Experimental.** **In memory** reads a video file once and plays it from memory, so the disk isn't read on every loop, for about the file's size in memory. See [Video wallpapers](Video-Wallpapers#video-loading).
 
 ### Audio
 
@@ -84,8 +88,13 @@ Metal draws video through the scene renderer so effects and music sync apply to 
 |---|---|---|
 | **Audio Output** | On | Off silences every wallpaper |
 | **Reload when changing output device** | On | Reloads the wallpapers and their audio when you switch the sound output |
+| **Audio recording device** | Default (system audio) | Where audio-reactive wallpapers (scenes, SceneScript and web wallpapers) hear sound from. A microphone or a loopback device such as BlackHole records that input instead. Choosing a device asks for the **Microphone** permission; until it is granted, or while the device is disconnected, the system audio is recorded. |
+| **Recording volume** | 50 | How strongly audio-reactive wallpapers react, 0 to 200: 100 doubles it, 0 silences it |
 | **Recording threshold** | 0 | Audio-reactive wallpapers react only to sound at least this loud. 0 reacts to everything, 10 needs about −40 dB. |
 | **Media integration support** | On | Lets wallpapers read the title, artist and album cover of the music playing now (Now Playing) |
+| Media blocklist | Empty | Names the app of the current media session with **Block**, and lists blocked apps with **Unblock**. Wallpapers don't see what a blocked app plays: to them nothing is playing until another app plays. Needs Media integration support on. |
+
+A new recording device or recording volume applies without reloading the wallpapers.
 
 ### Rendering
 
@@ -98,6 +107,15 @@ Metal draws video through the scene renderer so effects and music sync apply to 
 | **Process Priority** | Normal | **Below Normal** runs OWE at a lower CPU priority so other apps go first |
 | **Pause when VRAM is exhausted** | Off | Pauses every wallpaper while the GPU runs out of video memory, and resumes them when memory frees up |
 | **Restart after crashing** | Off | Opens OWE again if it crashes, at most 3 times in 5 minutes. The wallpaper that was showing stays off until you retry it. |
+
+### Developer Tools
+
+| Option | Default | What it does |
+|---|---|---|
+| **Web wallpaper devtools** | Off | Lets Safari's Web Inspector attach to WebKit pages and opens Chromium's DevTools on this Mac only (127.0.0.1, port 9222). Web wallpapers in Chromium reload when you switch it. It lasts only until the app quits and is never saved. |
+| **Open Devtools** | – | Opens the page list for Chromium wallpapers, or explains how to find the page in Safari's Develop menu for WebKit ones. Says "No web wallpaper active." without one. |
+
+See [Web wallpaper devtools](Web-Wallpaper-Devtools).
 
 ## Updates
 

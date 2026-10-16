@@ -9,6 +9,14 @@ How Open Wallpaper Engine hears your Mac's sound and turns it into Wallpaper Eng
 - `CaptureRestartScheduler` restarts the stream after it stops (sleep/wake, errors), so audio reactivity survives sleep.
 - `AudioLevelTap` taps individual players (per-item levels).
 
+### Recording device
+
+WE's **Audio recording device** (Settings › Optimizations › Audio, `audioinputdevice`): audio-reactive wallpapers can hear a microphone or a loopback driver such as BlackHole instead of the system output (**Default (system audio)**). `InputDeviceAudioCapture` reads the chosen device through an IO block on it (`AudioInputDevices` lists them), which needs the Microphone permission (the `device.audio-input` entitlement). While the permission is missing or the device is disconnected, the system output is recorded; a device that reconnects is recorded again.
+
+WE's **Recording volume** (`audioinputvolume`, 0 to 200, default 50) scales the spectrum (100 doubles it), and **Recording threshold** (`audioinputthreshold`, 0 to 10, default 0, off) makes quieter audio read as silence. Both are applied in the spectrum analyser (`AudioSpectrumBlockTransform`), so scenes, SceneScript and web listeners follow them live, without reloading.
+
+**Reload when changing output device** (`OutputDeviceChangeMonitor`) reloads the running wallpapers when the default output changes; capture follows the device either way.
+
 ## The spectrum
 
 WE's spectrum is computed the way WE computes it, in **stereo**:
@@ -40,7 +48,8 @@ Mute, pause and resume fade over about 0.75 s, as in WE. When a wallpaper starts
 ## Now Playing
 
 - `NowPlayingBackend` picks the source. On **macOS 15.4+**, MediaRemote answers only entitled processes, so `nowPlayingAdapter.pl` streams the session from `/usr/bin/perl` through Apple's PerlObjCBridge (nothing compiled or installed; the script is a resource, not an executable). Before 15.4, MediaRemote is used directly.
-- `MediaSessionSource` feeds SceneScript's media callbacks and web wallpapers' media listeners (`WebWallpaperMediaBridge`), including the thumbnail's colours (`ArtworkPalette`).
+- `MacMediaSessionSource` (one per process) feeds scenes, SceneScript's media callbacks and web wallpapers' media listeners (`WebWallpaperMediaBridge`), including the thumbnail's colours (`ArtworkPalette`).
+- WE's **media blocklist** (`mediablocklist`, Settings › Optimizations › Audio): a session of a blocked app (by bundle id) reaches wallpapers as nothing playing.
 - Gated by **Media integration support** (WE's `mediaintegration`).
 
 ## Tests

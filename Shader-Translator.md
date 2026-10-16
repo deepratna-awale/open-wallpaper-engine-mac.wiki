@@ -1,6 +1,6 @@
 # Shader translator
 
-Wallpaper Engine ships its effects and materials as GLSL written in its own dialect. Open Wallpaper Engine translates them to Metal in a **compile helper process**: GLSL → SPIR-V (glslang) → MSL (SPIRV-Cross), then compiles the MSL with Metal. This page covers the pipeline, variants and combos, the caches, and when to bump `ShaderVariantTranslator.revision`.
+Wallpaper Engine ships its effects and materials as GLSL written in its own dialect, which it compiles as HLSL. Open Wallpaper Engine translates them to Metal in a **compile helper process**: every shader (effects, image and model materials, puppets, particles) takes one path, `ShaderVariantTranslator.variant`: the HLSL front end, then GLSL → SPIR-V (glslang) → MSL (SPIRV-Cross), then Metal compiles the MSL. This page covers the pipeline, variants and combos, the caches, and when to bump `ShaderVariantTranslator.revision`.
 
 ## The toolchain
 
@@ -15,14 +15,14 @@ Wallpaper Engine ships its effects and materials as GLSL written in its own dial
 | Step | Component | What happens |
 |---|---|---|
 | 1. Find the source | `ShaderSource` | Roots are searched in order, so a wallpaper's own copy of a shader wins over the WE assets. Includes are inlined; `// [COMBO] {…}` declarations and uniform annotations (`// {"material":…}`) are parsed. |
-| 2. HLSL front end | `ShaderPrelude`, `HLSLFrontEnd`, `HLSLConversionPass` | WE writes GLSL syntax with HLSL's intrinsics (`mul`, `frac`, `saturate`, `float3`, `CAST3`…) and compiles it as HLSL. The names are mapped with preprocessor macros and helper functions. After preprocessing, one typed pass applies HLSL's rules where GLSL has none: assignments, returns and arguments convert to their target (a scalar spreads, a wider vector is cut down), operands of different sizes use the narrower, numbers count as true when not zero, `%` on floats, float array indices, `mul` (a vector times a vector is a dot product) and component-wise vector comparisons. |
-| 3. Engine-generated code | `LightingV1Require`, `SceneEngineCombos` | `#require LightingV1` is generated per combo set, as WE generates it; the engine sets `LIGHTS_*`, shadow, cookie, fog, `HDR` and similar combos from the scene and the user's settings. |
-| 4. Geometry stages | `GeometryShaderEmulation`, `ParticleQuadExpansion` | Metal has no geometry shaders: WE's `.geom` stages are folded into the vertex stage and drawn instanced (particles, ropes). |
-| 5. Pair rewrite | `ShaderPairRewriter` | Gives the pair a fixed interface: loose uniforms stay as WE declares them, and glslang's relaxed Vulkan rules gather both stages' into one std140 block `WEUniforms` at buffer 0 when the pair is compiled together; `g_TextureN` at texture/sampler N, varyings matched by name, fixed vertex attribute locations. |
-| 6. Translate | `InProcessShaderCompiler` | Both stages together: glslang → SPIR-V → SPIRV-Cross → MSL, with reflection (attributes, uniform offsets, textures). Names Metal reserves (`or`, `new`, a shader's own `log10`…) are renamed in the compiled shader, not in its text. |
+| 2. HLSL front end | `ShaderPrelude`, `GLSLReservedWords`, `HLSLFrontEnd` (`Scene/Shaders/FrontEnd`) | WE writes GLSL syntax with HLSL's intrinsics (`mul`, `frac`, `saturate`, `float3`, `CAST3`…) and compiles it as HLSL (FXC). The prelude maps the names with preprocessor macros and helpers (including WE's `DECLARE_SAMPLER2D_PARAMETER` and `MAKE_SAMPLER2D_ARGUMENT`), and spells GLSL reserved words a shader uses as names (`common`, `input`, `sample`…) `we_<word>` for glslang's scanner. glslang preprocesses each stage. |
+| 3. Typed passes, on tokens | `GLSLTokenizer`, `HLSLConversionPass`, `HLSLLinkage` | On the preprocessed text, by tokens, never by regular expressions on lines. `HLSLConversionPass` applies HLSL's rules where GLSL has none: assignments, returns and arguments convert to their target (a scalar spreads, a wider vector is cut down), operands of different sizes use the narrower, numbers count as true when not zero, `%` on floats, float array indices, `mul` (a vector times a vector is a dot product) and component-wise vector comparisons. `HLSLLinkage` then gives the pair its interface: varyings located by name in both stages, written inputs and attributes copied into globals, resized and missing varyings, fixed attribute locations, `g_TextureN` at texture/sampler N, and the fragment stage's copies of stage-local uniforms. |
+| 4. Engine-generated code | `LightingV1Require`, `SceneEngineCombos` | `#require LightingV1` is generated per combo set, as WE generates it; the engine sets `LIGHTS_*`, shadow, cookie, fog, `HDR` and similar combos from the scene and the user's settings. |
+| 5. Geometry stages | `GeometryShaderEmulation`, `ParticleQuadExpansion` | Metal has no geometry shaders: WE's `.geom` stages are folded into the vertex stage and drawn instanced (particles, ropes). |
+| 6. Translate | `InProcessShaderCompiler` | Both stages together: glslang links them under its relaxed Vulkan rules, which gather the loose uniforms into one std140 block `WEUniforms` at buffer 0, then SPIR-V → SPIRV-Cross → MSL, with reflection (attributes, uniform offsets, textures). In the SPIR-V the reserved words get WE's names back (`restoreReservedNames`), so the reflection carries WE's names without a lookup table. Names MSL can't take (`half`, `this`, a shader's own `log10`…) are renamed for the MSL only. |
 | 7. Build pipelines | Renderer, `EffectPipelineArchive` | MSL compiled by Metal; pipeline states recorded into a binary archive |
 
-`ShaderPattern` precompiles every regular expression the text passes use, since compiling them per call dominated translation time.
+The old text pass that paired the stages by matching lines (`ShaderPairRewriter`) is gone: its rules live in the front end and work on tokens, for every kind of shader.
 
 ## Variants and combos
 
@@ -30,6 +30,7 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 
 - Variants are compiled **lazily**, the first time a scene needs one. Scenes use a few hundred of the hundreds of thousands possible.
 - Combos come from the material, the effect's pass, user properties and the engine (`SceneEngineCombos`); defaults come from the shader's own declarations.
+- As in WE, a sampler's combo (such as `NORMALMAP`) stays undefined while no texture is bound, and `TEX<n>FORMAT` is set for every texture a `formatcombo` sampler gets, its default included.
 - A variant is keyed only on the combos its shaders actually name, so unrelated combos don't multiply the cache.
 
 ## Caches
@@ -43,6 +44,7 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 - A **generation** directory holds everything one revision and compiler can produce. A change starts a new directory; other generations unused for a while are deleted (`pruneStaleGenerations`), so two builds used side by side each keep theirs.
 - The **binary archive** lets a later launch skip the GPU backend compile of every pipeline it has seen. A file Metal refuses is replaced; writes go to a staging file renamed into place; every write serializes a fresh archive; writes are debounced to the end of a compile burst; a failed write isn't retried in the same session (a Metal bug makes retries crash).
 - **Settings › Diagnostics** shows the compiler's versions and the number of translated variants.
+- **macOS's GPU shader cache** for the app (`Core/Caches/MetalShaderCache`) is cleared at launch when the translator or archive revision changed or its usage database is full, but only while no other copy of the app uses it. An isolated copy keeps its own.
 
 ## Crash and hang protection
 
@@ -54,9 +56,17 @@ A WE shader is a family: each `[COMBO]` is a preprocessor switch (`MASK`, `BLEND
 ## `ShaderVariantTranslator.revision`
 
 > [!IMPORTANT]
-> **Bump `ShaderVariantTranslator.revision`** (in `Scene/Shaders/ShaderVariant.swift`) whenever translated output for the same input can change: prelude, rewriter, conversions, generated code. `ShaderVariantCacheTests` fails when the output changes without a bump. Bump `EffectPipelineArchive.revision` when what goes into the archive changes (e.g. descriptor fields).
+> **Bump `ShaderVariantTranslator.revision`** (in `Scene/Shaders/ShaderVariant.swift`) whenever translated output for the same input can change: prelude, front end, conversions, linkage, generated code. `ShaderVariantCacheTests` fails when the output changes without a bump. Bump `EffectPipelineArchive.revision` when what goes into the archive changes (e.g. descriptor fields).
 
 This is the project's rule 6, "Caches are versioned": see [Contributing](Contributing).
+
+## The Shader Editor
+
+The Wallpaper Editor's [Shader Editor](Shader-Editor) checks an edited pair with the same translator (`EditorShaderChecker`: `ShaderVariantTranslator.variant`, then on failure the steps one by one to find the failing step's text). Each error's line is mapped back to the edited file through the prelude, the inlined includes and the front end's edits (`ShaderLineMap`).
+
+## Comparing two translator builds
+
+`Scripts/shader-compare.sh <run> [--baseline <run>]` runs `ShaderComparisonSuiteTests` with `OWE_ASSETS`: it translates every shader pair it can reach (and a library's, with `--library`) with several combo sets, records ok or failed and a hash of each output, and draws a list of scenes (`--scenes`), comparing the frames with a baseline run by mean difference and SSIM, never byte equality. See [Environment variables](Environment-Variables).
 
 ## HLSL and limits
 

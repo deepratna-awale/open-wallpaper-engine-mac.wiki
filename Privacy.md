@@ -25,7 +25,7 @@ Everything OWE saves: your settings, library, caches and SteamCMD's login.
 | **Hugging Face** | Only when you install or update the **Depth Map Generation** plugin | Downloading Apple's Core ML depth model |
 | The address you give | When you use **Add Video/Image URL…** | Downloading that file |
 
-Update checks can be turned off in [Settings › Updates](Settings-General#updates); builds from source never check. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's. **Send Android Exports over Wi-Fi** and the **MCP Server** plugin work only on your local network or your own Mac.
+Update checks can be turned off in [Settings › Updates](Settings-General#updates); builds from source never check. Web wallpapers are web pages and **may load their own online content**; that traffic is the wallpaper's, not OWE's. **Send Android Exports over Wi-Fi** works only on your local network; the **MCP Server** plugin, the [command line](Command-Line) and [web wallpaper devtools](Web-Wallpaper-Devtools) (127.0.0.1, port 9222, off by default and only until the app quits) work only on your own Mac.
 
 ## Your Steam login
 
@@ -38,7 +38,11 @@ Update checks can be turned off in [Settings › Updates](Settings-General#updat
 ## Permissions
 
 - **System Audio Recording** (Screen & System Audio Recording before macOS 14.2) is used only to capture system **audio** for audio-reactive wallpapers. OWE asks for it only when you click Grant Access.
+- **Microphone** is asked for only when you choose an **Audio recording device** (a microphone or loopback device) in Settings › Optimizations › Audio. The sound is used only to drive audio-reactive wallpapers on your Mac.
+- **Media blocklist**: apps you block there are hidden from wallpapers' Now Playing.
 - **Now Playing** reads the current track locally from macOS, only while **Media integration support** is on.
-- File access: OWE reads the folders you choose to import or store wallpapers in.
+- File access: OWE reads the folders you choose to import or store wallpapers in. A web wallpaper can read only its own folder, the file you choose for a file property and the matching files of a folder you choose for a folder property.
+- **User shortcuts** open only what you assign yourself; a wallpaper's author, its presets and Share JSON can't bind one, and a binding copied from another Mac stays blocked. A **Run Command** shortcut runs in zsh with your login environment, so assign only commands you trust.
+- **Login Items**: release builds register a small background item while the Screen Saver plugin is on, so the screen saver can start the app in the background when it runs. You can turn it off in System Settings › General › Login Items. See [Screen saver](Screen-Saver).
 
 Read more (for developers): [Workshop and Steam integration](Workshop-and-Steam-Integration)

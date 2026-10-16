@@ -6,16 +6,17 @@ Every `OWE_*` environment variable in the code. The app reads a few (three for s
 
 | Variable | Read by | Effect |
 |---|---|---|
-| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults, folders and keychain services (same as `-OWEIsolatedState <tag>`). See [Building and running](Building-and-Running). |
+| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults and folders (same as `-OWEIsolatedState <tag>`). The Steam Web API key and the steamcmd account name are kept in memory, never in the keychain, and the Metal shader cache and temporary folder are kept apart from the app's. The command line (`--control`) of a copy with a tag reaches only that copy. See [Building and running](Building-and-Running). |
 | `OWE_ASSETS=<folder>` | `WallpaperEngineAssets` | Under XCTest, the **only** source of WE assets (an assets folder or a WE install). A developer's own install or cache never leaks into tests. |
 | `OWE_STEAMCMD_SEARCH_ROOT=<folder>` | `SteamCmdLocator` | Redirects every SteamCMD search location except the user's path and the app's own copy, so a development copy behaves as if no SteamCMD were installed |
 | `OWE_ALLOW_DESKTOP_PICTURE=1` | `DesktopSnapshotCache` | Lets an isolated copy change the system desktop picture anyway (a test of that path) |
 | `OWE_CEF_NO_SANDBOX=1` | `ChromiumBrowserHost` | Debug builds only: starts the Chromium helper without its sandbox, to tell a sandbox problem from anything else |
 | `OWE_IDLE_SKIP=0`, `OWE_COMPOSITE_SKIP=0`, `OWE_NATIVE_DETAIL=0` | `SceneMetalRenderer` | For comparisons: draw every frame, always run the composite, draw every layer in the scene pass |
 | `OWE_BLUR_DIVISOR=<1, 2, 4>` | `SceneMetalRenderer` | For comparisons: overrides the blur-like buffer divisor of the quality setting |
+| `OWE_SPIKE_DIR`, `OWE_SPIKE_WARM` | `ScreenSaverLiveSpikeCommand` | Debug builds only, with `--saver-spike`: where the live screen saver's frame manifest goes, and how many seconds a wallpaper is drawn before it is measured (default 5) |
 
 > [!NOTE]
-> `OWE_SHADER_STAGE_VERTEX` and `OWE_SHADER_STAGE_FRAGMENT` appear in `InProcessShaderCompiler.swift` but are C constants of the shader toolchain's interface, not environment variables.
+> `OWE_SHADER_STAGE_VERTEX` and `OWE_SHADER_STAGE_FRAGMENT` appear in `InProcessShaderCompiler.swift` but are C constants of the shader toolchain's interface, not environment variables. `{{OWE_NONCE}}` is a placeholder in the Android Wi-Fi page's HTML.
 
 ## Test inputs
 
@@ -38,6 +39,7 @@ Every `OWE_*` environment variable in the code. The app reads a few (three for s
 | `OWE_RECORD_SHADER_HASH` | `ShaderRevisionGuardTests` | `1` records the translated-shader hash after a revision bump |
 | `OWE_PROPERTY_SWEEP`, `…_ITEMS`, `…_REPORT`, `…_RESUME` | `UserPropertySweepTests` | `1` sweeps the library's user properties; a subset; report folder; resume |
 | `OWE_BLUR_LIBRARY` | `EffectResolutionPolicyTests` | Library folders (or `all`) to compare blur resolutions on |
+| `OWE_SHADER_COMPARE_OUT`, `…_LIBRARY`, `…_SCENES`, `…_BASELINE`, `…_TIME`, `…_LOCAL_TIME` | `ShaderComparisonSuiteTests` (`Scripts/shader-compare.sh`) | The run folder (the suite runs only with it); a library whose shaders are translated too; a file listing scenes to draw; an earlier run to compare frames with; the scene time (default 2 s) and local time of day (default 12:00) |
 
 ## Galleries and picture output
 
@@ -81,6 +83,8 @@ Every `OWE_*` environment variable in the code. The app reads a few (three for s
 | `OWE_CI_STEAM_USER`, `OWE_CI_STEAM_PASSWORD`, `OWE_CI_STEAM_SHARED_SECRET` | `Scripts/fetch-we-assets.sh`, `Scripts/steam_totp.py`, workflows | The CI Steam account |
 | `OWE_ASSET_CACHE_KEY` | `.github/actions/we-assets` | Key of the encrypted asset cache |
 | `OWE_VERSION_LABEL` | Build setting (`OpenWallpaperEngine-Info.plist`) | The version label shown in the app; defaults to `$(MARKETING_VERSION)` |
+| `OWE_EMBED_SCREEN_SAVER_EXTENSION` | Build setting (the app target's "Embed Screen Saver Extension and Broker" phase) | `YES` in Release: embeds the screen saver extension, its broker and the broker's launch agent. Debug builds carry neither. |
+| `OWE_SAVER_LAB`, `OWE_SAVER_CONDITIONS`, `OWE_SAVER_PRINCIPAL_CLASS`, `OWE_SAVER_DISPLAY_NAME` | Build settings of the screen savers, `Scripts/build-saver-lab.sh` | The lab build's compilation condition, its principal class and the extension's display name, so the lab saver sits beside the installed one |
 
 See [Testing](Testing) for how these fit together.
 

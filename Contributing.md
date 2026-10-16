@@ -17,6 +17,7 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 | A SceneScript API member | `Scene/Scripting/` (JS in a bundled `.js` resource, not a Swift string) |
 | A settings control or Scene Edit / Export UI | `Settings/` or `Scene/UI/`; the view model next to its view |
 | Anything used by several features (logging, settings, asset paths) | `Core/` |
+| Wallpaper Editor views and edit logic | `Packages/OWEEditor` (`OWESceneEditing` for the Foundation-only edit model, `OWEEditor` for views, with its own string catalogs); the app's side (window, draft, services) in `Editor/`. The package depends on nothing in the app. |
 
 **One type per file** unless the types are tiny and private. A file over about 600 lines, or a function over about 80, needs a reason; split along a real seam.
 
@@ -30,7 +31,7 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 6. **Caches are versioned.** Keyed on inputs *and* a revision constant bumped when the producing code changes: `ShaderVariantTranslator.revision` (`ShaderVariantCacheTests` enforces it).
 7. **Concurrency.** UI types are `@MainActor`. Shared mutable state has an owner (an actor, or one documented lock). No `nonisolated(unsafe)` without a comment saying why it's safe.
 8. **Keep dead code out.** Delete it; don't comment it out or keep an unused alternate path.
-9. **UI text goes through `Localizable.xcstrings`**, translated into all 15 languages with the glossary's terms. See [UI, localization and settings storage](UI-Localization-and-Settings-Storage).
+9. **UI text goes through `Localizable.xcstrings`** (the Wallpaper Editor's package has its own catalogs), translated into all 15 languages besides English with the glossary's terms. See [UI, localization and settings storage](UI-Localization-and-Settings-Storage).
 
 ## Tests
 
@@ -38,6 +39,8 @@ See [Building and running](Building-and-Running): Xcode 26.3+, scheme **OpenWall
 - Tests never touch the user's state or assets (`OWE_ASSETS` only).
 - **Launch dev copies isolated** with `OWE_ISOLATED_STATE`.
 - **Before merging**, a PR passes `Scripts/ci-local.sh` (the local gate), run with `OWE_ASSETS` and `OWE_SLOW_TESTS=1`.
+- **CI runs on a PR only with the *ready to merge* label**, and only when the branch is up to date with `main` (it fails straight away when behind). Label it when it is done; pushing to a labelled PR runs CI again. CodeQL follows the same rule.
+- The editor package's tests run with `swift test` in `Packages/OWEEditor`.
 
 Details: [Testing](Testing).
 

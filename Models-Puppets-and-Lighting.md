@@ -8,10 +8,14 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 |---|---|
 | `.mdl` parsing | Meshes (`MDLV`), skeletons (`MDLS`), animations (`MDLA`), morph data (`MDMP`) and the other chunks, across the versions in use (`Scene/Format/Model`, `MDLParseTests`) |
 | Model objects | Every model object draws at its place in the object loop, culled by its bounding sphere (`SceneModelBuilder`, `SceneModelRenderer`); script clones draw too |
-| Materials | WE's model shaders (`generic4` and others) through the translator, with engine combos and pass state (`ModelMaterialPlan`) |
+| Materials | WE's model shaders (`generic4` and others) through the translator, with engine combos and pass state (`ModelMaterialPlan`). A material with several passes draws each one in order, over what the one before drew, with that pass's own shader, textures, constants, blending, depth and cull state; a later pass that can't be made is logged and left out. A mesh lacking data its shader reads is skipped only when the wallpaper ships that shader itself, as WE skips it. |
+| Fur | `fur4` (and any model shader with an `INSTANCECOUNT` combo) draws every shell: one instanced draw of *Fur quality* instances (5, 9, 13 or 21), each pushed further out along the normals, as `fur4.vert` reads `gl_InstanceID` |
 | Skinning, animation layers, root motion | Models posed while visible, `g_Bones` at WE's rounded `BONECOUNT`, the script layer API, root motion (`SceneRootMotion`) |
 | Morph targets | Morph textures, up to 11 active targets, MDLA morph tracks, `setBlendShapeWeight` (`SceneMorphTargets`) |
 | Attachments | On models and puppets, through their hierarchies |
+| Cursor events and hit boxes | `cursorEnter`, `cursorLeave`, `cursorMove`, `cursorDown`, `cursorUp` and `cursorClick` fire on a model layer's scripts, hit tested as `wallpaper64.exe` does: against the model's box through its world matrix (WE places it from 0 to the model's size from its origin), nearest object first. In perspective scenes the cursor is a ray from the camera's eye, so 3D-placed images and text are hit where they are drawn. A rig with per-bone hit boxes names the bone in `CursorEvent.hitBox` on clicks, releases and drags (not hover). `solid` and `disablepropagation` apply to models as to images. |
+| Scripted moves | An animation layer's own timelines (its `blend` or `rate` keyed to a named timeline) run with the wallpaper's other timelines, and their events reach the object's scripts |
+| Perspective in 2D | A model or layer whose `perspective` is on (authored or by script) draws through WE's temporary perspective camera in a 2D scene |
 
 ### Perspective scenes
 
@@ -24,9 +28,17 @@ The 3D side of the scene engine: `.mdl` models, perspective cameras and depth, p
 ## Puppet warp
 
 - Puppet rigs from `.mdl`: the mesh draws the layer's image through WE's combos, posed by its animation layers every visible frame (`ScenePuppet`, `ScenePuppetAnimator`).
-- **Bone physics**: spring and rigid bones, gravity, limits and impulses, checked frame by frame against a WE capture of an editor-made rope.
+- Triangles are wound the way WE's editor winds them facing the viewer, so a puppet whose material culls back faces shows; a mirrored puppet is still culled, as in WE.
+- A bone's keyed Opacity fades its part, and a keyed Depth offset moves a part in front of or behind the others while the clip plays. A clip's Frame offset starts that many frames in.
+- Puppets are hit by the cursor through their image's rectangle, as WE tests them; a rig's per-bone hit boxes name the topmost limb in `CursorEvent.hitBox`.
+- Particles collide with a puppet's bones (see [Particles](Particles)).
+- **Bone physics**: spring and rigid bones, gravity, limits and impulses, checked frame by frame against a WE capture of an editor-made rope. The scene's gravity and wind (`general` Physics options, WE's simplex-noise wind) are decoded; in WE only Puppet Warp's rope simulation uses them (bone springs and models keep their own gravity), so nothing draws differently yet.
 - Attachments: a layer attached to a rig bone draws from it.
 - The script API: animation layers, bones, attachments.
+
+## Importing models
+
+The Wallpaper Editor compiles FBX and OBJ files into `.mdl` as WE's resource compiler does (`OWEModelImport`, `ModelCompiler`, read with ufbx in `Vendor/ufbx`); `WEDefaultProjectModelTests` compares the output with WE's default projects' models (27 of 34 meshes match). User guide: [Model import](Model-Import); details: [`docs/model-import.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/model-import.md).
 
 ## Lighting
 

@@ -7,21 +7,22 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 | Channel | Used for | Components |
 |---|---|---|
 | **Steam Web API** (HTTPS) | Browse/search (`IPublishedFileService/QueryFiles`, needs a key), item details (`ISteamRemoteStorage/GetPublishedFileDetails`), author profiles (`GetPlayerSummaries` with a key, else the public profile XML) | `WorkshopAPIService`, `SteamProfileXMLParser` |
-| **SteamCMD** (subprocess) | Login, Workshop downloads (`workshop_download_item 431960 <id>`), the WE assets (`app_update 431960`) | `SteamCmdService`, `SteamCmdRunner`, `SteamCmdScript` |
+| **SteamCMD** (subprocess) | Login, Workshop downloads (`workshop_download_item 431960 <id>`), the WE assets (`app_update 431960`) | `SteamCmdService`, `SteamCmdSession`, `SteamCmdRunner`, `SteamCmdScript` |
 
 ## Credentials (`Core/Keychain`, `SteamCredentials`)
 
-- The **Web API key** and the SteamCMD **account name** live in the Keychain (isolated services in dev/test copies).
+- The **Web API key** and the SteamCMD **account name** live in the Keychain. An isolated copy (the test host, `OWE_ISOLATED_STATE`) keeps them in memory (`InMemoryKeychain`) and never calls the keychain, so it can't block on a keychain prompt.
 - The key is checked with Steam before saving and sent in the **`x-webapi-key` header**, never in a URL.
 - The **password and Steam Guard code** are piped to SteamCMD on **stdin** and never stored or logged. SteamCMD keeps its own login token.
 - **Terminal login** (`SteamTerminalLoginView`, `SteamCmdTerminalLogin`) writes a command file that opens in Terminal; "I've Signed In" then logs in with the cached session.
 
 ## Running SteamCMD
 
-- `SteamCmdRunner` runs `steamcmd` with a script on stdin (stdin closed, so it reads EOF after `quit`), streams output on a background queue, supports cancellation and timeouts.
+- **Downloads share one session** (`SteamCmdSession`): one steamcmd kept running and logged in between Workshop downloads, so only the first of a run pays for starting steamcmd and logging in, and queued downloads run back to back. Commands go to its stdin one at a time, each ending when steamcmd prints its `Steam>` prompt again. It quits after five idle minutes, when the login changes, before other SteamCMD work and when the app quits. If it dies, loses its connection or stops answering, the item it was on gets one more try in a new steamcmd. With three small items that was about 13 s before and 6 s after.
+- Previews, logging in and the assets still start steamcmd on their own: `SteamCmdRunner` runs `steamcmd` with a script on stdin (stdin closed, so it reads EOF after `quit`), streams output on a background queue, supports cancellation and timeouts.
 - `SteamCmdRunning` is a protocol, so tests use a fake.
 - Output is parsed for status and progress (authenticating, downloading %, validating, copying).
-- Downloads are queued, retryable, and shown in the Downloads tab (`DownloadsView`).
+- Downloads are queued, retryable, and shown in the Downloads tab (`DownloadsView`), grouped into In Progress, Queued, Failed and Completed, with steamcmd's percentage, speed and time left where it reports them, and steamcmd's message on a failed row.
 
 ## Filters and search (`WorkshopFilter`)
 
@@ -29,7 +30,10 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 - Rating, Type and Resolution are exclusive categories, so the unchecked tags become `excludedtags`, as WE's own browser sends them.
 - QueryFiles doesn't AND several `requiredtags` reliably, so at most one tag is required with `match_all_tags=true`; further AND-ed tags are checked on the results. OR-ed genres go as `requiredtags` with `match_all_tags=false`.
 - Results checked locally are paged by `WorkshopViewModel`, which counts pages over what passes. Only the newest search shows its results.
-- Sort orders map to Steam's query types: Trending, Most Recent, Most Popular (vote), Most Subscribed; text search uses the text-search ranking.
+- **Sorts** are WE's own list, in WE's order (`WorkshopSortOrder`): Top Rated (RankedByVote), Most Popular (Year), (Month), (Week) and (Today) (RankedByTrend with `days` 365, 30, 7 and 1), Most Recent, Most Up Votes and Most Subscriptions. The tab starts on Most Popular (Year), as WE does. Text search uses the text-search ranking. WE's account lists (My Favorites, Friends' Favorites…) need the Steam client and aren't offered.
+- **Exact phrase** (`WorkshopSearchText`): once the search has two words, WE's checkbox sends it quoted; a search the user quotes is sent as typed.
+- **Hide Anime** (the filter sidebar's Filter Settings, saved, kept by Reset Filters) leaves out the Anime, MMD, Girls, Guys and Music genres unless one is ticked (`WorkshopTags.hiddenByHideAnime`).
+- **Installed sorts** (the library, not Steam) add WE's Favorite and Last Updated: the most recently updated Workshop items first, by Steam's `time_updated` when the app has read it, else by when the item's folder last changed.
 
 ## Installing items (`WorkshopItemInstaller`)
 

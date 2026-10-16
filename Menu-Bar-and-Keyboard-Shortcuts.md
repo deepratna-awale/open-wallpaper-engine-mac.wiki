@@ -1,10 +1,10 @@
 # Menu bar and keyboard shortcuts
 
-Open Wallpaper Engine lives in the menu bar, so you can pause, mute or switch wallpapers without opening its window. This page lists the menu bar menu, the app menus and every keyboard shortcut.
+Open Wallpaper Engine lives in the menu bar, so you can pause, mute or switch wallpapers without opening its window. This page lists the menu bar menu, the app menus, hotkeys and every keyboard shortcut. Scripts can control the app too; see [Command line](Command-Line).
 
 ## The menu bar menu
 
-Click the OWE icon in the menu bar. The icon follows the menu bar's appearance (light or dark).
+Click the OWE icon in the menu bar. The icon follows the menu bar's appearance (light or dark). **Settings › General › macOS › Show in Menu Bar** (on by default) hides or shows it, and **Show in Dock** (off by default) keeps the Dock icon while no window is open. With both off, the app keeps running in the background once its windows close; open it again from Applications or Spotlight.
 
 ![The menu bar menu](images/menubar-menu.jpg)
 
@@ -62,15 +62,25 @@ You can change these in System Settings › Keyboard › Keyboard Shortcuts › 
 
 ## Hotkeys
 
-**Settings › General › Hotkeys** sets system-wide hotkeys that work in every app and need no permission (each needs ⌘, ⌥ or ⌃): pause, stop, mute, next and previous wallpaper, screenshot, start the screen saver, and opening the main window, Settings or the editor, among others. Each playlist can have its own hotkey, set in the playlist's header on the Playlists tab.
+**Settings › General › Hotkeys** sets system-wide hotkeys that work in every app and need no permission (each needs ⌘, ⌥ or ⌃): pause, stop, mute, next and previous wallpaper, screenshot, start the screen saver, and opening the main window, Settings or the editor, among others. As in Wallpaper Engine, you can also give a hotkey to:
+
+| What | Where | What the hotkey does |
+|---|---|---|
+| A playlist | The shortcut field in the playlist's header on the Playlists tab | Starts the playlist |
+| A wallpaper | Its context menu in Installed › **Assign Hotkey…** (then **Change Hotkey…** or **Remove Hotkey**) | Sets that wallpaper on the display that was selected when you assigned it, found again by the display's identity after it reconnects |
+| A display profile | The Displays sheet's **Profile › Hotkeys** | Loads the profile |
+
+The wallpaper and profile hotkeys are listed in Settings › General › Hotkeys under **Change Wallpaper**, each with a Remove button. A shortcut that a playlist, another hotkey, a wallpaper or profile, a menu command, macOS or another app already uses asks first and names it (**Use Anyway**, **Choose Another**). A wallpaper that runs code still asks for trust the first time.
 
 ## Other keys
 
 | Where | Key | Action |
 |---|---|---|
 | Installed and Workshop grids | ⌘-click / ⌃-click | Add to or remove from the selection |
-| | ⇧-click | Select a range |
+| | ⇧-click | Select a range (Discover too, within a row or list) |
+| | ⌘A | Select All: in Installed, every wallpaper the folder shown lists; in Workshop, the page shown; in Discover, the list opened with See More, or every row |
 | | Double-click | Open the preview window |
+| Installed folders | ⌘[ | Back up one folder |
 | Scene Edit / Export | ⌘K | Focus the search field |
 | | Arrow keys | Move the selected object 10 px (⇧ 50 px, ⌃ 1 px) |
 | Sheets (Display Settings, Create Playlist, Add URL) | Return / Esc | Confirm / cancel |

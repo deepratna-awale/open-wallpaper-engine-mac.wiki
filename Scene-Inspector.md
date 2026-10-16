@@ -11,7 +11,7 @@ The **Mode** tabs in the toolbar switch what you edit. A scene shows all four. A
 | Mode | What it does |
 |---|---|
 | **Wallpaper** | Edits the running wallpaper |
-| **Screen Saver** | Edits its own copy and records a seamless loop of it as your screen saver (**Record**); a video is set as the screen saver as it is |
+| **Screen Saver** | Edits its own copy: layers on or off, adjustments and user properties for the screen saver alone. **Set as Screen Saver** makes this version the screen saver, drawn live; **Stop Using as Screen Saver** goes back to the desktop's wallpapers. A video is set as the screen saver as it is. See [Screen saver](Screen-Saver). |
 | **iPhone & iPad Export** | Previews the scene as an iPhone or iPad lock screen and exports a Live Photo |
 | **Android Export** | Frames the scene for an Android device and exports a `.mpkg` for Wallpaper Engine's Android app |
 
@@ -34,7 +34,9 @@ In the Android Export tab, **Send over Wi-Fi…** (also **File › Send Android 
 | **Sidebar** | **Versions** (one dropdown per property that picks a version, such as Language or Clock Location) and **Scene Objects**, the scene's hierarchy as the Wallpaper Editor lists it, groups as folders. Each object has a kind icon and a visibility switch (Hide/Show object). A search field at the top filters by name, kind, paths, effects and parameters; **⌘K** focuses it. |
 | **Detail** | The selected object's type, source, material, textures (decoded previews), shaders and effects, plus JSON editors |
 | **Move & Align** column | Toggled from the toolbar; moves, sizes and aligns the selected object |
-| **Toolbar** | The sidebar toggle (⌃⌘S), the mode tabs, **Copy Path** (copies the wallpaper folder; shows "Copied"), **Reset Edits** (Wallpaper), **Record** (Screen Saver) or **Export Settings** (export tabs), and the right-hand panel's toggle at the far right |
+| **Toolbar** | The sidebar toggle (⌃⌘S), the mode tabs, **Copy Path** (copies the wallpaper folder; shows "Copied"), **Reset Edits** (Wallpaper) or **Export Settings** (export tabs), and the right-hand panel's toggle at the far right |
+
+Under the preview, a compact readout shows the FPS, GPU time and texture memory, red when a number is past Wallpaper Engine's limit (the Wallpaper Editor's **Show Stats** has the full list).
 
 The window is at least 1120 × 560.
 
@@ -75,7 +77,7 @@ A parameter the author bound to a user property keeps that binding and shows no 
 Edits are stored per display, like properties (see [Displays and playback rules](Displays-and-Playback-Rules)).
 
 > [!NOTE]
-> Wallpaper Engine has no equivalent of Scene Edit / Export; it is an OWE tool. To make your own version of a wallpaper (add layers and effects, animate a timeline, write SceneScript), use the **Wallpaper Editor** (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E). It edits a draft that only its canvas runs: **File › Save** (⌘S) makes the changes the wallpaper's, **Save as New Wallpaper…** (⇧⌘S) adds a new wallpaper with them, and **Revert to Saved** goes back to the last save. Closing or quitting with unsaved changes asks to save them, and a draft survives a crash. Its edits are kept beside the wallpaper, never in its files. Edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details).
+> Wallpaper Engine has no equivalent of Scene Edit / Export; it is an OWE tool. Its edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details). To make your own version of a wallpaper (add layers and effects, import models, animate a timeline, write SceneScript or shaders), use the [Wallpaper Editor](Wallpaper-Editor) (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E). It edits a draft that only its canvas runs: **File › Save** (⌘S) makes the changes the wallpaper's, **Save as New Wallpaper…** (⇧⌘S) adds a new wallpaper with them, and **Revert to Saved** goes back to the last save. Its edits are kept beside the wallpaper, never in its files.
 
 ![The Wallpaper Editor](images/wallpaper-editor.jpg)
 

@@ -16,10 +16,18 @@
   - [Steam Workshop](Steam-Workshop)
   - [Playlists](Playlists)
   - [Displays and playback rules](Displays-and-Playback-Rules)
+  - [Play in Window](Play-in-Window)
+  - [Screen saver](Screen-Saver)
+  - [Battery and power](Battery-and-Power)
 - **Wallpaper types**
   - [Scene wallpapers](Scene-Wallpapers)
   - [Video wallpapers](Video-Wallpapers)
   - [Web wallpapers](Web-Wallpapers)
+- **Making wallpapers**
+  - [Wallpaper Editor](Wallpaper-Editor)
+  - [Model import](Model-Import)
+  - [Shader Editor](Shader-Editor)
+  - [Web wallpaper devtools](Web-Wallpaper-Devtools)
 - **Settings and tools**
   - [Settings overview](Settings)
   - [Performance](Settings-Performance)
@@ -27,6 +35,7 @@
   - [Plugins, Permissions, Diagnostics, About](Settings-Plugins-Permissions-Diagnostics-About)
   - [Scene Edit / Export](Scene-Inspector)
   - [Menu bar and shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
+  - [Command line](Command-Line)
   - [Languages](Languages)
 - **Help**
   - [Privacy](Privacy)

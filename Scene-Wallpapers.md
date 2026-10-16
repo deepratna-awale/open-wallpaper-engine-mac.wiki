@@ -14,9 +14,11 @@
 - **Wallpaper Engine's own effects and materials**, including effects Workshop authors made themselves, with effect masks.
 - Colour lookup tables, Wallpaper Engine's colour correction, and the image filter and colour options in a wallpaper's properties.
 - Bloom, and **HDR bloom** with "Ultra" post-processing; "Ultra (Display HDR)" outputs EDR on displays that can show it.
+- **Texture variants** (Wallpaper Engine 2.6): textures whose Replace and Alpha-blended options a checkbox or combo property swaps in.
+- Scenes that don't clear their frame (`clearenabled` off) draw over the last frame, leaving trails, as in Wallpaper Engine.
 
 ### Text
-- Text and clock layers sized, aligned and positioned as in Wallpaper Engine, with outline, blur and drop-shadow font effects, and effects on text layers.
+- Text and clock layers sized, aligned and positioned as in Wallpaper Engine, with outline, blur and drop-shadow font effects, letter spacing, a background box, and effects on text layers. Scripts can change the font, anchor, padding, width and rows.
 - Text is rasterised at the display's pixel density, so it stays sharp on Retina displays.
 
 ### Particles
@@ -32,7 +34,7 @@
 - Camera shake and cursor parallax, from Wallpaper Engine's own formulas.
 
 ### 3D and lighting
-- **3D models** with skinning, animation layers, morph targets and root motion.
+- **3D models** with skinning, animation layers, morph targets and root motion, every pass of their materials, fur, and cursor events on models.
 - Perspective scene cameras with camera paths, fades and shake; 2D layers sit in depth.
 - **Scene lights** with light cookies, **shadows**, **planar reflections**, distance and height **fog**, and **volumetric lights**.
 
@@ -48,7 +50,8 @@
 - **Now Playing**: scenes receive the current track (title, artist, album art) and playback state on **macOS 15.4 or later**, when **Media integration support** is on in [Settings › Optimizations](Settings-General#optimizations).
 
 ### Properties
-- The author's properties show in Details: sliders, checkboxes, lists, text, colours, and file/folder pickers, honouring their conditions, text rows and slider formats.
+- The author's properties show in Details: sliders, checkboxes, lists, text, colours, and file/folder pickers, honouring their conditions (including ones written as JavaScript), text rows and slider formats, in the author's translations where they have them.
+- **Texture** properties: a picture or video you pick replaces a layer's image. **User shortcuts**: a clickable element opens what you assign. See [Library and Installed](Library-and-Installed#the-details-panel).
 - Any property can **Sync to Music**, pulsing with the audio by an amount you choose.
 - Properties are kept per display unless you [sync them](Displays-and-Playback-Rules). **Reset** returns them to the author's defaults.
 
@@ -57,6 +60,7 @@
 - **Placement** in Details: Fill, Fit, Center, Stretch or Zoom.
 - **User Scene Settings** in Details: Animation Speed, adjustments, parallax and user text.
 - **[Scene Edit / Export](Scene-Inspector)** shows every object and lets you edit it live.
+- The **[Wallpaper Editor](Wallpaper-Editor)** makes your own version of a scene, or a new one.
 - **[Performance settings](Settings-Performance)** trade quality for speed.
 
 ## Limits

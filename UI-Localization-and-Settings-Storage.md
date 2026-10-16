@@ -18,11 +18,12 @@ The app icon is an Icon Composer bundle (`Resources/AppIcon.icon`) rendered with
 
 ## Localization
 
-- All UI text lives in **`OpenWallpaperEngine/Localizable.xcstrings`** (source language English), with translations for **de, fr, es, pt-BR, it, ja, ko, zh-Hans, zh-Hant, ru, pl, tr, uk, ar, hi**.
+- The app's UI text lives in **`OpenWallpaperEngine/Localizable.xcstrings`** (source language English). The Wallpaper Editor's package keeps its own catalogs (`Packages/OWEEditor/Sources/OWEEditor/Resources/`: `Localizable` and tables such as `Thumbnail`, `Gizmos`, `ModelEditor`, `ImageTools`; `Particles` and `OWEInspectorKit`'s `Stats` beside them), looked up in the package's bundle. All carry translations for **de, fr, es, pt-BR, it, ja, ko, zh-Hans, zh-Hant, ru, pl, tr, uk, ar, hi**.
 - Pass **literals** to localizing APIs (`Text`, `Button`, `Label`, `.help`…). Where text travels as a value (AppKit, errors, view models) use `String(localized:)` or `LocalizedStringResource`. A `String` handed to `Text` shows in English in every language.
 - **Counts** use the catalog's plural variations; numbers, sizes, durations and lists use Foundation formatters.
 - **Stored or sent values** (tags, types, ratings) stay English; show them through `LocalizedLabels`.
 - WE's own labels come from WE's `locale/ui_*.json` in the assets (`WallpaperEngineLabels`), in the user's language over English.
+- **Author translations** (`WallpaperAuthorLocalization`, project.json's `general.localization`): a wallpaper's own tables per WE language code (`en-us`, `de-de`, `zh-chs`…) for the `ui_` keys its property titles, text rows and combo choices use. Resolved as WE's browse UI does (`WallpaperEngineLabels.addingAuthorTranslations`): WE's own translation of a key first, then the author's in the app's language (the language scripts get through `applyGeneralSettings`), then the author's English, then the key. Only `ui_` keys count, and the markup authors put in titles is stripped. They show in Details, Scene Edit / Export, the Wallpaper Editor's property choices and the MCP property listing.
 - A new string needs a translation in **every** language, using the terms in [`docs/localization-glossary.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/localization-glossary.md). **`LocalizationCatalogTests`** and **`LocalizationLintTests`** fail otherwise.
 - The glossary's precedence: Apple's macOS wording, then Steam's, then Microsoft Terminology, then Wallpaper Engine's UI for wallpaper terms. It also fixes each language's style (formal/informal address, quotes, casing). Example: "Questionable" is WE's middle age rating, translated with each country's usual teen-content label; the stored value stays `Questionable`.
 - The language picker writes `AppleLanguages` in the app's defaults (`GSLocalization.apply`), which takes effect at the next launch.
@@ -41,5 +42,6 @@ The app icon is an Icon Composer bundle (`Resources/AppIcon.icon`) rendered with
 - `GlobalSettings` decodes each field on its own with a default, so an old or partial saved value still loads; some keys keep legacy names (e.g. `msaa`, `postProcessingQuality`, `reflection`).
 - **Typed keys only**: don't add new `"_owe_…"` string keys; add a case to the typed settings or property identifiers.
 - Per-frame render settings apply without rebuilding the scene's content.
+- **Not every switch is stored.** *Web wallpaper devtools* lasts for the session only (`WebDevtools`), so its port never opens after a restart. *On battery: use a lower quality preset* is an overlay (`BatteryQuality.effective`): the stored settings, the Preset control and what is saved stay the user's. *Screen Saver Same as Wallpaper* is read from what is set as the screen saver (`ScreenSaverSelectionService.followsDesktop`), not stored on its own.
 
 User guide: [Settings overview](Settings) and [Languages](Languages)

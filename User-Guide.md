@@ -1,6 +1,6 @@
 # User Guide
 
-This track explains Open Wallpaper Engine in plain language: how to install it, get wallpapers, set them on your displays and tune them. Every page links to the matching developer page if you want to know how a feature works inside.
+This track explains Open Wallpaper Engine in plain language: how to install it, get wallpapers, set them on your displays, tune them and make your own. Every page links to the matching developer page if you want to know how a feature works inside.
 
 ## Basics
 
@@ -14,31 +14,41 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 
 | Page | What you will learn |
 |---|---|
-| [Wallpaper Engine assets](Wallpaper-Engine-Assets) | Why scenes need WE's assets, and how to install, update, or remove them |
+| [Wallpaper Engine assets](Wallpaper-Engine-Assets) | Why scenes and the editor need WE's assets, and how to install, update, or remove them |
 | [SteamCMD and Steam login](SteamCMD-and-Steam-Login) | The automatic SteamCMD install, signing in in the app or in Terminal |
 
 ## Your wallpapers
 
 | Page | What you will learn |
 |---|---|
-| [Library and Installed](Library-and-Installed) | The grid, filters, search, sorting, Details, Reset and delete |
-| [Importing wallpapers](Importing-Wallpapers) | Folders, zip files, videos and web URLs |
-| [Wallpaper storage](Wallpaper-Storage) | Where wallpapers live and how to move them |
-| [Steam Workshop](Steam-Workshop) | Browsing, filters, downloads, dependencies and the Web API key |
+| [Library and Installed](Library-and-Installed) | The grid, folders, filters, search, sorting, Details, Reset and delete |
+| [Importing wallpapers](Importing-Wallpapers) | New Wallpaper…, folders, zip files, videos and web URLs |
+| [Wallpaper storage](Wallpaper-Storage) | Where wallpapers live, how to move them, and the caches |
+| [Steam Workshop](Steam-Workshop) | Browsing, sorts, filters, downloads, dependencies and the Web API key |
 | [Playlists](Playlists) | Changing wallpapers on a timer, at login, by time of day or day of week, with transitions |
-| [Displays and playback rules](Displays-and-Playback-Rules) | A wallpaper per display, pausing, and battery/fullscreen rules |
+| [Displays and playback rules](Displays-and-Playback-Rules) | A wallpaper per display, Copy to and Swap with, pausing, and battery/fullscreen rules |
+| [Battery and power](Battery-and-Power) | The battery preset, the Laptop on battery rule and other ways to save power |
+| [Screen saver](Screen-Saver) | The live screen saver, Screen Saver Same as Wallpaper and Set as Screen Saver |
+| [Play in Window](Play-in-Window) | Playing a wallpaper in a window beside the desktop |
 
 ## Wallpaper types
 
 - [Scene wallpapers](Scene-Wallpapers)
 - [Video wallpapers](Video-Wallpapers)
-- [Web wallpapers](Web-Wallpapers)
+- [Web wallpapers](Web-Wallpapers), with [web wallpaper devtools](Web-Wallpaper-Devtools)
+
+## Making wallpapers
+
+- [Wallpaper Editor](Wallpaper-Editor)
+- [Model import](Model-Import) (FBX and OBJ)
+- [Shader Editor](Shader-Editor)
 
 ## Settings and tools
 
 - [Settings overview](Settings), with [Performance](Settings-Performance), [General](Settings-General) and [the other tabs](Settings-Plugins-Permissions-Diagnostics-About)
 - [Scene Edit / Export](Scene-Inspector)
 - [Menu bar and keyboard shortcuts](Menu-Bar-and-Keyboard-Shortcuts)
+- [Command line](Command-Line)
 - [Languages](Languages)
 
 ## Help

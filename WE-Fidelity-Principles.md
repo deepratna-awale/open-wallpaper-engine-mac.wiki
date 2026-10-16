@@ -6,7 +6,7 @@ Open Wallpaper Engine's goal is to run **every Wallpaper Engine wallpaper except
 
 ### 1. WE's behaviour, not a look-alike
 
-Wallpaper Engine's own shaders, effect definitions, materials and formats are the reference. OWE runs WE's GLSL through the [shader translator](Shader-Translator) instead of hand-written Metal "equivalents". The early renderer had around 48 native approximations; they were technical debt and have been replaced by WE's own passes.
+Wallpaper Engine's own shaders, effect definitions, materials and formats are the reference. OWE runs WE's shaders through the [shader translator](Shader-Translator), with FXC's (HLSL) rules applied as WE compiles them, instead of hand-written Metal "equivalents". The early renderer had around 48 native approximations; they were technical debt and have been replaced by WE's own passes.
 
 ### 2. No per-name hacks
 
@@ -38,6 +38,8 @@ Wallpaper Engine is a Windows app and cannot run on the development Macs. Ground
 |---|---|
 | **WE's shipped files** | Shaders, effect and material definitions, util passes, the SceneScript prelude and modules, UI strings: the reference for rendering, taken from a local install |
 | **WE's official documentation and editor type declarations** | The SceneScript API surface, user properties, effects |
+| **WE's editor UI** | The Wallpaper Editor's menus, dialogs, defaults and file formats follow WE's editor as its UI scripts (`ui/dist/scripts/scripts.js`) and `wallpaperui.exe` define them: the Add Asset list, the image importer's options, the snippets, the Model Editor's tabs, the image tools' algorithms |
+| **WE's default projects** | Model sources shipped beside their compiled `.mdl` files; `WEDefaultProjectModelTests` compiles each source and compares it with WE's output |
 | **Analysis of WE's program files** | Behaviour the documentation doesn't state (clock stepping, timeline maths, particle flags, text layout, shadow packing). The design documents describe the resulting behaviour in prose and cite where it was found; code is never copied |
 | **Reference captures** | WE's rendered stills and clips of real wallpapers and purpose-built test projects, compared with OWE's frames (`WEReferenceComparisonTests`, model and puppet ground truths) |
 | **Reference models** | Small scripts in `Scripts/` (`timeline-reference.py`, `mdl-reference.py`, `skinning-reference.py`, `lightingv1-reference.py`) that model WE's maths for bit-exact comparisons |
