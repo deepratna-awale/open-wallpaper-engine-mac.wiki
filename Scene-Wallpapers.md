@@ -7,6 +7,8 @@
 
 ![Dance Club, an audio-reactive scene](images/live-dance-club.jpg)
 
+[![Scene wallpapers running live (demo clip)](images/demo-wallpapers-in-motion.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpapers-in-motion.webm)
+
 ## What works
 
 ### Layers and effects

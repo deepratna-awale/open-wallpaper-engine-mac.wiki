@@ -4,6 +4,8 @@ The **Installed** tab is your wallpaper library: every wallpaper in your [storag
 
 ![The Installed tab with the Details panel](images/library.jpg)
 
+[![Setting a wallpaper from the library (demo clip)](images/demo-hero.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm)
+
 ## The main window
 
 The toolbar holds five tabs: **Installed**, **Discover**, **Workshop**, **Downloads** and **Playlists**. Its buttons show or hide the filter sidebar and the Details panel, open **Add Wallpaper** (**+**, see [Importing wallpapers](Importing-Wallpapers)), **Displays** ([Display Settings](Displays-and-Playback-Rules)) and **Settings**.

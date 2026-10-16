@@ -4,6 +4,8 @@
 
 ![Scene Edit / Export on its Wallpaper tab](images/scene-editor-live.jpg)
 
+[![Changing versions and layers live on the desktop (demo clip)](images/demo-scene-edit.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/scene-edit.webm)
+
 ## Modes
 
 The **Mode** tabs in the toolbar switch what you edit. A scene shows all four. A video opens on Screen Saver, iPhone & iPad Export and Android Export (it has no Wallpaper tab); a web wallpaper shows Wallpaper, with Android Export unavailable, as in Wallpaper Engine.
@@ -21,7 +23,11 @@ The Screen Saver and export modes edit their own copy, so your desktop doesn't c
 
 ![The iPhone & iPad Export tab](images/scene-editor-iphone-ipad.jpg)
 
+[![The iPhone & iPad Export tab rendering a Live Photo (demo clip)](images/demo-live-photo-export.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/live-photo-export.webm)
+
 ![The Android Export tab](images/scene-editor-android.jpg)
+
+[![Android Export settings (demo clip)](images/demo-android-export.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/android-export.webm)
 
 In the Android Export tab, **Send over Wi-Fi…** (also **File › Send Android Exports over Wi-Fi…** and the menu bar menu) opens one window with your whole list of Android exports: pick packages, add `.mpkg` files and share. The phone downloads them from your Mac: scan the QR code or open the address (`owe-fileshare.<your Mac's name>.local`) in the phone's browser, on the same network. Sharing stops 15 minutes after the last request, or with **Stop Sending**.
 

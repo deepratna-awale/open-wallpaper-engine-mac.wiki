@@ -9,6 +9,8 @@
 
 ![The Snowy Plains scene wallpaper running on a Mac desktop](images/live-snowy-plains.jpg)
 
+[![Setting a wallpaper from the library (demo clip)](images/demo-hero.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm)
+
 ## Pick your track
 
 | | Who it is for | Start here |

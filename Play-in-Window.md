@@ -2,6 +2,8 @@
 
 **Play in Window**, as in Wallpaper Engine, plays a wallpaper in an ordinary, resizable window beside the desktop. Use it to preview a wallpaper at another size or shape without changing your desktop.
 
+[![A scene playing in a window (demo clip)](images/demo-play-in-window.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/play-in-window.webm)
+
 ## Opening a window
 
 Right-click a wallpaper and choose **Play in Window**:

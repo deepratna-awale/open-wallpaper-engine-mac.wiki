@@ -4,6 +4,8 @@ The **Wallpaper Editor** makes your own version of a scene wallpaper, in the spi
 
 ![The Wallpaper Editor](images/wallpaper-editor.jpg)
 
+[![Moving a layer and opening its effects (demo clip)](images/demo-wallpaper-editor.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpaper-editor.webm)
+
 ## Drafts and saving
 
 The editor works on a **draft**. Your edits show in the editor's canvas and can all be undone, but nothing else runs them (the desktop, the screen saver, playlists) until you save.
