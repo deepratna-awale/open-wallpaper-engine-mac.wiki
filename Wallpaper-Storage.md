@@ -43,6 +43,7 @@ Saved display assignments, recent wallpapers and the downloaded-items index foll
 | Settings, playlists, per-display assignments, properties | The app's preferences (bundle ID `app.openwallpaperengine`) |
 | The Steam login (account name, SteamID, sign-in token) | The macOS Keychain |
 | Translated shader cache | `~/Library/Caches/app.openwallpaperengine/shader-variants` |
+| The app's recent log (Report a Problem) | `~/Library/Caches/app.openwallpaperengine/Logs` (`current.log`, `previous.log`) |
 | Other caches (loading pictures, editor previews, scene video textures, repaired videos) | `~/Library/Caches/Open Wallpaper Engine` |
 
 ## Caches and disk space

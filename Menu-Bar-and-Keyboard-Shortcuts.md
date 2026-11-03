@@ -55,7 +55,7 @@ The shortcuts are the app's menu shortcuts; the menu shows them for reference. W
 | | Scene Edit / Export | ⌥⌘I |
 | | Wallpaper Editor | ⌥⌘E |
 | Help | Open Wallpaper Engine Help (this wiki) | ⌘? |
-| | Support & FAQ, Keyboard Shortcuts, Terms of Use, Privacy Policy, Report a Security Issue | – |
+| | Support & FAQ, Keyboard Shortcuts, Terms of Use, Privacy Policy, Report a Problem…, Report a Security Issue | – |
 | Help › Debug | Reset First Launch, Toggle Desktop Wallpaper Window (Debug), Reset All Trusted Wallpapers | – |
 
 You can change these in System Settings › Keyboard › Keyboard Shortcuts › App Shortcuts. **Help › Keyboard Shortcuts** shows them in Settings › General.

@@ -93,6 +93,17 @@ SteamCMD and the Steam Web API key are deprecated and no longer used (since 1.0.
 
 More in [Steam login](Steam-Login).
 
+## Report a Problem
+
+The quickest way to report a crash, hang or anything odd is **Help › Report a Problem…** (also in **Settings › Diagnostics**). After the app crashes, hangs and is force-quit, or the Mac loses power, the next launch offers it too, on the notice that says the app restarted.
+
+- The window shows a plain-text report: your Mac's model and macOS version, the app version, what happened, the wallpapers that were showing, the crash report macOS saved, and the app's own log from just before it ended (**Last Run**) or from now (**This Run**).
+- Your **user name, your Mac's name, your home folder** (paths become `~/…`), email addresses and the per-Mac identifiers in crash reports are **taken out** before you see it. Wallpaper titles and Workshop IDs stay, because they are what the report is for.
+- You read it first. **Copy** and **Save…** do what they say; **Report on GitHub…** saves it, selects the file in Finder and opens a filled-in bug report, so you only drag the file into the issue.
+- **Nothing is sent by the app.** The report leaves your Mac only when you attach it.
+
+The app's log behind it is kept on disk, so it survives a crash: `~/Library/Caches/app.openwallpaperengine/Logs/current.log` for this run and `previous.log` for the last one (each up to about 2 MB). It holds the app's lifecycle and error messages, never per-frame detail, and only while **Log Level** isn't None.
+
 ## Reading the logs
 
 OWE writes to the macOS unified log under the subsystem `app.openwallpaperengine`. Categories include `SceneVM`, `SceneScript`, `AudioCapture`, `ShaderTranslator`, `Import`, `Workshop`, `TEXParser`, `Perf`, `App`, `Library`, `Web`, `Settings` and `UI`.
@@ -117,13 +128,13 @@ Add `AND category == "ShaderTranslator"` (or another category) to narrow it.
 
 ## Reporting a bug
 
-Open an issue at <https://github.com/deepratna-awale/open-wallpaper-engine-mac/issues> with:
+The easiest way is [Report a Problem](#report-a-problem): **Report on GitHub…** opens a filled-in bug report and gives you the file to attach. Otherwise, open an issue at <https://github.com/deepratna-awale/open-wallpaper-engine-mac/issues> with:
 
 - your macOS version and Mac model;
 - the OWE version (Settings › About);
 - the wallpaper's **Workshop ID** or a link (don't attach Wallpaper Engine's own files);
 - what you expected and what happened, with a screenshot if possible;
-- the relevant log lines and, for shader problems, the files from `~/Library/Caches/app.openwallpaperengine/FailedShaders`;
+- the problem report, or the relevant log lines, and, for shader problems, the files from `~/Library/Caches/app.openwallpaperengine/FailedShaders`;
 - the values from **Settings › Diagnostics**.
 
 Read more (for developers): [Testing](Testing) and [WE-fidelity principles](WE-Fidelity-Principles)

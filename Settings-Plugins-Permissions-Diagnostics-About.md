@@ -40,6 +40,7 @@ At launch, OWE may show an alert offering **Grant Access**, **Open Permissions P
 | **Assets** | The path of the Wallpaper Engine assets in use, or "No assets available" |
 | **Shader Compiler** | The built-in compiler (glslang and SPIRV-Cross versions). Shaders are translated from GLSL to Metal by this compiler, once, and cached. |
 | **Shader Cache** | **Translated variants**: how many shader variants are cached. **Refresh** recounts. WE shaders are translated per combination of options the first time a scene uses them, then reused. |
+| **Report a Problem** | **Report a Problem…** collects the app's recent log and the latest crash report into one file you can read before attaching it to a GitHub issue. See [Troubleshooting](Troubleshooting#report-a-problem). |
 | **Thread Guards** | Development builds only: heavy work that ran on the main or render thread |
 | **Developer** | **Log Level**: None, Errors Only (default) or Verbose. See [Troubleshooting](Troubleshooting) for reading logs. |
 | **Reset** | **Reset Config › Reset** puts every tab's settings back to their defaults. Your wallpapers and library aren't touched. |

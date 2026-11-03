@@ -11,6 +11,7 @@ Everything OWE saves: your settings, library, caches and your Steam login.
 | Settings, playlists, display assignments, wallpaper properties | The app's preferences |
 | Wallpapers, Workshop downloads, the assets copy | The [storage folder](Wallpaper-Storage) |
 | Shader cache | Your Caches folder |
+| The app's recent log (for [Report a Problem](Troubleshooting#report-a-problem)) | `~/Library/Caches/app.openwallpaperengine/Logs`, this run and the last; never sent anywhere |
 | Steam login (**account name**, SteamID and Steam's **sign-in token**) | The macOS **Keychain** |
 
 ## Who OWE talks to
