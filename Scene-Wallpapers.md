@@ -5,9 +5,9 @@
 > [!IMPORTANT]
 > Scenes need the [Wallpaper Engine assets](Wallpaper-Engine-Assets) from your Steam copy. Without them, a scene says it needs them.
 
-![Dance Club, an audio-reactive scene](images/live-dance-club.jpg)
+<img src="images/live-dance-club.jpg" alt="Dance Club, an audio-reactive scene" width="720">
 
-[![Scene wallpapers running live (demo clip)](images/demo-wallpapers-in-motion.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpapers-in-motion.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpapers-in-motion.webm"><img src="images/demo-wallpapers-in-motion.webp" alt="Scene wallpapers running live (demo clip)" width="720"></a>
 
 ## What works
 
@@ -40,7 +40,7 @@
 - Perspective scene cameras with camera paths, fades and shake; 2D layers sit in depth.
 - **Scene lights** with light cookies, **shadows**, **planar reflections**, distance and height **fog**, and **volumetric lights**.
 
-![Solar System, a 3D scene with a live clock](images/live-solar-system.jpg)
+<img src="images/live-solar-system.jpg" alt="Solar System, a 3D scene with a live clock" width="720">
 
 ### SceneScript
 - A complete **SceneScript** runtime: modules, the scene/layer/effect/material object model, animation events, `localStorage`, and cursor hit testing. Each wallpaper's scripts run on their own thread.

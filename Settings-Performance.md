@@ -2,7 +2,7 @@
 
 The Performance tab has three sections: **Playback**, the rules that pause or mute wallpapers when you are busy or on battery, **Quality**, which trades image quality for speed, and **Caches**. The quality settings are designed for scene wallpapers; FPS applies to web wallpapers too.
 
-![The Performance tab](images/settings-performance.jpg)
+<img src="images/settings-performance.jpg" alt="The Performance tab" width="540">
 
 ## Playback
 

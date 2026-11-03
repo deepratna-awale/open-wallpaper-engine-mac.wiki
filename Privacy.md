@@ -4,22 +4,20 @@ Open Wallpaper Engine keeps everything on your Mac. It has **no server**, collec
 
 ## What stays on your Mac
 
-Everything OWE saves: your settings, library, caches and SteamCMD's login.
+Everything OWE saves: your settings, library, caches and your Steam login.
 
 | Data | Where it is kept |
 |---|---|
 | Settings, playlists, display assignments, wallpaper properties | The app's preferences |
 | Wallpapers, Workshop downloads, the assets copy | The [storage folder](Wallpaper-Storage) |
 | Shader cache | Your Caches folder |
-| Steam **account name** and **Steam Web API key** | The macOS **Keychain** |
-| SteamCMD's login token | SteamCMD's own folder, managed by SteamCMD |
+| Steam login (**account name**, SteamID and Steam's **sign-in token**) | The macOS **Keychain** |
 
 ## Who OWE talks to
 
 | Contact | When | Why |
 |---|---|---|
-| **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, your Workshop favourites (to import Wallpaper Engine's favourites), downloads (through SteamCMD) |
-| **Valve's server** | When SteamCMD needs installing | Downloading SteamCMD |
+| **Steam** (Valve) | When you use the Workshop or install assets | Search, item details, author profiles, your Workshop favourites (to import Wallpaper Engine's favourites), downloads, your subscriptions, favourites and ratings, Workshop comments and their authors' public names (all through the Steam login) |
 | **GitHub** | When the app checks for updates (unless turned off) | Reading the update feed (appcast, served from openwallpaperengine.app) and downloading signed updates from GitHub Releases. No personal data is sent |
 | **CEF builds** (cef-builds.spotifycdn.com) | Only when you install or update the **Chromium web engine** plugin | Downloading the pinned Chromium engine |
 | **Hugging Face** | Only when you install or update the **Depth Map Generation** plugin | Downloading Apple's Core ML depth model |
@@ -30,10 +28,10 @@ Update checks can be turned off in [Settings › Updates](Settings-General#updat
 ## Your Steam login
 
 > [!IMPORTANT]
-> Your Steam **password and Steam Guard code go straight to SteamCMD**, Valve's official tool. OWE **never stores, logs or sends them anywhere else**. It remembers only your **account name**, to reuse SteamCMD's saved login.
+> Your Steam **password and Steam Guard code go only to Steam**, once. OWE **never stores, logs or sends them anywhere else**. It keeps only Steam's **sign-in token**, in your Keychain.
 
-- You can avoid typing your password into OWE entirely by [logging in via Terminal](SteamCMD-and-Steam-Login).
-- The Steam Web API key is checked with Steam, kept in your Keychain, and sent to Steam only in a request header, never in a URL.
+- You can avoid typing your password into OWE entirely by logging in with the Steam mobile app's QR code ([Steam login](Steam-Login)).
+- SteamCMD and the Steam Web API key are no longer used (deprecated since 1.0.0-beta.13).
 
 ## Permissions
 

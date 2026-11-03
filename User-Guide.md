@@ -15,7 +15,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 | Page | What you will learn |
 |---|---|
 | [Wallpaper Engine assets](Wallpaper-Engine-Assets) | Why scenes and the editor need WE's assets, and how to install, update, or remove them |
-| [SteamCMD and Steam login](SteamCMD-and-Steam-Login) | The automatic SteamCMD install, signing in in the app or in Terminal |
+| [Steam login](Steam-Login) | Logging in with the Steam mobile app or your password, what the login does on your account (SteamCMD and the API key are deprecated) |
 
 ## Your wallpapers
 
@@ -24,7 +24,7 @@ This track explains Open Wallpaper Engine in plain language: how to install it, 
 | [Library and Installed](Library-and-Installed) | The grid, folders, filters, search, sorting, Details, Reset and delete |
 | [Importing wallpapers](Importing-Wallpapers) | New Wallpaper…, folders, zip files, videos and web URLs |
 | [Wallpaper storage](Wallpaper-Storage) | Where wallpapers live, how to move them, and the caches |
-| [Steam Workshop](Steam-Workshop) | Browsing, sorts, filters, downloads, dependencies and the Web API key |
+| [Steam Workshop](Steam-Workshop) | Browsing, sorts, filters, downloads, dependencies, comments |
 | [Playlists](Playlists) | Changing wallpapers on a timer, at login, by time of day or day of week, with transitions |
 | [Displays and playback rules](Displays-and-Playback-Rules) | A wallpaper per display, Copy to and Swap with, pausing, and battery/fullscreen rules |
 | [Battery and power](Battery-and-Power) | The battery preset, the Laptop on battery rule and other ways to save power |

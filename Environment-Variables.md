@@ -6,9 +6,9 @@ Every `OWE_*` environment variable in the code. The app reads a few (three for s
 
 | Variable | Read by | Effect |
 |---|---|---|
-| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults and folders (same as `-OWEIsolatedState <tag>`). The Steam Web API key and the steamcmd account name are kept in memory, never in the keychain, and the Metal shader cache and temporary folder are kept apart from the app's. The command line (`--control`) of a copy with a tag reaches only that copy. See [Building and running](Building-and-Running). |
+| `OWE_ISOLATED_STATE=<tag>` | `AppStorageLocation` | Runs with isolated defaults and folders (same as `-OWEIsolatedState <tag>`). The Steam login is kept in memory, never in the keychain, and the Metal shader cache and temporary folder are kept apart from the app's. The command line (`--control`) of a copy with a tag reaches only that copy. See [Building and running](Building-and-Running). |
 | `OWE_ASSETS=<folder>` | `WallpaperEngineAssets` | Under XCTest, the **only** source of WE assets (an assets folder or a WE install). A developer's own install or cache never leaks into tests. |
-| `OWE_STEAMCMD_SEARCH_ROOT=<folder>` | `SteamCmdLocator` | Redirects every SteamCMD search location except the user's path and the app's own copy, so a development copy behaves as if no SteamCMD were installed |
+| `OWE_STEAM_HELPER=<path>` | `SteamHelperLocator` | Uses this `owe-steam-helper` build instead of the one in `Contents/Helpers` (for example `build/steam-helper/owe-steam-helper-arm64` from `Scripts/build-steam-helper.sh`) |
 | `OWE_ALLOW_DESKTOP_PICTURE=1` | `DesktopSnapshotCache` | Lets an isolated copy change the system desktop picture anyway (a test of that path) |
 | `OWE_CEF_NO_SANDBOX=1` | `ChromiumBrowserHost` | Debug builds only: starts the Chromium helper without its sandbox, to tell a sandbox problem from anything else |
 | `OWE_IDLE_SKIP=0`, `OWE_COMPOSITE_SKIP=0`, `OWE_NATIVE_DETAIL=0` | `SceneMetalRenderer` | For comparisons: draw every frame, always run the composite, draw every layer in the scene pass |

@@ -8,7 +8,7 @@ Short answers to common questions. Each links to the page with the details.
 For **scene** wallpapers and the **Steam Workshop**, yes. Scenes need WE's built-in effects, materials, shaders, fonts and SceneScript runtime, which OWE doesn't ship. **Settings › Assets** downloads them from your own copy on Steam, keeps only those files and WE's default wallpapers, and deletes the rest. Or you can choose an existing WE folder. See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 
 ### Do I need to own Wallpaper Engine?
-For scenes and the Workshop, yes: SteamCMD downloads Wallpaper Engine and Workshop items only for an account that owns it. **Video and web wallpapers** you already have can be imported and played without Steam.
+For scenes and the Workshop, yes: Steam lets the app download Wallpaper Engine and Workshop items only for an account that owns it. **Video and web wallpapers** you already have can be imported and played without Steam.
 
 ### Do I need Wallpaper Engine's assets for the editor?
 Yes, for most of it. The Wallpaper Editor's canvas draws scenes, which need the assets. Its effect and preset catalogue, **Add Effect › New** (WE's blank effect), the Shader Editor's **Replace Shader**, the script editor's **Snippets** and **New Wallpaper… › From a Template** all read files from your Wallpaper Engine copy, which the assets copy keeps. The Empty scene template needs none, and where WE has no snippet the editor uses its own. See [Wallpaper Engine assets](Wallpaper-Engine-Assets#what-the-wallpaper-editor-uses) and [Wallpaper Editor](Wallpaper-Editor).
@@ -16,8 +16,8 @@ Yes, for most of it. The Wallpaper Editor's canvas draws scenes, which need the 
 ### What does "Wallpaper Engine format" mean?
 Wallpapers made for Wallpaper Engine are folders with a `project.json` and their content: a `scene.json` or `scene.pkg` with textures, materials and shaders, a video file, or an HTML page. OWE reads those files directly, so Workshop items and wallpapers you made yourself both work.
 
-### Do I need to install SteamCMD, Homebrew or shader tools?
-No. OWE downloads SteamCMD from Valve when needed, and translates shaders with a compiler built into the app. Homebrew's `steamcmd` also works if you have it.
+### Do I need to install SteamCMD, a Steam Web API key, Homebrew or shader tools?
+No. SteamCMD and the Steam Web API key are deprecated and no longer used (since 1.0.0-beta.13): you sign in once with the Steam mobile app (or your password), and a helper built into the app talks to Steam. Shaders are translated with a compiler built into the app. See [Steam login](Steam-Login).
 
 ## Wallpapers
 
@@ -85,10 +85,10 @@ Only when you choose an **Audio recording device** (a microphone or a loopback d
 From macOS 15.4, OWE reads the live media session through a small script run by the system's `/usr/bin/perl`; earlier versions use an older system interface. Turn on **Media integration support** in Settings › Optimizations.
 
 ### Is my Steam login safe?
-Your password is never stored. It goes straight to SteamCMD, which keeps its own cached session. The Steam Web API key is kept in the macOS Keychain. You can even log in through Terminal. See [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
+Your password and Steam Guard code go only to Steam, once, and are never stored or logged. Logging in with the Steam mobile app's QR code avoids typing a password at all. The app keeps only Steam's sign-in token, in the macOS Keychain. See [Steam login](Steam-Login).
 
 ### What data does the app keep or send?
-Everything stays on your Mac. There is no server and no analytics. OWE contacts Valve (Steam, and Valve's server for SteamCMD), GitHub, to check for and download app updates without sending personal data, and an optional plugin's publisher only when you install that plugin; update checks can be turned off in Settings › Updates. Web wallpapers may load their own online content. See [Privacy](Privacy).
+Everything stays on your Mac. There is no server and no analytics. OWE contacts Valve (Steam), GitHub, to check for and download app updates without sending personal data, and an optional plugin's publisher only when you install that plugin; update checks can be turned off in Settings › Updates. Web wallpapers may load their own online content. See [Privacy](Privacy).
 
 ### Is OWE affiliated with Wallpaper Engine?
 No. See [Legal and credits](Legal-and-Credits).

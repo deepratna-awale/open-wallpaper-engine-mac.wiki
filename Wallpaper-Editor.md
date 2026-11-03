@@ -2,9 +2,9 @@
 
 The **Wallpaper Editor** makes your own version of a scene wallpaper, in the spirit of Wallpaper Engine's editor: add and arrange layers, add effects and particle systems, animate a timeline, write SceneScript, author user properties and make the library thumbnail. Select a scene in the library and click **Edit Wallpaper** in the bottom bar, or choose **Window › Wallpaper Editor** (⌥⌘E). Only scene wallpapers can be edited.
 
-![The Wallpaper Editor](images/wallpaper-editor.jpg)
+<img src="images/wallpaper-editor.jpg" alt="The Wallpaper Editor" width="720">
 
-[![Moving a layer and opening its effects (demo clip)](images/demo-wallpaper-editor.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpaper-editor.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/wallpaper-editor.webm"><img src="images/demo-wallpaper-editor.webp" alt="Moving a layer and opening its effects (demo clip)" width="720"></a>
 
 ## Drafts and saving
 

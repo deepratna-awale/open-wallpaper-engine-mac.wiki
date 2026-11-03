@@ -17,7 +17,7 @@ Inside it:
 | Other folders | Imported wallpapers, wallpapers made with **New Wallpaper…** or **Save as New Wallpaper…**, and WE's default wallpapers |
 | `.owe-assets` (hidden) | The [Wallpaper Engine assets](Wallpaper-Engine-Assets) copy |
 | `.owe-cache` (hidden) | Optimised textures (see **Optimise textures** in [Settings › Optimizations](Settings-General#rendering)) |
-| `.owe-steamcmd` (hidden) | SteamCMD's download staging area; finished items are moved into place from here |
+| `.owe-download` (hidden) | Download staging area; finished items are moved into place from here. A leftover `.owe-steamcmd` from an earlier beta can be deleted. |
 | Hidden index files | Which items were downloaded only as dependencies |
 
 > [!IMPORTANT]
@@ -41,10 +41,9 @@ Saved display assignments, recent wallpapers and the downloaded-items index foll
 | Data | Where |
 |---|---|
 | Settings, playlists, per-display assignments, properties | The app's preferences (bundle ID `app.openwallpaperengine`) |
-| Steam account name, Steam Web API key | The macOS Keychain |
+| The Steam login (account name, SteamID, sign-in token) | The macOS Keychain |
 | Translated shader cache | `~/Library/Caches/app.openwallpaperengine/shader-variants` |
 | Other caches (loading pictures, editor previews, scene video textures, repaired videos) | `~/Library/Caches/Open Wallpaper Engine` |
-| OWE's own SteamCMD | `~/Library/Application Support/Open Wallpaper Engine/steamcmd` |
 
 ## Caches and disk space
 

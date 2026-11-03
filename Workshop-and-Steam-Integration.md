@@ -1,28 +1,37 @@
 # Workshop and Steam integration
 
-How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamCMD for downloads and the assets, credentials, item installation and dependencies. Code lives in `Workshop/` and `Library/`.
+How Open Wallpaper Engine talks to Steam: one Steam login through the bundled `owe-steam-helper`, item installation and dependencies. Code lives in `Workshop/`, `Library/` and `SteamHelper/`.
 
-## Two channels
+> [!NOTE]
+> SteamCMD and the Steam Web API key are gone (deprecated in 1.0.0-beta.13). Don't reintroduce either as a fallback: one Steam login (QR code in the Steam mobile app, or password and Steam Guard code) does everything.
+
+## Channels
 
 | Channel | Used for | Components |
 |---|---|---|
-| **Steam Web API** (HTTPS) | Browse/search (`IPublishedFileService/QueryFiles`, needs a key), item details (`ISteamRemoteStorage/GetPublishedFileDetails`), author profiles (`GetPlayerSummaries` with a key, else the public profile XML) | `WorkshopAPIService`, `SteamProfileXMLParser` |
-| **SteamCMD** (subprocess) | Login, Workshop downloads (`workshop_download_item 431960 <id>`), the WE assets (`app_update 431960`) | `SteamCmdService`, `SteamCmdSession`, `SteamCmdRunner`, `SteamCmdScript` |
+| **`owe-steam-helper serve`** (subprocess, JSON lines on stdin/stdout) | Sign-in (QR or credentials), Workshop queries over the client protocol (`PublishedFile.QueryFiles`, `GetUserFiles`, `GetDetails`), subscribe/unsubscribe, favourites, votes, comments, the licence check (`ownsApp`), subscription notices as events | `SteamHelperClient`, `SteamHelperTransport`, `SteamAccount`, `WorkshopAPIService` |
+| **`owe-steam-helper download`** (one subprocess per download, DepotDownloader's code) | Workshop downloads (`-app 431960 -pubfile <id>`) and the WE assets (depots 431961 and 431966 with a file list) | `SteamHelperDownload`, `WorkshopDownloadService` |
+| **Public Steam endpoints** (HTTPS, no key) | Item details (`ISteamRemoteStorage/GetPublishedFileDetails`), author names and avatars (the public community profile XML) | `WorkshopAPIService`, `SteamProfileXMLParser` |
 
-## Credentials (`Core/Keychain`, `SteamCredentials`)
+The helper is a .NET 9 program (`SteamHelper/`, SteamKit2 plus `Vendor/DepotDownloader`), shipped one file per architecture in `Contents/Helpers` (`owe-steam-helper-arm64`, `-x86_64`) and found by `SteamHelperLocator` (`OWE_STEAM_HELPER` overrides). Its protocol is in [`SteamHelper/README.md`](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/SteamHelper/README.md). It logs on with the refresh token and never uses an access token: the Web API refuses `GetUserFiles` with a QR sign-in's access token and won't renew it.
 
-- The **Web API key** and the SteamCMD **account name** live in the Keychain. An isolated copy (the test host, `OWE_ISOLATED_STATE`) keeps them in memory (`InMemoryKeychain`) and never calls the keychain, so it can't block on a keychain prompt.
-- The key is checked with Steam before saving and sent in the **`x-webapi-key` header**, never in a URL.
-- The **password and Steam Guard code** are piped to SteamCMD on **stdin** and never stored or logged. SteamCMD keeps its own login token.
-- **Terminal login** (`SteamTerminalLoginView`, `SteamCmdTerminalLogin`) writes a command file that opens in Terminal; "I've Signed In" then logs in with the cached session.
+## Credentials (`Core/Keychain`, `SteamCredentials`, `SteamLogin`)
 
-## Running SteamCMD
+- The login (account name, SteamID and Steam's **refresh token**, about 200 days) lives in the Keychain. It reaches the helper only on **stdin**; the helper keeps it in memory and never writes it to disk.
+- The **password and Steam Guard code** go to the helper once and are never stored or logged (`SteamSecretRedactor` scrubs logged output).
+- An isolated copy (the test host, `OWE_ISOLATED_STATE`) keeps the login in memory (`InMemoryKeychain`) and never calls the keychain, so it can't block on a keychain prompt.
+- From two weeks before the token's `exp`, Settings and the Workshop tab show the end date with **Log In Again**. A login Steam refuses mid-session (or during the ownership check) signs out; requests made together after a disconnect share one re-logon.
 
-- **Downloads share one session** (`SteamCmdSession`): one steamcmd kept running and logged in between Workshop downloads, so only the first of a run pays for starting steamcmd and logging in, and queued downloads run back to back. Commands go to its stdin one at a time, each ending when steamcmd prints its `Steam>` prompt again. It quits after five idle minutes, when the login changes, before other SteamCMD work and when the app quits. If it dies, loses its connection or stops answering, the item it was on gets one more try in a new steamcmd. With three small items that was about 13 s before and 6 s after.
-- Previews, logging in and the assets still start steamcmd on their own: `SteamCmdRunner` runs `steamcmd` with a script on stdin (stdin closed, so it reads EOF after `quit`), streams output on a background queue, supports cancellation and timeouts.
-- `SteamCmdRunning` is a protocol, so tests use a fake.
-- Output is parsed for status and progress (authenticating, downloading %, validating, copying).
-- Downloads are queued, retryable, and shown in the Downloads tab (`DownloadsView`), grouped into In Progress, Queued, Failed and Completed, with steamcmd's percentage, speed and time left where it reports them, and steamcmd's message on a failed row.
+## The account, as in WE
+
+- Downloading subscribes (`WorkshopSubscriptions`), Unsubscribe unsubscribes from items the app downloaded, the heart adds or removes a favourite, Rate Up / Rate Down vote. Required items downloaded as dependencies aren't subscribed. Without the login, or when Steam refuses, the action still happens locally and the failure is logged.
+- Subscription notices from Steam (`SteamSubscriptionDownloads`) download a new subscription straight away; an unsubscribe elsewhere keeps the installed copy. Favourites send no notice, so `SteamFavoritesSync` reads the list at login, when the app comes forward (at most every 2 minutes) and every 30 minutes.
+- `WorkshopUpdateChecker` asks Steam at login and every 6 hours which installed items changed since they were downloaded, and downloads the newer version into a copy of the installed folder, so DepotDownloader fetches only the changed chunks. A display showing the item reloads it.
+- `WorkshopComments` reads an item's comments, 20 at a time, only when the Comments section is opened.
+
+## Downloads
+
+- Queued, retryable, and shown in the Downloads tab (`DownloadsView`), grouped into In Progress, Queued, Failed and Completed, with progress, speed and time left from DepotDownloader's output, and Steam's message on a failed row. `SteamHelperDownloading` is a protocol, so tests use a fake; the DepotDownloader lines the app reads are pinned by tests.
 
 ## Filters and search (`WorkshopFilter`)
 
@@ -30,14 +39,14 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 - Rating, Type and Resolution are exclusive categories, so the unchecked tags become `excludedtags`, as WE's own browser sends them.
 - QueryFiles doesn't AND several `requiredtags` reliably, so at most one tag is required with `match_all_tags=true`; further AND-ed tags are checked on the results. OR-ed genres go as `requiredtags` with `match_all_tags=false`.
 - Results checked locally are paged by `WorkshopViewModel`, which counts pages over what passes. Only the newest search shows its results.
-- **Sorts** are WE's own list, in WE's order (`WorkshopSortOrder`): Top Rated (RankedByVote), Most Popular (Year), (Month), (Week) and (Today) (RankedByTrend with `days` 365, 30, 7 and 1), Most Recent, Most Up Votes and Most Subscriptions. The tab starts on Most Popular (Year), as WE does. Text search uses the text-search ranking. WE's account lists (My Favorites, Friends' Favorites…) need the Steam client and aren't offered.
+- **Sorts** are WE's own list, in WE's order (`WorkshopSortOrder`): Top Rated (RankedByVote), Most Popular (Year), (Month), (Week) and (Today) (RankedByTrend with `days` 365, 30, 7 and 1), Most Recent, Most Up Votes and Most Subscriptions. The tab starts on Most Popular (Year), as WE does. Text search uses the text-search ranking. WE's account lists (My Favorites, Friends' Favorites…) aren't offered.
 - **Exact phrase** (`WorkshopSearchText`): once the search has two words, WE's checkbox sends it quoted; a search the user quotes is sent as typed.
 - **Hide Anime** (the filter sidebar's Filter Settings, saved, kept by Reset Filters) leaves out the Anime, MMD, Girls, Guys and Music genres unless one is ticked (`WorkshopTags.hiddenByHideAnime`).
 - **Installed sorts** (the library, not Steam) add WE's Favorite and Last Updated: the most recently updated Workshop items first, by Steam's `time_updated` when the app has read it, else by when the item's folder last changed.
 
 ## Installing items (`WorkshopItemInstaller`)
 
-- SteamCMD's `force_install_dir` is a hidden `.owe-steamcmd` folder **inside the storage folder**. The finished item (`steamapps/workshop/content/431960/<id>`) is **renamed** into `<storage>/<id>` and the staging folder deleted.
+- A download's install dir is a hidden `.owe-download` folder **inside the storage folder**. The finished item is **renamed** into `<storage>/<id>` and the staging folder deleted, so the library never sees half an item.
 - An item the storage folder already has is kept; no second copy stays behind.
 - A preview the user applies moves from the size-capped preview cache into storage the same way.
 - A storage folder on a disconnected volume fails the download with that reason; nothing falls back elsewhere.
@@ -56,6 +65,6 @@ How Open Wallpaper Engine talks to Steam: the Steam Web API for browsing, SteamC
 
 ## Installed tags (`InstalledWorkshopTagSync`)
 
-For installed items whose `project.json` has at most one tag: read once with GetPublishedFileDetails (50 IDs per request, one request at a time, throttled), only with a key; re-read when a later `time_updated` is seen. Offline, stored tags are used.
+For installed items whose `project.json` has at most one tag: read once with GetPublishedFileDetails (in batches, one request at a time, throttled), only with the Steam login; re-read when a later `time_updated` is seen. Offline, stored tags are used.
 
-User guide: [Steam Workshop](Steam-Workshop) and [SteamCMD and Steam login](SteamCMD-and-Steam-Login)
+User guide: [Steam Workshop](Steam-Workshop) and [Steam login](Steam-Login)

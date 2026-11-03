@@ -1,16 +1,17 @@
 # Steam Workshop
 
-The **Workshop** tab lets you browse, search and download Wallpaper Engine wallpapers from the Steam Workshop without leaving the app. Downloads go through [SteamCMD](SteamCMD-and-Steam-Login) with your Steam account, which **must own Wallpaper Engine**.
+The **Workshop** tab lets you browse, search and download Wallpaper Engine wallpapers from the Steam Workshop without leaving the app. Browsing and downloads go through your [Steam login](Steam-Login), and the account **must own Wallpaper Engine**.
 
-![The Workshop tab](images/workshop.jpg)
+> [!NOTE]
+> SteamCMD and the Steam Web API key are deprecated and no longer used (since 1.0.0-beta.13). The Steam mobile app login replaces both; see [Steam login](Steam-Login).
+
+<img src="images/workshop.jpg" alt="The Workshop tab" width="720">
 
 ## Before you start
 
 | You need | Why | Where |
 |---|---|---|
-| SteamCMD | Downloads | Installed automatically; see [SteamCMD and Steam login](SteamCMD-and-Steam-Login) |
-| [A Steam login](SteamCMD-and-Steam-Login) | Downloads | The login form on the Workshop tab, or Terminal |
-| A Steam Web API key | Browsing and searching | See [below](#the-steam-web-api-key) |
+| [A Steam login](Steam-Login) | Browsing, searching and downloads | The Workshop tab, Settings › Assets › Steam Login, or the setup assistant: scan a QR code with the Steam mobile app, or use your password and Steam Guard code |
 
 ## Browsing and searching
 
@@ -66,13 +67,12 @@ A preview you apply is **moved into your library** without downloading it again.
 
 The **Downloads** tab groups Workshop downloads into **In Progress**, **Queued**, **Failed** and **Completed**, each with a count.
 
-- A row shows the preview, title, author, Workshop ID and size, and while SteamCMD reports a percentage, the progress, the speed and the time left.
-- A failed row shows SteamCMD's message and a **Retry download** button.
+- A row shows the preview, title, author, Workshop ID and size, and while it downloads, the progress, the speed and the time left.
+- A failed row shows Steam's message and a **Retry download** button.
 - A finished row has **Set as Wallpaper** and **Show in Finder**, on hover and in its context menu.
 - The toolbar has **Retry All Failed** and **Clear Completed**.
-- A notice says when SteamCMD isn't set up or you aren't logged in.
-
-After the first download, SteamCMD stays running and logged in, so queued downloads run back to back (see [SteamCMD and Steam login](SteamCMD-and-Steam-Login#downloads-keep-one-steamcmd-session)).
+- A notice says when you aren't logged in to Steam.
+- Updates to installed Workshop items (checked at login and every 6 hours) show here too.
 
 ## Dependencies
 
@@ -83,16 +83,13 @@ Some Workshop wallpapers need other Workshop items (asset packs, shared effects)
 - When you delete a wallpaper, dependency-only items that nothing else uses are **removed**.
 - Every download, dependencies included, lands in the [storage folder](Wallpaper-Storage).
 
-## The Steam Web API key
+## Your Steam account
 
-Browsing and searching the Workshop needs a free **Steam Web API key**.
+With the Steam login, Workshop actions change your Steam account as in Wallpaper Engine: downloading subscribes, **Unsubscribe** unsubscribes, the heart adds or removes a Workshop favourite, and **Rate Up** / **Rate Down** rate an item. Items you subscribe to elsewhere download while the app is open, and installed items are kept up to date. Details: [Steam login](Steam-Login#what-the-login-does-on-your-steam-account).
 
-1. Get one at <https://steamcommunity.com/dev/apikey>.
-2. Enter it when the Workshop tab asks, or in **Settings › Assets › Steam Web API Key**, then click **Check & Save**.
-3. OWE checks it with Steam before saving, and stores it in your **macOS Keychain**. The settings show **Key set** with **Replace…** and **Remove**.
+## Comments
 
-> [!IMPORTANT]
-> The key is sent to Steam in a request header, never in a URL. Without it, author names come from public Steam profiles, and Installed can't fetch Workshop tags.
+A Workshop wallpaper's details panel has a **Comments** section, collapsed until you open it, with the item's Steam comments and their authors, 20 at a time. Nothing is fetched until you open it.
 
 ## Related pages
 

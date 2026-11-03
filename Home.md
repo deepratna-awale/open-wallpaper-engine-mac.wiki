@@ -7,9 +7,9 @@
 > [!NOTE]
 > Open Wallpaper Engine is **not affiliated** with Wallpaper Engine or Valve. Wallpapers belong to their authors. See [Legal and credits](Legal-and-Credits).
 
-![The Snowy Plains scene wallpaper running on a Mac desktop](images/live-snowy-plains.jpg)
+<img src="images/live-snowy-plains.jpg" alt="The Snowy Plains scene wallpaper running on a Mac desktop" width="720">
 
-[![Setting a wallpaper from the library (demo clip)](images/demo-hero.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm"><img src="images/demo-hero.webp" alt="Setting a wallpaper from the library (demo clip)" width="720"></a>
 
 ## Pick your track
 
@@ -22,7 +22,7 @@
 
 - New here? Read [What is Open Wallpaper Engine?](What-Is-Open-Wallpaper-Engine), then [Requirements](Requirements) and [Installing](Installing).
 - Scenes look empty or say they need assets? Set up [Wallpaper Engine assets](Wallpaper-Engine-Assets).
-- Want Workshop wallpapers? See [SteamCMD and Steam login](SteamCMD-and-Steam-Login) and [Steam Workshop](Steam-Workshop).
+- Want Workshop wallpapers? Log in with the Steam mobile app ([Steam login](Steam-Login)) and see [Steam Workshop](Steam-Workshop). SteamCMD and the Steam Web API key are no longer needed.
 - Something wrong? Try [Troubleshooting](Troubleshooting) and the [FAQ](FAQ).
 - Want to make or change a wallpaper? Open the [Wallpaper Editor](Wallpaper-Editor); it imports [models](Model-Import) and has a [Shader Editor](Shader-Editor) for your own effects.
 - Want your wallpaper in the screen saver? See [Screen saver](Screen-Saver).

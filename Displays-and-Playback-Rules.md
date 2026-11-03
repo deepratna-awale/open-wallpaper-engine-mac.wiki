@@ -6,9 +6,9 @@ Open Wallpaper Engine can show a different wallpaper on each display, pause disp
 
 Click **Displays** in the main window's toolbar.
 
-![Display Settings with two displays cloned](images/displays-clone.jpg)
+<img src="images/displays-clone.jpg" alt="Display Settings with two displays cloned" width="400">
 
-![Display Settings with one wallpaper stretched across two displays](images/displays-stretch.jpg)
+<img src="images/displays-stretch.jpg" alt="Display Settings with one wallpaper stretched across two displays" width="400">
 
 - A diagram shows your displays as arranged in macOS; the main display is starred. Each shows its name and wallpaper, or **Disabled**.
 - **Click** a display to select it; **⇧-click** to select several. **All Desktops** selects every display.
@@ -36,7 +36,7 @@ Newly connected displays are detected and enabled automatically. Wallpapers keep
 
 In **Settings › Performance › Playback**:
 
-![Performance settings](images/settings-performance.jpg)
+<img src="images/settings-performance.jpg" alt="Performance settings" width="540">
 
 | Rule | When it applies | Options |
 |---|---|---|

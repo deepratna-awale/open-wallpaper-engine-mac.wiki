@@ -4,7 +4,7 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 ## General
 
-![Settings › General](images/settings-general.jpg)
+<img src="images/settings-general.jpg" alt="Settings › General" width="540">
 
 ### Automatic Startup
 
@@ -38,7 +38,7 @@ This page covers four Settings tabs: **General** (startup, language, appearance,
 
 **Theme macOS with the Wallpaper's Color** (off by default) uses the scheme color of the wallpaper on the main display. Choose what it colors: **Menu Bar** (a tint behind the menu bar that fades out downwards into the wallpaper), **Accent Color**, **Tinted Icon Color** and **Folder Color**. With Accent Color on, **System Accent** sets what the rest of the Mac uses: **Nearest Apple Accent** (the closest of macOS's eight accent colors) or **Multicolor** (each app keeps its own). **Open Wallpaper Engine's Accent** sets the app's own windows: **Exact Wallpaper Color** or **Follow System Accent**. The text highlight is the wallpaper's exact color. **Restart the Dock automatically to apply icon and folder colors** (or **Restart Dock**) makes the Dock show a new icon style; your windows stay open. **Use the wallpaper's main color when it has no scheme color** and **Restore on Quit** are also here. Your own settings are saved before the first change and put back when an option is turned off.
 
-![The Theming section of the General tab](images/theming.jpg)
+<img src="images/theming.jpg" alt="The Theming section of the General tab" width="540">
 
 ### Setup Assistant
 

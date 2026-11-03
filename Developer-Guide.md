@@ -28,7 +28,7 @@ This track is for people who want to build Open Wallpaper Engine, understand how
 | [Audio system](Audio-System) | Capture, spectrum, per-consumer clocks, sound layers |
 | [Video and web internals](Video-and-Web-Internals) | AVKit, Metal video and HDR, video loading, WebKit WebM, web wallpapers, Chromium mirroring, devtools |
 | [Assets system](Assets-System) | The resolver, cache layout, the app's caches, installer, `fill-assets-cache.sh` |
-| [Workshop and Steam integration](Workshop-and-Steam-Integration) | SteamCMD and its session, the Web API, sorts, downloads and dependencies |
+| [Workshop and Steam integration](Workshop-and-Steam-Integration) | The Steam login and `owe-steam-helper`, sorts, downloads, subscriptions and dependencies |
 | [UI, localization and settings storage](UI-Localization-and-Settings-Storage) | Liquid Glass, xcstrings, author translations, `UserDefaults.app` |
 
 ## Shipping

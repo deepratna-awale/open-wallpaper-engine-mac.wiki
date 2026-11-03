@@ -77,19 +77,21 @@ OWE protects you from a wallpaper that crashes, hangs or bogs down the Mac:
 - A **watchdog** unloads the showing wallpapers when the app stays badly degraded (the main thread stalls, or frame times stay very slow), before you would have to force-quit.
 - A **shader** whose translation hung or crashed the app is skipped on later launches, while every other shader still translates.
 
-## SteamCMD problems
+## Steam login and download problems
+
+SteamCMD and the Steam Web API key are deprecated and no longer used (since 1.0.0-beta.13); the Steam mobile app login replaces both. Old SteamCMD advice doesn't apply.
 
 | Problem | Try |
 |---|---|
-| "steamcmd Not Found" | Wait for the automatic install; click **Install SteamCMD** in Settings › Assets or the Workshop tab; or `brew install steamcmd`, then **Re-detect** |
-| The install fails | Check your connection and free disk space, then **Try Again** |
-| Login fails or loops on Steam Guard | Use **Log in with SteamCMD in Terminal**, then **I've Signed In** |
-| "SteamCMD has no saved login for this account" | Finish signing in in Terminal first |
+| The QR code never logs in | Scan it from **Steam Guard** in the Steam mobile app, signed in to the right account; or log in with your account name and password |
+| "That code didn't work. Try again." | Enter the newest Steam Guard code |
+| "This Steam account can't download Wallpaper Engine items." | The account doesn't own Wallpaper Engine; log out and use the one that does |
+| "Log in to Steam to download." | Log in in the Workshop tab, Settings › Assets › Steam Login, or the setup assistant |
+| Asked to log in again, or downloads fail after months | The login ended (about 200 days) or Steam refused it (password change, device removed): **Log In Again** |
 | Downloads fail "isn't connected" | Connect the storage drive, or choose another [storage folder](Wallpaper-Storage) |
-| Workshop won't browse | Add a [Steam Web API key](Steam-Workshop) |
-| A download fails | The Downloads tab shows SteamCMD's message on the failed row; **Retry download**, or **Retry All Failed** |
+| A download fails | The Downloads tab shows Steam's message on the failed row; **Retry download**, or **Retry All Failed** |
 
-More in [SteamCMD and Steam login](SteamCMD-and-Steam-Login).
+More in [Steam login](Steam-Login).
 
 ## Reading the logs
 

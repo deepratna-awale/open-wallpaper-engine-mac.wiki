@@ -2,9 +2,9 @@
 
 The **Installed** tab is your wallpaper library: every wallpaper in your [storage folder](Wallpaper-Storage), shown as a grid with filters on the left and a **Details** panel on the right. This page covers browsing, folders, filtering, searching, the Details panel, resetting properties and deleting.
 
-![The Installed tab with the Details panel](images/library.jpg)
+<img src="images/library.jpg" alt="The Installed tab with the Details panel" width="720">
 
-[![Setting a wallpaper from the library (demo clip)](images/demo-hero.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/hero.webm"><img src="images/demo-hero.webp" alt="Setting a wallpaper from the library (demo clip)" width="720"></a>
 
 ## The main window
 
@@ -74,7 +74,7 @@ As in Wallpaper Engine, the Installed tab can sort wallpapers into folders.
 
 Show the filter sidebar with the toolbar button or **View › Show Filter Results** (⌃⌘S). **Reset Filters** clears everything. Every choice is remembered.
 
-![The filter sidebar](images/library-filters.jpg)
+<img src="images/library-filters.jpg" alt="The filter sidebar" width="720">
 
 | Section | Options | How it matches |
 |---|---|---|
@@ -89,7 +89,7 @@ Show the filter sidebar with the toolbar button or **View › Show Filter Result
 Within a group, any checked option matches. Groups narrow the results together. A group with everything checked doesn't filter; one with nothing checked matches nothing.
 
 > [!NOTE]
-> The tags come from the wallpaper's `project.json` and, for Workshop items, from Steam. When `project.json` has at most one tag, OWE fetches the item's Workshop tags in the background (only if you set a [Steam Web API key](Steam-Workshop)) and remembers them for offline use. The Workshop tab has an extra **Match all (AND) / Match any (OR)** toggle for genres; see [Steam Workshop](Steam-Workshop).
+> The tags come from the wallpaper's `project.json` and, for Workshop items, from Steam. When `project.json` has at most one tag, OWE fetches the item's Workshop tags in the background (only with the [Steam login](Steam-Login)) and remembers them for offline use. The Workshop tab has an extra **Match all (AND) / Match any (OR)** toggle for genres; see [Steam Workshop](Steam-Workshop).
 
 ## The Details panel
 

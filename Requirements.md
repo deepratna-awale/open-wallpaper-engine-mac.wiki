@@ -13,8 +13,7 @@ What you need to run Open Wallpaper Engine, and what each optional part is for.
 | Feature | What you need |
 |---|---|
 | **Scene wallpapers** | Wallpaper Engine's assets, installed from a Steam account that **owns Wallpaper Engine**, or an existing Wallpaper Engine folder. See [Wallpaper Engine assets](Wallpaper-Engine-Assets). |
-| **Steam Workshop downloads** | A Steam account that owns Wallpaper Engine, and SteamCMD. OWE downloads SteamCMD from Valve for you; Homebrew's `steamcmd` also works. See [SteamCMD and Steam login](SteamCMD-and-Steam-Login). |
-| **Browsing and searching the Workshop** | A free Steam Web API key. See [Steam Workshop](Steam-Workshop). |
+| **Steam Workshop browsing and downloads** | A Steam account that owns Wallpaper Engine, signed in with the Steam mobile app (or password and Steam Guard code). Nothing to install: SteamCMD and the Steam Web API key are no longer used. See [Steam login](Steam-Login). |
 | **Audio-reactive wallpapers** | The **System Audio Recording** permission (on macOS 14.2 and later; **Screen Recording** before). See [Permissions](Settings-Plugins-Permissions-Diagnostics-About). |
 | **Audio from a microphone or loopback device** | The **Microphone** permission, asked when you choose an **Audio recording device** in [Settings › Optimizations › Audio](Settings-General#audio). |
 | **Now Playing** (track title, artist, album art in wallpapers) | macOS 15.4 or later for the live session (earlier versions use an older system path), and **Media integration support** turned on in [Settings › Optimizations](Settings-General#optimizations). |

@@ -35,7 +35,7 @@ The default duration is 5 minutes. Rotate automatically, Shuffle and Repeat are 
 
 **Configure** opens Wallpaper Engine's playlist options:
 
-![Playlist Settings](images/playlists.jpg)
+<img src="images/playlists.jpg" alt="Playlist Settings" width="420">
 
 | Setting | What it does |
 |---|---|

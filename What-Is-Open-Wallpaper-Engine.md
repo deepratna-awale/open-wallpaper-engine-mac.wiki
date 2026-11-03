@@ -20,7 +20,7 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 
 - **Faithful rendering.** WE's own shaders, effects, particle systems, timelines and SceneScript, implemented from WE's formats rather than look-alikes.
 - **Every display.** A different wallpaper on each display, or one on all of them. A wallpaper shown on several displays is rendered once.
-- **Steam Workshop inside the app**, with WE's filters, automatic dependency downloads, and SteamCMD installed for you.
+- **Steam Workshop inside the app**, with WE's filters, automatic dependency downloads, and one Steam sign-in with the Steam mobile app; nothing else to install.
 - **Audio-reactive** wallpapers driven by the sound your Mac plays, and **Now Playing** information on macOS 15.4 or later.
 - **Performance controls**: quality presets, FPS, resolution, particle budget, a lower preset on battery, and playback rules for battery, fullscreen and other apps. See [Battery and power](Battery-and-Power).
 - **A live screen saver** that draws your wallpaper while it runs. See [Screen saver](Screen-Saver).
@@ -29,7 +29,7 @@ Wallpaper Engine wallpapers are folders with a `project.json` and their content:
 - **A native Mac app** with Liquid Glass on macOS 26, a menu bar icon (and a Dock icon if you want one), and 16 interface languages.
 - **Private**: everything stays on your Mac. See [Privacy](Privacy).
 
-![The Installed tab with the Details panel](images/library.jpg)
+<img src="images/library.jpg" alt="The Installed tab with the Details panel" width="720">
 
 ## Where it comes from
 

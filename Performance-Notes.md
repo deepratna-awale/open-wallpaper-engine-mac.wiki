@@ -53,7 +53,7 @@ What the optimisation work measured and changed. Figures come from the optimisat
 - HDR video on the Metal path decodes to half floats only for PQ or HLG videos under Ultra (Display HDR); SDR videos keep the 8-bit path at the same cost.
 
 ### Workshop
-- **One SteamCMD session** stays logged in between downloads: three small items took about 13 s before and 6 s after.
+- **One SteamCMD session** stayed logged in between downloads: three small items took about 13 s before and 6 s after. (Historical: SteamCMD was replaced by the built-in Steam helper in 1.0.0-beta.13.)
 
 ### Screen saver
 - Nothing is recorded any more; the screen saver draws live. A scene the desktop already runs is lent to it, so nothing loads again. Scenes a session loaded itself stay loaded, paused, for 120 s: a session in that time resumes them instead of loading again, which took about 2.4 s for a large scene, at the cost of the scene's memory meanwhile.

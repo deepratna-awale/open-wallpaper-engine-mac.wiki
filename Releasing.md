@@ -132,7 +132,8 @@ Or *Actions → Release → Run workflow* with `tag` = an **existing** tag (the 
 out that tag).
 
 The run: check secrets → check out → parse the tag → check the Sparkle key pair → import the
-certificate into a temporary keychain → archive (manual signing, hardened runtime,
+certificate into a temporary keychain → build the Steam helper (`Scripts/build-steam-helper.sh`
+with the .NET 9 SDK; `OWE_REQUIRE_STEAM_HELPER` fails the archive without it) → archive (manual signing, hardened runtime,
 `--timestamp`, no `get-task-allow`, `SPARKLE_PUBLIC_ED_KEY` and `OWE_VERSION_LABEL` set) →
 export (`developer-id`) → verify every Mach-O is Developer ID + runtime + timestamp, the
 version, label, `SUPublicEDKey` and `SUFeedURL`, and that the only executables besides the app
@@ -206,7 +207,7 @@ everyone.
 **What an update keeps.** Sparkle replaces only the app bundle, and the app writes nothing
 inside its bundle (`UpdatePreservesUserStateTests` checks the sources): the defaults
 (settings, per-display wallpapers, playlists, first-launch and setup-assistant flags), the
-keychain items (Steam Web API key), Application Support (SteamCMD and its login, SceneScript
+keychain items (the Steam sign-in), Application Support (SceneScript
 storage, the safe-restart ledger), the Wallpaper Storage with its `.owe-assets` cache, and
 the caches under `~/Library/Caches` all stay. No store is keyed on the app version.
 
@@ -224,7 +225,7 @@ them by its designated requirement (bundle identifier + Developer ID + team). Ev
 signed by the same team, so updates read them without a prompt. A copy signed differently
 (an *Apple Development* Debug build, an ad-hoc build) has a different requirement: the first
 time the release reads an item such a build created, macOS asks to allow access once
-(*Always Allow* ends it); or re-enter the Steam Web API key in Settings.
+(*Always Allow* ends it); or sign in to Steam again in Settings.
 
 ## Verifying a download
 

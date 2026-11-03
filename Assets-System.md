@@ -1,6 +1,6 @@
 # Assets system
 
-Open Wallpaper Engine ships **no Wallpaper Engine files**, in the repository or the app. Scenes read WE's assets from the user's own copy at run time. This page covers the resolver, the cache layout, the SteamCMD-based installer, default wallpapers and `fill-assets-cache.sh`.
+Open Wallpaper Engine ships **no Wallpaper Engine files**, in the repository or the app. Scenes read WE's assets from the user's own copy at run time. This page covers the resolver, the cache layout, the installer (through the Steam login), default wallpapers and `fill-assets-cache.sh`.
 
 ## The resolver (`Core/WallpaperEngineAssets`)
 
@@ -39,8 +39,8 @@ Add Effect's catalog and **New** (WE's blank effect, `effects/_empty`), Add Laye
 
 ## Installing from Steam (`Workshop/WallpaperEngineAssetsService`, `WallpaperEngineAssetsDownload`)
 
-1. Requires SteamCMD and a cached login (the Workshop login).
-2. Runs SteamCMD with `app_update 431960 validate` into a staging folder inside the storage folder, with progress parsed from its output.
+1. Requires the Steam login, with an account that owns Wallpaper Engine.
+2. Runs `owe-steam-helper download` on depots 431961 (assets) and 431966 (UI strings) with a file list of only the parts the cache keeps (`SteamHelperDownload.assetsFileList`), into a staging folder inside the storage folder, with progress parsed from DepotDownloader's output. **Install Wallpaper Engine assets automatically after signing in** (on by default) starts it after a login when none are installed or chosen.
 3. Copies the subset into the cache, then deletes the download.
 4. Imports WE's **default wallpapers** from `projects/defaultprojects` into the storage folder (`WallpaperEngineDefaultProjects`). Only scene, video and web projects come in; **application** projects are skipped. Their folder names are recorded so **Remove…** can offer to remove them too (to the Trash).
 
@@ -55,14 +55,6 @@ The app's own caches (optimised textures, loading snapshots, editor previews, sc
 - Scene video textures moved from `~/Library/Caches/VideoTextures` into the app's own caches folder; the old folder empties as its files expire.
 
 The WE assets cache is not one of these: it is replaced only by installing again or removed with **Remove…**.
-
-## SteamCMD installer (`Workshop/SteamCmdInstaller`, `SteamCmdPackage`)
-
-- Downloads Valve's macOS package from the URL on Valve's SteamCMD wiki page, over HTTPS, at run time; never shipped.
-- Checks the gzip magic, extracts with the system `tar`, clears the quarantine flag, verifies `steamcmd.sh`, then runs it once with `quit` so it updates itself.
-- Installs into `<Application Support>/Open Wallpaper Engine/steamcmd` (or the isolated sibling).
-- `autoInstallIfNeeded` runs at launch and when the Workshop tab or Assets page opens, when no working SteamCMD was found and **Install SteamCMD automatically** is on. A failed automatic install waits for the next such moment.
-- `SteamCmdLocator` finds existing copies: the user's choice (`SteamCmdPath`), OWE's own copy, Homebrew prefixes, Steam, `/Applications`; a GUI app has a minimal `PATH`, so prefixes are checked directly and a login shell is asked last. `OWE_STEAMCMD_SEARCH_ROOT` redirects the search for testing.
 
 ## `Scripts/fill-assets-cache.sh`
 

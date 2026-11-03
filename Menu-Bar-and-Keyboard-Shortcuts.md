@@ -6,7 +6,7 @@ Open Wallpaper Engine lives in the menu bar, so you can pause, mute or switch wa
 
 Click the OWE icon in the menu bar. The icon follows the menu bar's appearance (light or dark). **Settings › General › macOS › Show in Menu Bar** (on by default) hides or shows it, and **Show in Dock** (off by default) keeps the Dock icon while no window is open. With both off, the app keeps running in the background once its windows close; open it again from Applications or Spotlight.
 
-![The menu bar menu](images/menubar-menu.jpg)
+<img src="images/menubar-menu.jpg" alt="The menu bar menu" width="350">
 
 | Item | Shortcut | What it does |
 |---|---|---|

@@ -8,7 +8,7 @@
   - [Installing](Installing)
 - **Assets and Steam**
   - [Wallpaper Engine assets](Wallpaper-Engine-Assets)
-  - [SteamCMD and Steam login](SteamCMD-and-Steam-Login)
+  - [Steam login](Steam-Login)
 - **Your wallpapers**
   - [Library and Installed](Library-and-Installed)
   - [Importing wallpapers](Importing-Wallpapers)

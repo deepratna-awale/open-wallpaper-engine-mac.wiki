@@ -2,9 +2,9 @@
 
 **Scene Edit / Export** (formerly the Scene Editor (Live), and before that the Scene Inspector) shows every object in a scene wallpaper (layers, effects, particle systems, models, sounds), lets you inspect their textures, shaders and properties, and edit them **live** while the wallpaper plays. Every export happens here too. Open it with **Scene Edit / Export** in the Details panel, or **Window › Scene Edit / Export** (⌥⌘I) for the wallpaper on screen.
 
-![Scene Edit / Export on its Wallpaper tab](images/scene-editor-live.jpg)
+<img src="images/scene-editor-live.jpg" alt="Scene Edit / Export on its Wallpaper tab" width="720">
 
-[![Changing versions and layers live on the desktop (demo clip)](images/demo-scene-edit.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/scene-edit.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/scene-edit.webm"><img src="images/demo-scene-edit.webp" alt="Changing versions and layers live on the desktop (demo clip)" width="720"></a>
 
 ## Modes
 
@@ -19,19 +19,19 @@ The **Mode** tabs in the toolbar switch what you edit. A scene shows all four. A
 
 The Screen Saver and export modes edit their own copy, so your desktop doesn't change. In the export modes, the toolbar's **Export Settings** button (a share icon) holds the export settings, Save, Send and **Export More with These Settings…**, which exports other wallpapers from the library with the same settings; the right-hand panel is the selected layer's **Layer Adjustments**. Android Export starts on **Dynamic (Balanced)**, as Wallpaper Engine's dialog does.
 
-![The Screen Saver tab](images/scene-editor-screen-saver.jpg)
+<img src="images/scene-editor-screen-saver.jpg" alt="The Screen Saver tab" width="720">
 
-![The iPhone & iPad Export tab](images/scene-editor-iphone-ipad.jpg)
+<img src="images/scene-editor-iphone-ipad.jpg" alt="The iPhone &amp; iPad Export tab" width="720">
 
-[![The iPhone & iPad Export tab rendering a Live Photo (demo clip)](images/demo-live-photo-export.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/live-photo-export.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/live-photo-export.webm"><img src="images/demo-live-photo-export.webp" alt="The iPhone &amp; iPad Export tab rendering a Live Photo (demo clip)" width="720"></a>
 
-![The Android Export tab](images/scene-editor-android.jpg)
+<img src="images/scene-editor-android.jpg" alt="The Android Export tab" width="720">
 
-[![Android Export settings (demo clip)](images/demo-android-export.webp)](https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/android-export.webm)
+<a href="https://github.com/deepratna-awale/open-wallpaper-engine-mac/blob/main/docs/media/demo/android-export.webm"><img src="images/demo-android-export.webp" alt="Android Export settings (demo clip)" width="720"></a>
 
 In the Android Export tab, **Send over Wi-Fi…** (also **File › Send Android Exports over Wi-Fi…** and the menu bar menu) opens one window with your whole list of Android exports: pick packages, add `.mpkg` files and share. The phone downloads them from your Mac: scan the QR code or open the address (`owe-fileshare.<your Mac's name>.local`) in the phone's browser, on the same network. Sharing stops 15 minutes after the last request, or with **Stop Sending**.
 
-![Send over Wi-Fi, with the QR code and address blurred](images/send-over-wifi.jpg)
+<img src="images/send-over-wifi.jpg" alt="Send over Wi-Fi, with the QR code and address blurred" width="456">
 
 ## Layout
 
@@ -85,6 +85,6 @@ Edits are stored per display, like properties (see [Displays and playback rules]
 > [!NOTE]
 > Wallpaper Engine has no equivalent of Scene Edit / Export; it is an OWE tool. Its edits live in OWE's settings, never in the wallpaper's files (except renaming the title in Details). To make your own version of a wallpaper (add layers and effects, import models, animate a timeline, write SceneScript or shaders), use the [Wallpaper Editor](Wallpaper-Editor) (**Edit Wallpaper** under the library grid, or **Window › Wallpaper Editor**, ⌥⌘E). It edits a draft that only its canvas runs: **File › Save** (⌘S) makes the changes the wallpaper's, **Save as New Wallpaper…** (⇧⌘S) adds a new wallpaper with them, and **Revert to Saved** goes back to the last save. Its edits are kept beside the wallpaper, never in its files.
 
-![The Wallpaper Editor](images/wallpaper-editor.jpg)
+<img src="images/wallpaper-editor.jpg" alt="The Wallpaper Editor" width="720">
 
 Read more (for developers): [Scene pipeline](Scene-Pipeline) and [Architecture](Architecture) (`Scene/UI`)

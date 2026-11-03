@@ -6,7 +6,7 @@ The last four Settings tabs: optional plugins, the audio permission, diagnostic 
 
 Plugins are optional. Nothing is downloaded or installed until you turn a plugin on or click **Install** (only the Screen Saver plugin is on by default), and these settings take effect without saving.
 
-![The Plugins tab](images/plugins.jpg)
+<img src="images/plugins.jpg" alt="The Plugins tab" width="456">
 
 | Plugin | What it does |
 |---|---|

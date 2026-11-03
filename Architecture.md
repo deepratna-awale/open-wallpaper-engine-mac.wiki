@@ -51,7 +51,7 @@ Core/  logging, diagnostics, settings store, asset locations: usable by everythi
 | `Audio/` | System audio capture with a restart lifecycle, per-player taps, the spectrum; one producer, many consumers |
 | `Video/`, `Web/` | Each type's player, view, view model and features |
 | `Library/` | The library model, import paths, playlists, installed listing and Installed folders, property scopes, display layouts |
-| `Workshop/` | SteamCMD, the Workshop API, downloads, dependencies, the assets installer |
+| `Workshop/` | The Steam login and `owe-steam-helper` client, the Workshop API, downloads, subscriptions and favourites, dependencies, the assets installer |
 | `Installs/` | What the on-demand installs share (the Chromium engine, the depth model): pinned files checked by SHA-256, staged, renamed into place |
 | `Settings/`, `UI/`, `App/` | Settings pages; the main window and shared components; entry point, `AppDelegate`, windows, menus, playback monitoring, safe restart, the command line (`App/Launch/CommandLineControl*`), Play in Window (`App/PlayInWindow`), New Wallpaper (`App/NewWallpaper`), transitions |
 | `Editor/`, `Packages/OWEEditor` | The Wallpaper Editor: the app's side (window, draft, sync) and a package of three modules, `OWESceneEditing` (Foundation only), `OWEInspectorKit` and `OWEEditor` (views), which depends on nothing in the app |

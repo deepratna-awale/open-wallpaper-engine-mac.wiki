@@ -65,7 +65,7 @@ or pass `-OWEIsolatedState <tag>`. An isolated copy uses:
 |---|---|
 | Defaults | the suite `app.openwallpaperengine.isolated.<tag>` |
 | Application Support, Caches | `Open Wallpaper Engine (isolated <tag>)` |
-| Keychain services | under `app.openwallpaperengine.isolated.<tag>`, held in memory only: the Steam Web API key and the steamcmd account name never reach the keychain, so a copy never waits on a keychain prompt |
+| Keychain services | under `app.openwallpaperengine.isolated.<tag>`, held in memory only: the Steam login never reaches the keychain, so a copy never waits on a keychain prompt |
 | Metal shader cache, temporary folder | apart from the app's, so they never fill the user's |
 | Command line (`--control`) | takes commands only from a command line started with the same tag |
 
@@ -83,7 +83,7 @@ To drive a running development copy from a script, use the [command line](Comman
 | `OWE_ISOLATED_STATE` | Isolate state, as above |
 | `OWE_ASSETS` | Assets folder (or WE install) for tests |
 | `OWE_LIBRARY` | Wallpaper library root(s) for library tests |
-| `OWE_STEAMCMD_SEARCH_ROOT` | Pretend no SteamCMD is installed, to try the installer |
+| `OWE_STEAM_HELPER` | Path to another `owe-steam-helper` build to use instead of the embedded one |
 
 The full list is on [Environment variables](Environment-Variables).
 
