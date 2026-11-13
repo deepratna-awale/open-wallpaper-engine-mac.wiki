@@ -21,6 +21,8 @@ See [Wallpaper Engine assets](Wallpaper-Engine-Assets).
 | A scene draws wrong or not at all | An unsupported feature, a shader that failed to translate | Check the logs (below) and [report it](#reporting-a-bug) |
 | A web wallpaper is blank or grey | The page needs online content, or its own scripts fail | Check your connection; see the logs in the `Web` category, or inspect the page with [web wallpaper devtools](Web-Wallpaper-Devtools). Try the other engine with Details › **Web engine**. |
 | The wallpaper was skipped at launch | Safe restart (below) | Retry from the notice or apply it again |
+| A display shows **Wallpaper Not Found** (dark in Dark Mode) | The display has no wallpaper: none was chosen yet, the one it showed was deleted or unsubscribed, or safe restart skipped it | Choose a wallpaper for the display |
+| A link or button in a web wallpaper does nothing | The page tried to open another website; pages stay on the wallpaper, as in Wallpaper Engine | Nothing to fix: open the site in your browser |
 
 ## Black screen or no wallpaper
 

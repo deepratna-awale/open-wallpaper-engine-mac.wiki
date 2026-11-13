@@ -14,6 +14,7 @@
 | **Now Playing** | The media listeners (`wallpaperRegisterMediaStatusListener`, `…PropertiesListener`, `…ThumbnailListener`, `…PlaybackListener`, `…TimelineListener`) receive the current track and state when **Media integration support** is on; the live session needs macOS 15.4 or later |
 | **Pause** | Pages are told when they are paused (`setPaused`) and have their media suspended |
 | **External embeds** | Pages may embed online content such as YouTube or Vimeo |
+| **Stays on the wallpaper** | As in Wallpaper Engine, a page can't load another website in its place: only the wallpaper's own files (and its embed page) load in the main frame, in WebKit and Chromium alike. Embedded players inside the page are unaffected. |
 | **Compatibility patches** | Wallpaper Engine's own per-item compatibility patches (from its assets) are applied to the pages they are written for |
 
 Audio needs the [System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About) (Screen & System Audio Recording before macOS 14.2), or the Microphone permission when you choose an **Audio recording device** in [Settings › Optimizations](Settings-General#audio).

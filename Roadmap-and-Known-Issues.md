@@ -23,15 +23,15 @@ A summary of the plan and the open items across the design documents. The order 
 - **Models and puppets**: multi-pass model materials, fur shells, cursor events and hit boxes on models, puppets' cull winding, keyed opacity and depth, particle collision with puppets.
 - **The live screen saver**: nothing recorded; scenes, videos, web pages and WebM drawn live, two savers and a background item.
 - WE's command line (`-control`), Play in Window, hotkeys for wallpapers and display profiles, the battery quality preset, video loading in memory, HDR video on the Metal path, the audio recording device, the media blocklist, web devtools, web folder properties, author translations, texture variants and Texture user properties, Installed folders.
+- **Music settings keyed by the wallpaper's identity** (its Workshop id or local id), not its folder path.
 
 ## Next
 
 1. **WE-authored values everywhere**: audit and fix remaining invented constants.
 2. **Shaders**: base image materials fully through WE's shaders for every layer; geometry-shader emulation coverage.
 3. **Particles through WE's `genericparticle` materials** everywhere (blend modes, sprite/trail options, refraction); simulating in the system's units under a scaled object.
-4. **Music-sync settings keyed by stable identity**, not the path.
-5. **Text with effects, blend modes or emoji** through WE's font path.
-6. A performance pass (frame time, load time, memory) after each area.
+4. **Text with effects, blend modes or emoji** through WE's font path.
+5. A performance pass (frame time, load time, memory) after each area.
 
 ## Known open issues
 
