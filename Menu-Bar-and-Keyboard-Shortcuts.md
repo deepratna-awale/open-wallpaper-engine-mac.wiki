@@ -45,6 +45,7 @@ The shortcuts are the app's menu shortcuts; the menu shows them for reference. W
 | | Find… | ⌘F |
 | View | Installed / Workshop / Downloads / Playlists | ⌘1 / ⌘2 / ⌘3 / ⌘4 |
 | | Show Filter Results | ⌃⌘S |
+| | Details Only | ⇧⌘D |
 | | Enter Full Screen | ⌃⌘F |
 | Playback | Pause or Resume Wallpapers | ⌥⌘P |
 | | Stop Wallpapers | – |

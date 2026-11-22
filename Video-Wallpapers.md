@@ -29,6 +29,10 @@ The menu bar's **Mute** and **Pause** apply to videos too, and so do the [playba
 
 Video wallpapers can move with the music: **Sync Video to Music** in Details (User Scene Settings) drives **zoom**, **pace**, **tilt** and **saturation** from the sound your Mac plays. It needs the [System Audio Recording permission](Settings-Plugins-Permissions-Diagnostics-About) (Screen & System Audio Recording before macOS 14.2). A video with its own soundtrack follows that; when it is silent, it follows whatever else is playing.
 
+## User Adjustments
+
+With the Metal video framework ([Settings › Optimizations › Video › Video Framework](#video-framework-experimental)), a video is drawn by the scene renderer and gets the same **User Adjustments** as a scene in Details › User Scene Settings: hue, saturation, Color Pop, dim, bloom, blur, Wallpaper Engine's Tint, Local Contrast, Chromatic Aberration, VHS and Film Grain, each slider able to follow the music. See [Library and Installed](Library-and-Installed#the-details-panel).
+
 ## WebM limits
 
 WebM plays through WebKit, confined to the wallpaper's folder (no network). **Placement, looping, volume, speed, per-display pause and music sync** work.

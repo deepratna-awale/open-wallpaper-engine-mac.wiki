@@ -104,8 +104,18 @@ Select a wallpaper to see it in **Details**:
   - A **texture** property shows a file row: the picture (PNG, JPEG…) or video (MP4, MOV) you pick replaces that layer's image, and a video plays. With nothing picked, the layer keeps its own image.
   - A **user shortcut** shows what it is bound to, and **Assign Shortcut** offers Wallpaper Engine's choices: **Open File**, **Open Folder**, **Open Website** or **Run Command**, with Test, Clear and Apply. Clicking the wallpaper's element then opens the file in its default app, the folder in Finder, the website in your browser, or runs the command in zsh with your login environment. Only you bind one: the author's value, presets and Share JSON never do, and a binding copied from another Mac stays blocked until you assign it again.
 - **Web engine** (web wallpapers): **Automatic** (Chromium only for a page that needs it, when the engine is installed), **WebKit** or **Chromium**. See [Web wallpapers](Web-Wallpapers).
-- **User Scene Settings**: OWE's own adjustments such as Animation Speed, parallax and user text.
+- **User Scene Settings**: OWE's own settings, which Wallpaper Engine doesn't have: Mouse Parallax and its amount, user text, and the **User Adjustments** (scenes, and videos drawn by the Metal renderer):
+  - **Hue**, **Saturation**, **Color Pop** (keeps the colour you pick, with the colour well or the eyedropper, and turns the rest grey) and **Dim**.
+  - **Bloom** (a glow of its own, whether or not the scene has bloom) and **Blur** (Wallpaper Engine's Blur effect).
+  - Wallpaper Engine's **Tint** (with **Tint Color**), **Local Contrast**, **Chromatic Aberration**, **VHS** and **Film Grain** effects.
+  - **Animation Speed** and **Pause Animation**, which holds the wallpaper's frame as pausing playback does.
+
+  Every slider has **Sync to Music**. The adjustments draw as one layer over the finished wallpaper, made only once one leaves its default, so at their defaults the wallpaper looks exactly as Wallpaper Engine draws it. Every colour setting in Details has an **eyedropper** beside it, which picks a colour from anywhere on screen.
 - **Your Presets**: **Save** stores the current properties and Scene Edit / Export edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
+
+### Details Only
+
+**Details Only** (the button beside Details in the Installed toolbar, or **View › Details Only**, ⇧⌘D), as in Wallpaper Engine, narrows the window to the selected wallpaper's Details panel where it was on screen, so you can change its settings while it plays in view on the same desktop. **Wallpaper Explorer** in its toolbar (or ⇧⌘D again) brings back the whole window at its earlier size. Closing the window, switching tabs, Show Filters or Find also leave it.
 
 ### Reset to defaults
 

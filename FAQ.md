@@ -36,6 +36,9 @@ Yes. Use **Displays** in the main window. Right-click a display for **Copy to** 
 ### Can I play a wallpaper in a window?
 Yes. Right-click it in Installed › **Play in Window**. See [Play in Window](Play-in-Window).
 
+### Can I change how a wallpaper looks without editing it?
+Yes. **Details › User Scene Settings** has the User Adjustments: hue, saturation, Color Pop (keep one colour, picked with the eyedropper), dim, bloom, blur, Wallpaper Engine's Tint, Local Contrast, Chromatic Aberration, VHS and Film Grain, animation speed and pause. Each slider can follow the music. They draw over the wallpaper and never change its files. **Details Only** (⇧⌘D) narrows the window to the settings so you can watch the wallpaper while you change them. See [Library and Installed](Library-and-Installed#the-details-panel).
+
 ### Can I make a wallpaper from a picture?
 Yes. **Add Wallpaper (+) › New Wallpaper… › From a Picture** makes a scene the picture fills, and can resize the picture to a display size first. It then opens in the Wallpaper Editor. See [Importing wallpapers](Importing-Wallpapers#new-wallpaper).
 

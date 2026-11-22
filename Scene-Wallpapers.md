@@ -60,7 +60,8 @@
 ## Tuning a scene
 
 - **Placement** in Details: Fill, Fit, Center, Stretch or Zoom.
-- **User Scene Settings** in Details: Animation Speed, adjustments, parallax and user text.
+- **User Scene Settings** in Details: the User Adjustments (Hue, Saturation, Color Pop, Dim, Bloom, Blur, Wallpaper Engine's Tint, Local Contrast, Chromatic Aberration, VHS and Film Grain, Animation Speed and Pause Animation, each slider able to follow the music), parallax and user text. See [Library and Installed](Library-and-Installed#the-details-panel).
+- **Details Only** (⇧⌘D) narrows the window to the Details panel, so you can tune a scene while it plays. See [Library and Installed](Library-and-Installed#details-only).
 - **[Scene Edit / Export](Scene-Inspector)** shows every object and lets you edit it live.
 - The **[Wallpaper Editor](Wallpaper-Editor)** makes your own version of a scene, or a new one.
 - **[Performance settings](Settings-Performance)** trade quality for speed.
