@@ -11,12 +11,13 @@ Click the OWE icon in the menu bar. The icon follows the menu bar's appearance (
 | Item | Shortcut | What it does |
 |---|---|---|
 | **Show Open Wallpaper Engine** | ⇧⌘1 | Opens the main window |
+| **Show Details** | – | Opens the main window in Details Only, with the wallpaper's settings |
 | **Recent Wallpapers ›** | – | The wallpapers you used recently, with their type; rebuilt each time the menu opens |
 | **Set Up Assets…** | – | Shown only while the [Wallpaper Engine assets](Wallpaper-Engine-Assets) are missing; opens Settings › Assets |
 | **Browse Workshop** | ⌘2 | Opens the Workshop tab |
 | **Send Android Exports over Wi-Fi…** | – | Shares your Android exports on the local network, with a QR code to scan on the device |
 | **Settings** | ⌘, | Opens Settings |
-| **Check for Updates…** | ⌥⌘U | Checks for a new version |
+| **Check for Updates…** | ⌥⌘U | Checks for a new version; reads **Install Update and Relaunch** while a downloaded update waits, and installs it |
 | **Support & FAQ** | – | Opens the Troubleshooting page of this wiki |
 | **Mute** / **Unmute** | ⇧⌘M | Silences wallpapers |
 | **Pause** / **Resume Wallpapers** | ⌥⌘P | Pauses playback |

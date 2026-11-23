@@ -46,7 +46,7 @@ The app also adds an icon to the menu bar. Its Dock icon shows only while a wind
 
 ## Updating and uninstalling
 
-- **Update:** the app checks for updates and installs them itself (Sparkle); use **Open Wallpaper Engine › Check for Updates…** to check now, and Settings › Updates to change how it updates. You can also replace the app in Applications with the new version.
+- **Update:** the app checks for updates and installs them itself (Sparkle); use **Open Wallpaper Engine › Check for Updates…** to check now (while a downloaded update waits it reads **Install Update and Relaunch** and installs it at once), and Settings › Updates to change how it updates. You can also replace the app in Applications with the new version.
 - **Uninstall:** first turn off the **Screen Saver** plugin in Settings › Plugins, which removes the screen saver from `~/Library/Screen Savers`; then quit the app and move it to the Trash. Your wallpapers stay in the [Wallpaper storage](Wallpaper-Storage) folder (by default `~/Documents/Open Wallpaper Engine`), which also holds the assets copy (`.owe-assets`) and the optimised textures (`.owe-cache`). Settings live in the app's defaults, caches in `~/Library/Caches/Open Wallpaper Engine` and `~/Library/Caches/app.openwallpaperengine`. An earlier beta's SteamCMD (no longer used) may still be in `~/Library/Application Support/Open Wallpaper Engine/steamcmd`. The Steam login is in the Keychain (**Log Out** in Settings › Assets removes it). Delete those yourself if you want them gone.
 
 Read more (for developers): [Releasing](Releasing)

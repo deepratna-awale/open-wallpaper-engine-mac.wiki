@@ -197,6 +197,8 @@ everyone.
   the download (`PendingUpdateInstallPolicy`). The relaunch takes a few seconds and restores
   the wallpapers, and the windows, tab and Settings page that were open
   (`UpdateRelaunchState`); a copy running only in the menu bar comes back without a window.
+  While it waits, *Check for Updates…* reads *Install Update and Relaunch* and Settings › Updates
+  names the ready version, so it can be installed at once.
 - With it off, *Automatically check for updates* makes Sparkle ask before installing, and
   *Check for Updates…* is in the app menu and the menu bar menu.
 - The first time the main window opens after an update, *What's New* shows the notes of every
