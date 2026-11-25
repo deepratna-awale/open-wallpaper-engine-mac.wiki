@@ -13,6 +13,8 @@ These rules are explained in full in [Displays and playback rules](Displays-and-
 | Other Application Focused | Keep Running, Mute, Pause (or Pause per Display / Pause All with several displays) | Keep Running |
 | Other Application Maximized | Keep Running, Mute, Pause…, Stop (free memory) | Keep Running |
 | Other Application Fullscreen | Keep Running, Mute, Pause…, Stop (free memory) | Keep Running |
+| Applications Cover the Display | Keep Running, Pause | Pause |
+| Check for see-through windows (while the above is on Pause) | On/Off; turning it on asks for Screen Recording once | Off |
 | Other Application Playing Audio | Keep Running, Mute, Pause | Keep Running |
 | Display asleep | Keep Running, Pause, Stop (free memory) | Keep Running |
 | Laptop on battery (Macs with a battery) | Keep Running, Pause, Stop (free memory) | Keep Running |

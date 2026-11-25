@@ -37,6 +37,8 @@ Update checks can be turned off in [Settings › Updates](Settings-General#updat
 ## Permissions
 
 - **System Audio Recording** (Screen & System Audio Recording before macOS 14.2) is used only to capture system **audio** for audio-reactive wallpapers. OWE asks for it only when you click Grant Access.
+- **Screen Recording** is asked for only when you turn on **Check for see-through windows** in [Settings › Performance](Settings-Performance). While windows cover a display, OWE takes a tiny snapshot (about 48 pixels wide) of each window over it, keeps only how see-through each part is, and discards the snapshot at once, in memory. Nothing is saved, logged or sent, and nothing else on your screen is captured (Privacy Policy 1.5).
+- **Window information** (no prompt): OWE checks window positions and sizes on your Mac to pause wallpapers when windows cover a display (**Applications Cover the Display**). Nothing is stored or sent.
 - **Microphone** is asked for only when you choose an **Audio recording device** (a microphone or loopback device) in Settings › Optimizations › Audio. The sound is used only to drive audio-reactive wallpapers on your Mac.
 - **Media blocklist**: apps you block there are hidden from wallpapers' Now Playing.
 - **Now Playing** reads the current track locally from macOS, only while **Media integration support** is on.

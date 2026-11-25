@@ -43,6 +43,7 @@ In **Settings › Performance › Playback**:
 | **Other Application Focused** | Another app's window is frontmost on a display (Finder's desktop and OWE don't count) | Keep Running, Mute, Pause* |
 | **Other Application Maximized** | Another app's window covers at least 95 % of a display's visible area | Keep Running, Mute, Pause*, Stop (free memory) |
 | **Other Application Fullscreen** | A window covers the whole display (a native full-screen Space) | Keep Running, Mute, Pause*, Stop (free memory) |
+| **Applications Cover the Display** | Other apps' windows together cover a display (for example tiled windows), even when none of them is maximized | Keep Running, Pause (default) |
 | **Other Application Playing Audio** | Another app is playing sound (macOS 14.2+) | Keep Running, Mute, Pause |
 | **Display asleep** | The displays sleep | Keep Running, Pause, Stop (free memory) |
 | **Laptop on battery** | The Mac runs on battery (listed only on Macs with a battery) | Keep Running, Pause, Stop (free memory) |
@@ -52,7 +53,9 @@ In **Settings › Performance › Playback**:
 - **Pause per Display** pauses only the display the window is on.
 - **Pause All** pauses every display.
 
-With one display there is just **Pause**. All rules default to **Keep Running**.
+With one display there is just **Pause**. All rules default to **Keep Running**, except **Applications Cover the Display**, which defaults to **Pause**: a display nobody can see stops drawing.
+
+**Check for see-through windows** (off by default, shown while Applications Cover the Display is on Pause) keeps a covered display drawing when you can see the wallpaper through the windows over it, such as a terminal set to partial opacity. macOS reports such windows as opaque, so while a display is covered OWE takes a tiny snapshot (about 48 pixels wide) of each window over it, keeps only how see-through each part is, and discards the snapshot at once. If more than a 3 % sliver of the wallpaper shows, the display keeps drawing. Turning it on asks for **Screen Recording** once; the check runs only while that is allowed, only while a display is covered, and reuses a window's result until it is resized or 5 seconds pass. Nothing is saved, logged or sent. See [Privacy](Privacy).
 
 How it works in practice:
 
