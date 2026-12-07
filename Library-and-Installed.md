@@ -111,7 +111,7 @@ Select a wallpaper to see it in **Details**:
   - **Animation Speed** and **Pause Animation**, which holds the wallpaper's frame as pausing playback does.
 
   Every slider has **Sync to Music**. The adjustments draw as one layer over the finished wallpaper, made only once one leaves its default, so at their defaults the wallpaper looks exactly as Wallpaper Engine draws it. Every colour setting in Details has an **eyedropper** beside it, which picks a colour from anywhere on screen.
-- **Your Presets**: **Save** stores the current properties and Scene Edit / Export edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
+- **Your Presets**: **Save** stores the current properties and Scene Edit / Export edits under a name; **Import…**, **Paste JSON** and **Import from Wallpaper Engine config.json…** bring presets in. An imported preset never sets the wallpaper's file and folder properties: those paths are another computer's. Each preset can be **Applied**, **Renamed**, **Exported**, shared (**Share JSON…**, **Copy JSON**), **Applied to All Wallpapers…** or **Deleted**. **Reset** returns the properties to their defaults.
 
 ### Details Only
 

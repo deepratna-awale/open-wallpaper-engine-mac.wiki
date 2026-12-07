@@ -14,6 +14,7 @@
 | **Now Playing** | The media listeners (`wallpaperRegisterMediaStatusListener`, `…PropertiesListener`, `…ThumbnailListener`, `…PlaybackListener`, `…TimelineListener`) receive the current track and state when **Media integration support** is on; the live session needs macOS 15.4 or later |
 | **Pause** | Pages are told when they are paused (`setPaused`) and have their media suspended |
 | **External embeds** | Pages may embed online content such as YouTube or Vimeo |
+| **Its own saved data** | Each web wallpaper keeps its own `localStorage`, cookies and caches, apart from every other web wallpaper's, in WebKit and Chromium alike. Data a web wallpaper saved before 1.0.0-beta.30 starts over once. |
 | **Stays on the wallpaper** | As in Wallpaper Engine, a page can't load another website in its place: only the wallpaper's own files (and its embed page) load in the main frame, in WebKit and Chromium alike. Embedded players inside the page are unaffected. |
 | **Compatibility patches** | Wallpaper Engine's own per-item compatibility patches (from its assets) are applied to the pages they are written for |
 
